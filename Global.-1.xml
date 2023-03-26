@@ -1,0 +1,33 @@
+<!-- Xml UI. See documentation: https://api.tabletopsimulator.com/ui/introUI/ -->
+
+<!-- Thank you Floating Monkeyhead For the help with the XML -->
+
+<!-- Defining the standard appearance of the window -->
+<Defaults>
+  <Panel class="Window" width="385" height="300" rectAlignment="LowerRight" returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696940" outline="#404040"/>
+  <Panel class="TopBar"  height="30" width="385" rectAlignment="UpperCenter" color="Black" outline="#00008B"/>
+  <Button class="topButtons" width="20" height="20" rectAlignment="UpperRight" color="#eeeeee"/>
+  <Text class="WindowTitle" text="Arkham Status" fontSize="18" height="20" fontStyle="Bold" rectAlignment="UpperCenter" color="#FFFFFF" />
+  <Text class="WindowText" text="Loading..." fontSize="10" fontStyle="Bold" rectAlignment="UpperLeft" color="#FFFFFF"/>
+
+</Defaults>
+
+<!-- The layout of the window -->
+<Panel class="Window" id="Window">
+  <Panel class="TopBar" id="TopBar"/>
+  <Text id="WindowTitle"
+    class="WindowTitle"
+    offsetXY="0 -5"/>
+  <Button id="minimizeButton"
+    class="topButtons"
+    textColor="#000000"
+    text="_"
+    offsetXY="-5 -5"
+    onClick="minimize"/>
+
+
+    <Panel class="WindowText" id="Lowerwindow">
+        <Text class="WindowText" id="ArkhamStatus"/>
+    </Panel>
+
+</Panel>
