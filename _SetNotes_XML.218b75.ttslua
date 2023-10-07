@@ -993,4 +993,4 @@ function createXML(notes, nrPlayers)
 end
 
 
-#include Strings
+require("Strings")

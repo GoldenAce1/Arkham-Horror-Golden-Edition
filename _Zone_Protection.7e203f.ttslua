@@ -1,1 +1,1 @@
-#include ZoneTool
+require("ZoneTool")

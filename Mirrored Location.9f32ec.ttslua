@@ -4,4 +4,4 @@ local objectPosition = {62.67, 0.65, 12.90}
 local objectRotation = {0, 90.00, 0}
 local Mirrored_Location_Scripting_Zone = 'a24198'
 
-#include Mirrored_Location
+require("Mirrored_Location")

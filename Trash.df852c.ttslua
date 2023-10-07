@@ -1,1 +1,1 @@
-#include Trashcan
+require("Trashcan")

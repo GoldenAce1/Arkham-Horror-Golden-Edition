@@ -3,4 +3,4 @@ maxSanity = 3
 local MarkerGUID = '85f0f9'
 local speedArray = {'1','2','3','4'}
 
-#include Investigator_Sheet
+require("Investigator_Sheet")

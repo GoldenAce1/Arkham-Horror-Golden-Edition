@@ -47,4 +47,4 @@ local RandomDeckRotation = {0.00, 90.00, 0.00}
 local RandomSpecialPosition = {71.31, 2.08, 49.00}
 local RandomSpecialRotation = {0.00, 90.00, 0.00}
 
-#include Playermat_Functions
+require("Playermat_Functions")

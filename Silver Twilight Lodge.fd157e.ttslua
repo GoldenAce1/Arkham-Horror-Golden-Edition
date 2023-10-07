@@ -1,1 +1,1 @@
-#include Location_Tile
+require("Location_Tile")

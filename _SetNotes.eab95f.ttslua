@@ -739,4 +739,4 @@ function formatNotebookGates()
 	return notebook
 end
 
-#include Strings
+require("Strings")
