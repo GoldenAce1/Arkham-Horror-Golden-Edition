@@ -5,6 +5,7 @@ TrashId = '70b9f6'
 StaminaToken = '079e3b'
 SanityToken = '014431'
 MirroredLocationsGuid = 'b2f3b2'
+InvestigatorStatusId = 'ac0143'
 
 FirstplayerPosition = {63.01, 0.58, -10.15}
 FirstplayerRotation = {0, 90, 180}
