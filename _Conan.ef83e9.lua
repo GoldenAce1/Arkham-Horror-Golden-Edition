@@ -11,8 +11,6 @@ local DunwichVariables = getObjectFromGUID('5932f9')
 
 function ConanDestroys()
 
-    broadcastToAll('Conan: By Crom!', Table)
-
     LurkerSet = ControlPanelVariables.call('isLurkerSet')
     PharaohSet = ControlPanelVariables.call('isPharaohSet')
     GoatSet = ControlPanelVariables.call('isGoatSet')

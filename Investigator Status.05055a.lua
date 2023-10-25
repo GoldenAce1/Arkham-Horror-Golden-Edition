@@ -2,8 +2,14 @@ encounterButtonPos = {61.95, 0.66, -50.88}
 encounterButtonRot = {0.08, 89.99, 359.98}
 encounterButtonScale = {0.38, 1.00, 0.38}
 playermatId = '699e26'
+boardVariablesId = '1b6b2d'
 numberFrames = 0
 tokenPosition = {61.95, 0.66, -50.88}
+--Arkham Encounter/Otherworld Encounter Color/Image URL
+playerArkhamEncounter = ''
+playerOtherworldEncounterTypes = ''
+playerLocationImageURL = ''
+buttonGUID = ''
 
 
 function onSave()
@@ -13,9 +19,9 @@ function onSave()
     stats.currentGuid = currentGuid
   
     return JSON.encode_pretty(stats)
-  end
+end
   
-  function onLoad(saveState)
+function onLoad(saveState)
      DeclareButtonsLoadStuff()
       Setup = false
       if saveState ~= "" then
@@ -33,12 +39,28 @@ function onSave()
           self.createButton(GetEncounterButton_param)
       end
 
-  end
+end
+
+function DeclareButtons()
+    GetToPlayerMarkerBoardButton_param = {
+        click_function = 'ToFigurine',
+        function_owner = self,
+        label = "Go to Player Marker",
+        position = {0.75, 0.15, -0.89},
+        scale = {0.6, 0.60, 0.40},
+        width = 320,
+        height = 10,
+        font_size = 25,
+        color = {0.7573, 0.7573, 0.7573, 1},
+        tooltip = "Go to the Player Marker on Board"
+    } 
+    
+end
 
   --[[ The onUpdate event is called once per frame. --]]
 function onUpdate ()
     numberFrames = numberFrames + 1
-    if  numberFrames > 60 then
+    if  numberFrames > 360 then
         playerMat = getObjectFromGUID(playermatId)
      
         Setup = playerMat.call('getSetup')
@@ -48,13 +70,25 @@ function onUpdate ()
             playerFigurineId = Sheet.call('getInvestigatorMarker')
             playerFigurine = getObjectFromGUID(playerFigurineId)
             recoveredTile = playerFigurine.call('getCurrentTile')
-            
+
             if(recoveredTile ~= currentTile) then
                 currentTile = recoveredTile
-                encounterButtonImg = 'http://cloud-3.steamusercontent.com/ugc/1749065613217809621/72608002563F144C06DB254D4D91B5A7CF64B01E/'
-    --                (pos, rot, sca, sou, sna, img, sta, lock)
-                SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, encounterButtonImg , false, true)
+                buttonToken = getObjectFromGUID(buttonGUID)
+                if buttonToken ~= nil then
+                    buttonToken.destruct()
+                end
+                
+                boardVariables = getObjectFromGUID(boardVariablesId)
+                local locationVariables = boardVariables.call('getLocationDetails', {recoveredTile})
+    
+                playerArkhamEncounter = locationVariables[1]
+                playerOtherworldEncounterTypes = locationVariables[2]
+                playerLocationImageURL = locationVariables[3]
 
+    --                (pos, rot, sca, sou, sna, img, sta, lock)
+                buttonGUID = SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, playerLocationImageURL , false, true)
+
+                local data = {click_function = "getEncounter", function_owner = self, label = "Get Encounter", position = {0, 0.3, 0}, scale = {1.2, 1, 3}, width = 2000, height = 400, font_size = 400, color = {0.7573, 0.7573, 0.7573, 0}, font_color = {0.7573, 0.7573, 0.7573, 0}, tooltip = "Get Encounter"}
             end
 
         end
