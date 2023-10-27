@@ -88,7 +88,23 @@ function onUpdate ()
     --                (pos, rot, sca, sou, sna, img, sta, lock)
                 buttonGUID = SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, playerLocationImageURL , false, true)
 
-                local data = {click_function = "getEncounter", function_owner = self, label = "Get Encounter", position = {0, 0.3, 0}, scale = {1.2, 1, 3}, width = 2000, height = 400, font_size = 400, color = {0.7573, 0.7573, 0.7573, 0}, font_color = {0.7573, 0.7573, 0.7573, 0}, tooltip = "Get Encounter"}
+                local EncounterButton = {
+                click_function = "getEncounter",
+                function_owner = self,
+                label = "Get Encounter",
+                position = {-1.5, 0.300000011920929, -0.4},
+                scale = {0.2, 0.1, 0.7},
+                width = 2000,
+                height = 400,
+                font_size = 400,
+                color = {0.7573, 0.7573, 0.7573, 0},
+                font_color = {0.7573, 0.7573, 0.7573, 0},
+                tooltip = "Get Encounter"
+                }
+
+                
+                self.clearButtons()
+                self.createButton(EncounterButton)
             end
 
         end
