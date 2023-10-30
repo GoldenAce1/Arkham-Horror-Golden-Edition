@@ -432,7 +432,7 @@ local Arkham_Neighborhoods = {
 	["Independence Square"] = "Downtown Streets"
 }
 
---used to return the location Encounter type
+--[[ --used to return the location Encounter type
 local locations_Encounter = {
 	["Ye Olde Magick Shoppe"] = "Uptown Streets",
 	["Woods"] = "Uptown Streets",
@@ -541,7 +541,7 @@ local OW_locations_Encounter = {
     ["The Underworld"] = {'Blue', 'Green'},
 	["Unknown Kadath"] = {'Red', 'Yellow'},
 	["default"] = "None"
-}
+} --]]
 
 -- Scripting zones - Used to count # monsters in Arkham
 local Arkham_Scripting_Zones = {'15cbb3', '282bef', '4abaa8', '08e727',
@@ -609,7 +609,7 @@ function getLocationNeighborhoods(location)
     return ''
 end
 
-function getLocationEncounter(location)
+--[[ function getLocationEncounter(location)
     if locations_Encounter[location] ~= nil then
         return locations_Encounter[location]
     end
@@ -628,7 +628,7 @@ function getOtherWorldColor(location)
         return Other_World_Locations[location]
     end
 	return ''
-end
+end --]]
 
 --Returns other world's color XML Format
 function getOtherWorldColorXML(location)
