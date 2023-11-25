@@ -96,7 +96,12 @@ local locations_Details = {
 --Arkham Encounter/Otherworld Encounter Color/Image URL\Arkham or Otherworld
 function getLocationDetails(locationArray)
     location = locationArray[1]
+    log("Here!")
     if locations_Details[location] ~= nil then
+        log(locations_Details[location[1]])
+        log(locations_Details[location[2]])
+        log(locations_Details[location[3]])
+        log(locations_Details[location[4]])
         return locations_Details[location]
     end
     return ''
