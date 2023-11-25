@@ -1,7 +1,9 @@
 encounterButtonPos = {61.95, 0.66, -50.88}
 encounterButtonRot = {0.08, 89.99, 359.98}
+CardRotation = {0.00, 90.00, 0.00}
 playermatId = '699e26'
 numberFrames = 0
+
 
 
 function onSave()
@@ -42,7 +44,7 @@ function onUpdate ()
         Setup = playerMat.call('getSetup')
 
         if Setup == true then
-            log(currentGuid)
+            --log(currentGuid)
             --[[ Sheet = getObjectFromGUID(currentGuid)
             playerFigurineId = Sheet.call('getInvestigatorMarker')
             playerFigurine = getObjectFromGUID(playerFigurineId)

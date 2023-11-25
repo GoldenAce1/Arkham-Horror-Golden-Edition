@@ -42,7 +42,7 @@ function onUpdate ()
         Setup = playerMat.call('getSetup')
 
         if Setup == true then
-            log(currentGuid)
+           -- log(currentGuid)
             --[[ Sheet = getObjectFromGUID(currentGuid)
             playerFigurineId = Sheet.call('getInvestigatorMarker')
             playerFigurine = getObjectFromGUID(playerFigurineId)

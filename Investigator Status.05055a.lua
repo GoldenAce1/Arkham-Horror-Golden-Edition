@@ -1,15 +1,19 @@
 encounterButtonPos = {61.95, 0.66, -50.88}
 encounterButtonRot = {0.08, 89.99, 359.98}
 encounterButtonScale = {0.38, 1.00, 0.38}
+CardRotation = {0.00, 90.00, 0.00}
 playermatId = '699e26'
 boardVariablesId = '1b6b2d'
 numberFrames = 0
 tokenPosition = {61.95, 0.66, -50.88}
 --Arkham Encounter/Otherworld Encounter Color/Image URL
 playerArkhamEncounter = ''
+recoveredTile = ''
 playerOtherworldEncounterTypes = ''
 playerLocationImageURL = ''
+playerEncounterType = ''
 buttonGUID = ''
+playerFigurineId = ''
 
 
 function onSave()
@@ -79,13 +83,16 @@ function onUpdate ()
                 end
                 
                 boardVariables = getObjectFromGUID(boardVariablesId)
+                
+                --Arkham Encounter/Otherworld Encounter Color/Image URL/Encounter Type
                 local locationVariables = boardVariables.call('getLocationDetails', {recoveredTile})
     
                 playerArkhamEncounter = locationVariables[1]
                 playerOtherworldEncounterTypes = locationVariables[2]
                 playerLocationImageURL = locationVariables[3]
-
-    --                (pos, rot, sca, sou, sna, img, sta, lock)
+                playerEncounterType = locationVariables[4]
+                
+    --          (pos, rot, sca, sou, sna, img, sta, lock)
                 buttonGUID = SpawnCustomToken(encounterButtonPos, encounterButtonRot, encounterButtonScale, false, false, playerLocationImageURL , false, true)
 
                 local EncounterButton = {
