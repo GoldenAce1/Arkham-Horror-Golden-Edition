@@ -159,9 +159,9 @@ function PharaohButtonAddClicked()
         -- PharaohPlacement.call('SetPharaohComponentsOnTable')
         PharaohSet = true
         ControlPanelVariables.call('setPharaoh',{PharaohSet})
-        broadcastToAll("The curse of the Dark Pharaoh Revised Set will be added", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised Set will be added", Table)
     else
-        broadcastToAll("The curse of the Dark Pharaoh Revised is already selected", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised is already selected", Table)
     end
 end
 
@@ -172,9 +172,9 @@ function PharaohButtonRemoveClicked()
         -- PharaohRemove.call('PharaohRemove')
         PharaohSet = false
         ControlPanelVariables.call('setPharaoh',{PharaohSet})
-        broadcastToAll("The curse of the Dark Pharaoh Revised Set will NOT be added", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised Set will NOT be added", Table)
     else
-        broadcastToAll("The curse of the Dark Pharaoh Revised is not on table", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised is not on table", Table)
     end
 end
 
@@ -184,9 +184,9 @@ function PharaohButtonAddSmallCardsClicked()
     if PharaohSmallCardsOnly == false then
         PharaohSmallCardsOnly = true
         ControlPanelVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
-        broadcastToAll("The Pharaoh Small Cards only will be added", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards only will be added", Table)
     else
-        broadcastToAll("Pharaoh Small Cards already selected", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards already selected", Table)
     end
 end
 
@@ -196,9 +196,9 @@ function PharaohButtonRemoveSmallCardsClicked()
     if PharaohSmallCardsOnly == true then
         PharaohSmallCardsOnly = false
         ControlPanelVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
-        broadcastToAll("The Pharaoh Small Cards will NOT will be added", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards will NOT will be added", Table)
     else
-        broadcastToAll("Pharaoh Small Cards is not selected", Table)
+        broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards is not selected", Table)
     end
 end
 
@@ -209,9 +209,9 @@ function GoatButtonAddClicked()
         -- GoatPlacement.call('SetGoatComponentsOnTable')
         GoatSet = true
         ControlPanelVariables.call('setGoat',{GoatSet})
-        broadcastToAll("The black goat of the woods Set will be added", Table)
+        broadcastToAll("The Black Goat of the Woods Set will be added", Table)
     else
-        broadcastToAll("The black goat of the woods is already selected", Table)
+        broadcastToAll("The Black Goat of the Woods is already selected", Table)
     end
 end
 
@@ -224,9 +224,9 @@ function GoatButtonRemoveClicked()
         GoatMonsterOnly = false
         ControlPanelVariables.call('setGoat',{GoatSet})
         ControlPanelVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
-        broadcastToAll("The black goat of the woods Set will NOT be added", Table)
+        broadcastToAll("The Black Goat of the Woods Set will NOT be added", Table)
     else
-        broadcastToAll("The black goat of the woods is not on table", Table)
+        broadcastToAll("The Black Goat of the Woods is not on table", Table)
     end
 end
 --Adds Goat to the table
@@ -235,9 +235,9 @@ function GoatButtonAddSmallCardsClicked()
     if GoatSmallCardsOnly == false then
         GoatSmallCardsOnly = true
         ControlPanelVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
-        broadcastToAll("The Goat Small Cards only will be added", Table)
+        broadcastToAll("The Black Goat of the Woods Small Cards only will be added", Table)
     else
-        broadcastToAll("Goat Small Cards already selected", Table)
+        broadcastToAll("The Black Goat of the Woods Small Cards already selected", Table)
     end
 end
 
@@ -247,9 +247,9 @@ function GoatButtonRemoveSmallCardsClicked()
     if GoatSmallCardsOnly == true then
         GoatSmallCardsOnly = false
         ControlPanelVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
-        broadcastToAll("The Goat Small Cards will NOT will be added", Table)
+        broadcastToAll("The Black Goat of the Woods Small Cards will NOT will be added", Table)
     else
-        broadcastToAll("Goat Small Cards is not selected", Table)
+        broadcastToAll("The Black Goat of the Woods Small Cards is not selected", Table)
     end
 end
 
@@ -288,9 +288,9 @@ function YellowButtonAddSmallCardsClicked()
     if YellowSmallCardsOnly == false then
         YellowSmallCardsOnly = true
         ControlPanelVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
-        broadcastToAll("The Yellow Small Cards only will be added", Table)
+        broadcastToAll("The King in Yellow Small Cards only will be added", Table)
     else
-        broadcastToAll("Yellow Small Cards already selected", Table)
+        broadcastToAll("The King in Yellow Small Cards already selected", Table)
     end
 end
 
@@ -300,9 +300,9 @@ function YellowButtonRemoveSmallCardsClicked()
     if YellowSmallCardsOnly == true then
         YellowSmallCardsOnly = false
         ControlPanelVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
-        broadcastToAll("The Yellow Small Cards will NOT will be added", Table)
+        broadcastToAll("The King in Yellow Small Cards will NOT will be added", Table)
     else
-        broadcastToAll("Yellow Small Cards is not selected", Table)
+        broadcastToAll("The King in Yellow Small Cards is not selected", Table)
     end
 end
 --Adds Innsmouth to the table
@@ -316,7 +316,7 @@ function InnsmouthButtonAddClicked()
         ControlPanelVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
         broadcastToAll("The Innsmouth Horror Set will be added", Table)
     else
-        broadcastToAll("Innsmouth Horror is already selected", Table)
+        broadcastToAll("The Innsmouth Horror is already selected", Table)
     end
 end
 
@@ -329,7 +329,7 @@ function InnsmouthButtonRemoveClicked()
         ControlPanelVariables.call('setInnsmouth',{InnsmouthSet})
         broadcastToAll("The Innsmouth Horror Set will NOT be added", Table)
     else
-        broadcastToAll("Innsmouth Horror is not on table", Table)
+        broadcastToAll("The Innsmouth Horror is not on table", Table)
     end
 end
 --Adds Innsmouth to the table
@@ -338,9 +338,9 @@ function InnsmouthButtonAddSmallCardsClicked()
     if InnsmouthSmallCardsOnly == false then
         InnsmouthSmallCardsOnly = true
         ControlPanelVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
-        broadcastToAll("The Innsmouth Small Cards only will be added", Table)
+        broadcastToAll("The Innsmouth Horror Small Cards only will be added", Table)
     else
-        broadcastToAll("Innsmouth Small Cards already selected", Table)
+        broadcastToAll("The Innsmouth Horror Small Cards already selected", Table)
     end
 end
 
@@ -350,9 +350,9 @@ function InnsmouthButtonRemoveSmallCardsClicked()
     if InnsmouthSmallCardsOnly == true then
         InnsmouthSmallCardsOnly = false
         ControlPanelVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
-        broadcastToAll("The Innsmouth Small Cards will NOT will be added", Table)
+        broadcastToAll("The Innsmouth Horror Small Cards will NOT will be added", Table)
     else
-        broadcastToAll("Innsmouth Small Cards is not selected", Table)
+        broadcastToAll("The Innsmouth Horror Small Cards is not selected", Table)
     end
 end
 
@@ -367,7 +367,7 @@ function KingsportButtonAddClicked()
         ControlPanelVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
         broadcastToAll("The Kingsport Horror Set will be added", Table)
     else
-        broadcastToAll("Kingsport Horror is already selected", Table)
+        broadcastToAll("The Kingsport Horror is already selected", Table)
     end
 end
 
@@ -380,7 +380,7 @@ function KingsportButtonRemoveClicked()
         ControlPanelVariables.call('setKingsport',{KingsportSet})
         broadcastToAll("The Kingsport Horror Set will NOT be added", Table)
     else
-        broadcastToAll("Kingsport Horror is not on table", Table)
+        broadcastToAll("The Kingsport Horror is not on table", Table)
     end
 end
 --Adds Kingsport to the table
@@ -391,7 +391,7 @@ function KingsportButtonAddSmallCardsClicked()
         ControlPanelVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
         broadcastToAll("The Kingsport Small Cards only will be added", Table)
     else
-        broadcastToAll("Kingsport Small Cards already selected", Table)
+        broadcastToAll("The Kingsport Horror Small Cards already selected", Table)
     end
 end
 
@@ -401,9 +401,9 @@ function KingsportButtonRemoveSmallCardsClicked()
     if KingsportSmallCardsOnly == true then
         KingsportSmallCardsOnly = false
         ControlPanelVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
-        broadcastToAll("The Kingsport Small Cards will NOT will be added", Table)
+        broadcastToAll("The Kingsport Horror Small Cards will NOT will be added", Table)
     else
-        broadcastToAll("Kingsport Small Cards is not selected", Table)
+        broadcastToAll("The Kingsport Horror Small Cards is not selected", Table)
     end
 end
 
@@ -419,7 +419,7 @@ function DunwichButtonAddClicked()
 
         broadcastToAll("The Dunwich Horror Set will be added", Table)
     else
-        broadcastToAll("Dunwich Horror already selected", Table)
+        broadcastToAll("The Dunwich Horror already selected", Table)
     end
 end
 
@@ -432,7 +432,7 @@ function DunwichButtonRemoveClicked()
         ControlPanelVariables.call('setDunwich',{DunwichSet})
         broadcastToAll("The Dunwich Horror Set will NOT will be added", Table)
     else
-        broadcastToAll("Dunwich Horror is not on table", Table)
+        broadcastToAll("The Dunwich Horror is not on table", Table)
     end
 end
 --Adds Dunwich to the table
@@ -441,9 +441,9 @@ function DunwichButtonAddSmallCardsClicked()
     if DunwichSmallCardsOnly == false then
         DunwichSmallCardsOnly = true
         ControlPanelVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
-        broadcastToAll("The Dunwich Small Cards only will be added", Table)
+        broadcastToAll("The Dunwich Horror Small Cards only will be added", Table)
     else
-        broadcastToAll("Dunwich Small Cards already selected", Table)
+        broadcastToAll("The Dunwich Horror Small Cards already selected", Table)
     end
 end
 
@@ -453,9 +453,9 @@ function DunwichButtonRemoveSmallCardsClicked()
     if DunwichSmallCardsOnly == true then
         DunwichSmallCardsOnly = false
         ControlPanelVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
-        broadcastToAll("The Dunwich Small Cards will NOT will be added", Table)
+        broadcastToAll("The Dunwich Horror Small Cards will NOT will be added", Table)
     else
-        broadcastToAll("Dunwich Small Cards is not selected", Table)
+        broadcastToAll("The Dunwich Horror Small Cards is not selected", Table)
     end
 end
 
@@ -468,7 +468,7 @@ function MiskatonicButtonAddClicked(MiskatonicSet)
         ControlPanelVariables.call('setMiskatonic',{MiskatonicSet})
         broadcastToAll("The Miskatonic Horror Set will be added", Table)
     else
-        broadcastToAll("Miskatonic Horror already selected", Table)
+        broadcastToAll("The Miskatonic Horror already selected", Table)
     end
 end
 
@@ -481,7 +481,7 @@ function MiskatonicButtonRemoveClicked()
         ControlPanelVariables.call('setMiskatonic',{MiskatonicSet})
         broadcastToAll("The Miskatonic Horror Set will NOT be added", Table)
     else
-        broadcastToAll("Miskatonic Horror is not on table", Table)
+        broadcastToAll("The Miskatonic Horror is not on table", Table)
     end
 end
 

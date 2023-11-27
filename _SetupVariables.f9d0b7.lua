@@ -688,6 +688,20 @@ function getYellowMagicalEffectDeckId()
 end
 
 
+function getGoat_Encounters_Deck_id()
+  return Goat_Encounters_Deck_id
+end  
+
+function getPharaoh_Exhibit_Encounter_Deck_Id()
+  return Pharaoh_Exhibit_Encounter_Deck_Id
+end
+
+function getPharaoh_Ancient_Whispers_Token_Id()
+  return Pharaoh_Ancient_Whispers_Token_Id
+end
+
+local Pharaoh_Ancient_Whispers_Token_Id   = PharaohVariables.call("getPharaohAncientWhispersTokenId")
+
 -------------------------- Expansion-Specific ----------------------------------
 ------------------------ get board decks ---------------------------------------
 
