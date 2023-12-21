@@ -41,6 +41,7 @@ function onLoad(saveState)
       
       if Setup == true then
           self.createButton(GetEncounterButton_param)
+          self.createButton(DelayInvestigatorButton_param)
       end
 
 end
