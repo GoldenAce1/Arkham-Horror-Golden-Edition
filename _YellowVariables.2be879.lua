@@ -13,7 +13,8 @@ local Yellow_Common_deck_id = 'd44316'
 local Yellow_Unique_deck_id = 'ca6e14'
 local Yellow_Spells_deck_id = '83682f'
 --local Yellow_Skills_deck_id = 'ba63e7'
-local Yellow_Skills_deck_id = 'eed6d8'
+--local Yellow_Skills_deck_id = 'eed6d8'
+local Yellow_Skills_deck_id = '626b05'
 --Yellow has no Allies... No one likes the play. Bad reviews Everyone insane! :(
 --local Yellow_Allies_deck_id = '5de360'
 

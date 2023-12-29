@@ -13,7 +13,8 @@ local Innsmouth_Southside_deck_id = 'a3c98a'
 --local Innsmouth_Unique_deck_id = 'e3e44d'
 --local Innsmouth_Spells_deck_id = 'cc7be5'
 --local Innsmouth_Skills_deck_id = '0db4f2'
-local Innsmouth_Skills_deck_id = '679932'
+--local Innsmouth_Skills_deck_id = '679932'
+local Innsmouth_Skills_deck_id = 'e87db8'
 --Innsmouth has no Allies... No one likes the fish-like dudes! :(
 --local Innsmouth_Allies_deck_id = '5de360'
 

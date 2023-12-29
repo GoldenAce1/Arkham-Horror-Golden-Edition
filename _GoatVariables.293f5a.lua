@@ -13,7 +13,8 @@ local Goat_Common_deck_id = '37c475'
 local Goat_Unique_deck_id = 'b0352f'
 local Goat_Spells_deck_id = 'cf1b0a'
 --local Goat_Skills_deck_id = 'eb8af9'
-local Goat_Skills_deck_id = 'eddbc4'
+--local Goat_Skills_deck_id = 'eddbc4'
+local Goat_Skills_deck_id = '691bdb'
 --Goat has no Allies... No one likes Nyarlathotep :(
 --local Goat_Allies_deck_id = '5de360'
 
