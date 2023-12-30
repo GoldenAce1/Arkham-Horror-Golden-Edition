@@ -6,9 +6,9 @@ local StaminaToken = 'f61cd6'
 local SanityToken = '5b1ac4'
 local MirroredLocationsGuid = '5f6af6'
 
-local FirstplayerPosition = {63.34, 0.60, 61.43}
+local FirstplayerPosition = {63.33, 0.60, 66.03}
 local FirstplayerRotation = {0, 90, 180}
-local PhaseIndicatorPosition = {69.53, 0.64, 69.90}
+local PhaseIndicatorPosition = {67.84, 0.54, 69.76}
 local PhaseIndicatorRotation = {0, 90, 0}
 
 local moneyPosition = {67.31, 1.08, 43.00}

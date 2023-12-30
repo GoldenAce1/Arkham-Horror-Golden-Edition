@@ -305,6 +305,11 @@ function formatNotebookInvestigator(theInvestigator)
         local currentTile = theInvestigator.call('getCurrentTile')
 
         local InvestigatorName = theInvestigator.getName()
+        local delayed = theInvestigator.call('getDelayedStatus')
+
+        if delayed == true then
+            InvestigatorName = InvestigatorName .. '<i> (Delayed)</i>'
+        end
 
         local investigator_locations = Switch_All_Locations(switch_locations,currentTile)
 

@@ -7,9 +7,9 @@ SanityToken = '5b1ac4'
 MirroredLocationsGuid = '5f6af6'
 InvestigatorStatusId = 'ede43c'
 
-FirstplayerPosition = {63.34, 0.60, 61.43}
+FirstplayerPosition = {63.33, 0.60, 66.03}
 FirstplayerRotation = {0, 90, 180}
-PhaseIndicatorPosition = {69.53, 0.64, 69.90}
+PhaseIndicatorPosition = {67.84, 0.54, 69.76}
 PhaseIndicatorRotation = {0, 90, 0}
 
 moneyPosition = {67.31, 1.08, 43.00}
