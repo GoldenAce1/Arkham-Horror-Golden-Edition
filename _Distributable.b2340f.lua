@@ -1,4 +1,4 @@
-local setupVariablesId = 'f9d0b7'
+local setupVariablesId = '2a8dee'
 local InnsmouthVariablesId = '5c39a4'
 local DunwichVariablesId = '5932f9'
 local KingsportVariablesId = '00ac75'

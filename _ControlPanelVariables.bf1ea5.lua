@@ -47,15 +47,15 @@ function onSave()
     state.DunwichSmallCardsOnly = DunwichSmallCardsOnly
 
     --TO RESET THE VALUES
-    -- state.LurkerSet = false
-    -- state.LurkerGateSet = false
-    -- state.PharaohSet = false
-    -- state.GoatSet = false
-    -- state.YellowSet = false
-    -- state.InnsmouthSet = false
-    -- state.KingsportSet = false
-    -- state.DunwichSet = false
-    -- state.MiskatonicSet = false
+--[[      state.LurkerSet = false
+     state.LurkerGateSet = false
+     state.PharaohSet = false
+     state.GoatSet = false
+     state.YellowSet = false
+     state.InnsmouthSet = false
+     state.KingsportSet = false
+     state.DunwichSet = false
+     state.MiskatonicSet = false --]]
 
     return JSON.encode_pretty(state)
 end

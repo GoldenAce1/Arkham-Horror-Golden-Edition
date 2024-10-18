@@ -1,5 +1,5 @@
 --setup
--- local SetupVariables = getObjectFromGUID('f9d0b7')
+-- local SetupVariables = getObjectFromGUID('2a8dee')
 
 -- local Board_Monster_Bag_Id = 'f9fe2d'
 -- local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
@@ -16,7 +16,7 @@ function placeLurkerBags()
 
     local LurkerVariables = getObjectFromGUID('edd1ef')
     local ControlPanelVariables = getObjectFromGUID('bf1ea5')
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
     local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
 
@@ -61,7 +61,7 @@ function placeKingsportGateBags()
 
     local KingsportGateMarkerBagId = KingsportVariables.call('getKingsportGateMarkerBagId')
     local KingsportGateMarkerBag = getObjectFromGUID(KingsportGateMarkerBagId)
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
     local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
 
@@ -77,7 +77,7 @@ function placeDunwichGateBags()
 
     local DunwichGateMarkerBagId = DunwichVariables.call('getDunwichGateMarkerBagId')
     local DunwichGateMarkerBag = getObjectFromGUID(DunwichGateMarkerBagId)
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
     local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
 
@@ -89,7 +89,7 @@ end
 
 function placeInnsmouthMonsterBags()
 
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
     local InnsmouthVariables = getObjectFromGUID('5c39a4')
 
     local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
@@ -114,7 +114,7 @@ function placeInnsmouthMonsterBags()
 end
 
 function takeInnsmouthMaskMonsters(obj)
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
     local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
 
@@ -125,7 +125,7 @@ end
 
 function placeDunwichMonsterBags()
 
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
 
     local DunwichVariables = getObjectFromGUID('5932f9')
     local DunwichMonsterBagId = DunwichVariables.call('getDunwichMonsterBagId')
@@ -153,7 +153,7 @@ function placeDunwichMonsterBags()
 end
 
 function takeDunwichMaskMonsters(obj)
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
     local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
 
@@ -164,7 +164,7 @@ end
 
 function placeKingsportMonsterBags()
 
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
 
     local KingsportVariables = getObjectFromGUID('00ac75')
     local KingsportMonsterBagId = KingsportVariables.call('getKingsportMonsterBagId')
@@ -192,7 +192,7 @@ function placeKingsportMonsterBags()
 end
 
 function takeKingsportMaskMonsters(obj)
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
     local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
 
@@ -203,7 +203,7 @@ end
 
 function placeGoatMonsterBags()
 
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
 
     local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)

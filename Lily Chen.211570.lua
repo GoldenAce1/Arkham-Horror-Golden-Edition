@@ -1,7 +1,7 @@
 MarkerGUID = '0e9959'
 
 local InvestigatorSetupId = '581acb'
-local setupVariablesId = 'f9d0b7'
+local setupVariablesId = '2a8dee'
 speedArray = {'1','2','3','4'}
 
 SanityList = {4, 5, 6, 7}

@@ -1,3 +1,3 @@
-local playerMatId = 'ce0391'
+playerMatId = 'ce0391'
 
 require("ControlPanel")

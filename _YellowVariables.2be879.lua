@@ -56,7 +56,7 @@ YellowDecks_Original={'a50db1'
        -- to the board
 local YellowPositions = {
   [Yellow_Bag_id] = {-83.42, 4.8, -30.12},
-  [Yellow_Mythos_deck_id] = {-83.42, 4.8, -23.55},
+--[[   [Yellow_Mythos_deck_id] = {-83.42, 4.8, -23.55},
   [Yellow_Gate_deck_id] = {-83.42, 4.8, -21.14},
   [Yellow_Northside_deck_id] = {-83.42, 4.8, -18.98},
   [Yellow_Downtown_deck_id] = {-83.42, 4.8, -16.57},
@@ -72,7 +72,7 @@ local YellowPositions = {
   [Yellow_Unique_deck_id] = {-83.42, 4.8, 10.21},
   [Yellow_Spells_deck_id] = {-83.42, 4.8, 12.39},
   [Yellow_Acts_Deck_id] = {-83.42, 4.8, 16.62},
-  [Yellow_Magical_Effect_Deck_id] = {-83.42, 4.8, 20.62}
+  [Yellow_Magical_Effect_Deck_id] = {-83.42, 4.8, 20.62} --]]
 
 -- -- No allies
  --[Yellow_Allies_deck_id] = {-83.42, 4.8, 6.08},

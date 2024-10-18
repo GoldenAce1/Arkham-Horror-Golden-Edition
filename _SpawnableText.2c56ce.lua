@@ -3,7 +3,7 @@ function SpawnDunwichLabels()
     -- Backwoods Country
 
     local text = spawnObject({
-        position = {48.99, 0.67, -22.94},
+        position = {7.45, 0.67, -36.24},
         rotation = {90.00, 270.27, 0.00},
         type = '3DText'
     })
@@ -11,10 +11,10 @@ function SpawnDunwichLabels()
     text.TextTool.setFontSize(28)
     text.TextTool.setFontColor({0.290, 0.0005, 0.0523, 1})
 
-    -- Village Commons
+    -- Village Commons 
 
     local text = spawnObject({
-        position = {48.94, 0.67, -19.27},
+        position = {7.44, 0.67, -32.37},
         rotation = {90.00, 270.27, 0.00},
         type = '3DText'
     })
@@ -25,7 +25,7 @@ function SpawnDunwichLabels()
     -- Blasted Heath
 
     local text = spawnObject({
-        position = {48.93, 0.67, -16.03},
+        position = {7.53, 0.67, -28.27},
         rotation = {90.00, 270.27, 0.00},
         type = '3DText'
     })
@@ -36,7 +36,7 @@ function SpawnDunwichLabels()
     -- Dunwich Horror Deck
 
     local text = spawnObject({
-        position = {44.93, 0.67, 14.37},
+        position = {48.17, 0.67, -15.95},
         rotation = {90.00, 269.91, 0.00},
         type = '3DText'
     })
@@ -47,7 +47,7 @@ function SpawnDunwichLabels()
     -- Discard
 
     local text = spawnObject({
-        position = {44.93, 0.67, 19.48},
+        position = {48.13, 0.66, -11.21},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -62,7 +62,7 @@ function SpawnKingsportLabels()
     -- Central Hill
 
     local text = spawnObject({
-        position = {48.98, 0.67, -13.01},
+        position = {0.06, 0.67, -40.18},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -73,7 +73,7 @@ function SpawnKingsportLabels()
     -- South Shore
 
     local text = spawnObject({
-        position = {48.96, 0.67, -9.83},
+        position = {0.12, 0.67, -36.09},
         rotation = {90.00, 270.27, 0.00},
         type = '3DText'
     })
@@ -84,7 +84,7 @@ function SpawnKingsportLabels()
     -- Harborside
 
     local text = spawnObject({
-        position = {49.02, 0.67, -6.98},
+        position = {0.18, 0.67, -31.99},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -95,7 +95,7 @@ function SpawnKingsportLabels()
     -- Kingsport Head
 
     local text = spawnObject({
-        position = {49.00, 0.67, -4.02},
+        position = {0.24, 0.67, -28.15},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -110,7 +110,7 @@ function SpawnInnsmouthLabels()
     -- Factory District
 
     local text = spawnObject({
-        position = {49.03, 0.67, -1.04},
+        position = {14.38, 0.67, -36.38},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -121,7 +121,7 @@ function SpawnInnsmouthLabels()
     -- Church Green
 
     local text = spawnObject({
-        position = {49.11, 0.67, 2.07},
+        position = {14.40, 0.67, -32.34},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -132,7 +132,7 @@ function SpawnInnsmouthLabels()
     -- Innsmouth Shore
 
     local text = spawnObject({
-        position = {49.08, 0.67, 4.88},
+        position = {14.45, 0.67, -28.23},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -140,10 +140,10 @@ function SpawnInnsmouthLabels()
     text.TextTool.setFontSize(28)
     text.TextTool.setFontColor({0.026, 0.643, 0.026, 1})
 
-    -- Innsmouth Look
+    -- Innsmouth Look {49.86, 0.54, -23.12}
 
     local text = spawnObject({
-        position = {40.06, 0.67, 14.04},
+        position = {48.23, 0.67, -23.26},
         rotation = {90.00, 270.00, 0.00},
         type = '3DText'
     })
@@ -154,7 +154,7 @@ function SpawnInnsmouthLabels()
     -- Innsmouth Look Discard
 
     local text = spawnObject({
-        position = {40.25, 0.67, 16.62},
+        position = {48.17, 0.67, -20.32},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -225,7 +225,7 @@ function SpawnPharaohLabels()
     text.TextTool.setFontSize(28)
     text.TextTool.setFontColor({1, 1, 1, 1})
 
-    -- Exhibit Item
+    -- Exhibit Item 
 
     local text = spawnObject({
         position = {40.21, 0.67, 10.99},

@@ -1,3 +1,31 @@
+-- TODO ONSAVE and ONLOAD
+--Dunwich_Blasted_Heath_Deck_id
+--Dunwich_Horror_Deck_id
+--Dunwich_Condition_Deck_id
+--Dunwich_Rail_Pass_Deck_id
+--Dunwich_Sheldon_Gang_Deck_id
+--Dunwich_Backwoods_Deck_id
+--Dunwich_Village_Commons_Deck_id
+--Kingsport_Captain_Deck_id
+--Kingsport_Changed_Deck_id
+--Kingsport_Head_Deck_id
+--Kingsport_Harborside_Deck_id
+--Kingsport_Central_Hill_Deck_id
+--Kingsport_South_Shore_Deck_id
+--Innsmouth_Look_Deck_id
+--Innsmouth_Factory_Deck_id
+--Innsmouth_Shore_Deck_id
+--Innsmouth_Church_Deck_id
+--Yellow_Acts_Deck_id
+--Yellow_Original_Acts_Deck_id
+--Yellow_Magical_Effect_Deck_id
+-- Goat_Encounters_Deck_id
+-- Goat_Membership_Deck_id
+-- Goat_Red_Corruption_Deck_id
+-- Goat_Green_Corruption_Deck_Id
+-- Goat_Monster_Bag_Id
+
+
 local PharaohVariables = getObjectFromGUID('43e2a0')
 local YellowVariables = getObjectFromGUID('2be879')
 local LurkerVariables = getObjectFromGUID('edd1ef')
@@ -8,42 +36,74 @@ local DunwichVariables = getObjectFromGUID('5932f9')
 
 -- Dunwich Specific Items
 local Dunwich_Board_Id = DunwichVariables.call('getDunwichBoardId')
-local Dunwich_Condition_Deck_id = DunwichVariables.call('getDunwichConditionDeckId')
-local Dunwich_Sheldon_Gang_Deck_id = DunwichVariables.call('getDunwichSheldonGangDeckId')
-local Dunwich_Rail_Pass_Deck_id = DunwichVariables.call('getDunwichRailPassDeckId')
-local Dunwich_Blasted_Heath_Deck_id = DunwichVariables.call('getDunwichBlastedHeathDeckId')
-local Dunwich_Backwoods_Deck_id = DunwichVariables.call('getDunwichBackwoodsDeckId')
-local Dunwich_Village_Commons_Deck_id = DunwichVariables.call('getDunwichVillageCommonsDeckId')
+local Dunwich_Condition_Deck_id = ''
+local Dunwich_Sheldon_Gang_Deck_id = ''
+local Dunwich_Rail_Pass_Deck_id = ''
+local Dunwich_Blasted_Heath_Deck_id = ''
+local Dunwich_Backwoods_Deck_id = ''
+local Dunwich_Village_Commons_Deck_id = ''
+--check
 local Dunwich_Horror_Deck_id = DunwichVariables.call('getDunwichHorrorDeckId')
 local Dunwich_Horror_Token_id = DunwichVariables.call('getDunwichHorrorTokenId')
 local Dunwich_Horror_Monster_id = DunwichVariables.call('getDunwichHorrorMonsterId')
 -- local Dunwich_Clue_Deck_id = DunwichVariables.call('getDunwichClueDeckId')
-local Dunwich_Monster_bag_id = DunwichVariables.call('getDunwichMonsterBagId')
-local Dunwich_Gate_Marker_Bag_id = DunwichVariables.call('getDunwichGateMarkerBagId')
+local Dunwich_Monster_bag_id = ''
+local Dunwich_Monster_bag_pos = {-106.94, 0.78, 2.60} 
+local Dunwich_Gate_Marker_Bag_id = ''
+local Dunwich_Gate_Marker_Bag_pos = {-106.74, 0.78, 9.90}
 
 
 -- Innsmouth Specific Items
 local Innsmouth_Board_Id = InnsmouthVariables.call('getInnsmouthBoardId')
-local Innsmouth_Look_Deck_id = InnsmouthVariables.call('getInnsmouthLookDeckId')
-local Innsmouth_Factory_Deck_id = InnsmouthVariables.call('getInnsmouthFactoryDeckId')
-local Innsmouth_Shore_Deck_id = InnsmouthVariables.call('getInnsmouthShoreDeckId')
-local Innsmouth_Church_Deck_id = InnsmouthVariables.call('getInnsmouthChurchDeckId')
-local Innsmouth_Deep_one_Uprising_Token_id = InnsmouthVariables.call('getInnsmouthDeepTokenId')
+local Innsmouth_Board_rot = {0, 90, 0}
+local Innsmouth_Board_sca = {6.85, 1.00, 6.85}
+local Innsmouth_Look_Deck_id = ''
+local Innsmouth_Factory_Deck_id = ''
+local Innsmouth_Shore_Deck_id = ''
+local Innsmouth_Church_Deck_id = ''
+local Innsmouth_Deep_one_Uprising_Token_id = ''
+local Innsmouth_Look_Deck_pos = {46.50, 0.64, -23.21}
+local Innsmouth_Factory_Deck_pos = {12.51, 0.71, -36.42}
+local Innsmouth_Shore_Deck_pos = {12.49, 0.72, -28.21}
+local Innsmouth_Church_Deck_pos = {12.47, 0.72, -32.28}
+local Innsmouth_Look_Deck_rot = {0,90,180}
+local Innsmouth_Factory_Deck_rot = {0,90,180}
+local Innsmouth_Shore_Deck_rot = {0,90,180}
+local Innsmouth_Church_Deck_rot = {0,90,180}
+local Innsmouth_Deep_one_Uprising_Token_pos = {-78.13, 1.5, 25.67}
+local Innsmouth_Deep_one_Uprising_Token_rot = {0, 90, 0}
 local Innsmouth_Clue_Tokens_id = InnsmouthVariables.call('getInnsmouthClueTokensId')
+local Innsmouth_Clue_Tokens_pos = {-78.13, 1.5, 29.62}
 -- local Innsmouth_Clue_Deck_id = InnsmouthVariables.call('getInnsmouthClueDeckId')
 local Innsmouth_Monster_bag_id = InnsmouthVariables.call('getInnsmouthMonsterBagId')
+local Innsmouth_Monster_bag_pos = {-78.13, 1.5, 27.62}
 
 -- Kingsport Specific Items
 --decks
 
 local Kingsport_Board_Id = KingsportVariables.call('getKingsportBoardId')
-local Kingsport_Captain_Deck_id = KingsportVariables.call('getKingsportCaptainDeckId')
-local Kingsport_Changed_Deck_id = KingsportVariables.call('getKingsportChangedDeckId')
-local Kingsport_Head_Deck_id = KingsportVariables.call('getKingsportHeadDeckId')
-local Kingsport_Harborside_Deck_id = KingsportVariables.call('getKingsportHarborsideDeckId')
-local Kingsport_Central_Hill_Deck_id = KingsportVariables.call('getKingsportCentralHillDeckId')
-local Kingsport_South_Shore_Deck_id = KingsportVariables.call('getKingsportSouthShoreDeckId')
--- local Kingsport_Clue_Deck_id = KingsportVariables.call('getKingsportClueDeckId')
+local Kingsport_Board_sca = {6.85, 1.00, 6.85}
+local Kingsport_Board_rot = {0, 90, 0}
+local Kingsport_Captain_Deck_id = ''
+local Kingsport_Captain_Deck_pos = {24.92, 1.01, 15.58}
+local Kingsport_Captain_Deck_rot = {0,90,180}
+local Kingsport_Changed_Deck_id = ''
+local Kingsport_Changed_Deck_pos = {24.89, 1.01, 12.91}
+local Kingsport_Changed_Deck_rot = {0,90,180}
+local Kingsport_Head_Deck_id = ''
+local Kingsport_Harborside_Deck_id = ''
+local Kingsport_Central_Hill_Deck_id = ''
+local Kingsport_South_Shore_Deck_id = ''
+
+local Kingsport_Head_Deck_pos = {-2.21, 0.74, -28.04}
+local Kingsport_Head_Deck_rot = {0,90,180}
+local Kingsport_Harborside_Deck_pos = {-1.90, 0.74, -32.06}
+local Kingsport_Harborside_Deck_rot = {0,90,180}
+local Kingsport_Central_Hill_Deck_pos = {-1.94, 0.73, -40.23}
+local Kingsport_Central_Hill_Deck_rot = {0,90,180}
+local Kingsport_South_Shore_Deck_pos = {-2.11, 0.74, -36.01}
+local Kingsport_South_Shore_Deck_rot = {0,90,180}
+
 local Kingsport_Monster_bag_id = KingsportVariables.call("getKingsportMonsterBagId")
 local Kingsport_Gate_Marker_Bag_id = KingsportVariables.call("getKingsportGateMarkerBagId")
 --Bags
@@ -52,18 +112,41 @@ local Kingsport_Rift_Progress_Marker_Bag_id = KingsportVariables.call('getKingsp
 local dummy1 = KingsportVariables.call('getKingsportRift1')
 local dummy2 = KingsportVariables.call('getKingsportRift2')
 local dummy3 = KingsportVariables.call('getKingsportRift3')
+local Kingsport_Rift_Progress_Marker_Bag_rot = {0,90,0}
 
 -- The King in Yellow
-local Yellow_Acts_Deck_id = YellowVariables.call("getYellowActsDeckId")
-local Yellow_Original_Acts_Deck_id = YellowVariables.call("getYellowOriginalActsDeckId")
-local Yellow_Magical_Effect_Deck_id= YellowVariables.call("getYellowMagicalEffectsDeckId")
+local Yellow_Acts_Deck_id = ''
+local Yellow_Original_Acts_Deck_id = ''
+local Yellow_Magical_Effect_Deck_id= ''
+local Yellow_Original_Acts_Deck_pos = {3.76, 0.9, 22.03}
+local Yellow_Original_Acts_Deck_rot = {0,90,180}
+local Yellow_Acts_Deck_pos = {3.60, 0.9, 22.02}
+local Yellow_Acts_Deck_rot = {0,90,180}
+local Yellow_Magical_Effect_Deck_pos = {20.60, 1, 26.70}
+local Yellow_Magical_Effect_Deck_rot = {0,90,0}
+local Yellow_Placemat_Id = '76b211'
+local Yellow_Placemat_Position = {5.57, 0.61, 22.05}
+local Yellow_Placemat_Rotation = {0.00, 90.00, 0.00}
+
+local Yellow_Extras_Bag_Id = 'f280ed'
 
 -- The Black Goat of the woods
-local Goat_Encounters_Deck_id = GoatVariables.call("getGoatEncountersDeckId")
-local Goat_Membership_Deck_id = GoatVariables.call("getGoatMembershipDeckId")
-local Goat_Red_Corruption_Deck_id = GoatVariables.call("getGoatRedCorruptionDeckId")
-local Goat_Green_Corruption_Deck_Id = GoatVariables.call("getGoatGreenCorruptionDeckId")
-local Goat_Monster_Bag_Id = GoatVariables.call("getGoatMonsterBagId")
+local Goat_Encounters_Deck_id = ''
+local Goat_Membership_Deck_id = ''
+local Goat_Red_Corruption_Deck_id = ''
+local Goat_Green_Corruption_Deck_Id = ''
+local Goat_Monster_Bag_Id = ''
+local Goat_Encounters_Deck_pos = {37.99, 0.97, 24.26}
+local Goat_Membership_Deck_pos = {38.26, 1.21, 19.40}
+local Goat_Red_Corruption_Deck_pos = {47.90, 0.80, 19.33}
+local Goat_Green_Corruption_Deck_pos = {47.91, 0.97, 22.20}
+local Goat_Monster_Bag_pos = {20.14, 1.01, 24.27}	
+local Goat_Encounters_Deck_rot = {0,90,0}
+local Goat_Membership_Deck_rot = {0,90,0}
+local Goat_Red_Corruption_Deck_rot = {0,90,0}
+local Goat_Green_Corruption_Deck_rot = {0,90,0}
+local Goat_Monster_Bag_rot = {0,90,0}
+
 
 -- The Curse of the Dark Pharaoh
 local Pharaoh_Benefits_Deck_id  = PharaohVariables.call("getPharaohBenefitsDeckId")
@@ -94,7 +177,6 @@ local Board_Unique_deck_id = '3ff256'
 local Board_Spells_deck_id = '0a0fff'
 local Board_Skills_deck_id = '9e3c21'
 local Board_Allies_deck_id = '5a68e6'
--- local Board_Clue_Deck_id = '1821cd'
 -- local Board_Relationship_deck_id = '631c18'
 local Board_Relationship_deck_id = '054a22'
 local Board_Injury_deck_id = '7f41df'
@@ -164,6 +246,29 @@ local Board_Miskatonic_Scale = {1.25, 1.00, 1.25}
 local Board_French_Scale = {1.25, 1.00, 1.25}
 local Board_Uptown_Scale = {1.25, 1.00, 1.25}
 local Board_Southside_Scale = {1.25, 1.00, 1.25}
+local Dunwich_Gate_Marker_Bag_id = {17.56, 1.01, 33.48}
+local Dunwich_Board_rot = {0, 90, 0}
+local Dunwich_Board_sca = {6.85, 1.00, 6.85}
+local Dunwich_Horror_Deck_id = ''
+local Dunwich_Horror_Deck_pos = {46.70, 0.63, -15.95}
+local Dunwich_Horror_Deck_rot = {0, 270, 180}
+local Dunwich_Village_Commons_Deck_id = ''
+local Dunwich_Village_Commons_Deck_pos = {5.27, 0.73, -32.25}
+local Dunwich_Village_Commons_Deck_rot = {0,90,180}
+local Dunwich_Backwoods_Deck_id = ''
+local Dunwich_Backwoods_Deck_pos = {5.27, 0.72, -36.20}
+local Dunwich_Backwoods_Deck_rot = {0,90,180}
+local Dunwich_Blasted_Heath_Deck_id = ''
+local Dunwich_Blasted_Heath_Deck_pos = {5.35, 0.73, -28.20}
+local Dunwich_Blasted_Heath_Deck_rot = {0,90,180}
+local Dunwich_Rail_Pass_Deck_pos = {24.96, 0.60, 21.18}
+local Dunwich_Rail_Pass_Deck_rot = {0,90,180}
+local Dunwich_Sheldon_Gang_Deck_pos = {24.94, 1.01, 18.30}
+local Dunwich_Sheldon_Gang_Deck_rot = {0,90,180}
+local Dunwich_Condition_Deck_pos = {24.96, 1.01, 24.34}
+local Dunwich_Condition_Deck_rot = {0,90,180}
+local Dunwich_Horror_Token_rot = {0, 90, 0}
+local Dunwich_Horror_Monster_rot = {0, 90, 0}
 
 
 local Board_First_Player_Marker = '0714fc'
@@ -195,15 +300,11 @@ local BoardPositionsDecks = {
   [Board_Spells_deck_id] = {32.49, 2.5, -3.95},
   [Board_Skills_deck_id] = {32.48, 2.5, 1.89},
   [Board_Allies_deck_id] = {32.33, 2.5, 8.12},
-
-  -- [Board_Mythos_deck_id] = {12.93, 2.5, 15.89},
   [Board_Mythos_deck_id] = {15.72, 1.04, 16.34},
-  -- [Board_Gate_deck_id] = {3.13, 2.5, 15.92},
   [Board_Gate_deck_id] = {3.63, 0.87, 12.90},
   [Yellow_Acts_Deck_id] = {3.60, 0.9, 22.02},
-  [Yellow_Original_Acts_Deck_id] = {3.60, 0.9, 22.02},
-  [Yellow_Magical_Effect_Deck_id] = {20.60, 1, 26.70},
-
+--[[   [Yellow_Original_Acts_Deck_id] = {3.60, 0.9, 22.02},
+  [Yellow_Magical_Effect_Deck_id] = {20.60, 1, 26.70}, --]]
 
   [Goat_Encounters_Deck_id] = {37.99, 0.97, 24.26},
   [Goat_Membership_Deck_id] = {38.26, 1.21, 19.40},
@@ -227,58 +328,50 @@ local BoardPositions3Boards = {
   -- y is the height over the table and setting it to
   -- a number higher than zero will make it fall down
   -- to the board
-  [Innsmouth_Board_Id] = {-20.18, 1.16, -3.58},
-  [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
+  [Innsmouth_Board_Id] = {-22.26, 0.69, -7.28},
+--[[   [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
   [Innsmouth_Shore_Deck_id] = {47.18, 1.01, 4.85},
   [Innsmouth_Church_Deck_id] = {47.14, 1.01, 2.08},
   [Innsmouth_Look_Deck_id] = {37.98, 1.01, 13.95},
-  [Innsmouth_Deep_one_Uprising_Token_id] = {-22.14, 1.01, 11.5},
+  [Innsmouth_Deep_one_Uprising_Token_id] = {-22.14, 1.01, 11.5}, --]]
   [Innsmouth_Clue_Tokens_id] = {-20.01, 1.01, 11.71},
-  -- [Innsmouth_Clue_Deck_id] = {12.22, 5, 21.1},
   [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
-  [Dunwich_Village_Commons_Deck_id] = {46.99, 1.01, -19.24},
-  [Dunwich_Backwoods_Deck_id] = {47.09, 1.01, -22.89},
-  [Dunwich_Blasted_Heath_Deck_id] = {46.96, 1.01, -15.98},
-  [Dunwich_Rail_Pass_Deck_id] = {24.96, 0.60, 21.18},
-  [Dunwich_Sheldon_Gang_Deck_id] = {24.94, 1.01, 18.30},
-  [Dunwich_Condition_Deck_id] = {24.96, 1.01, 24.34},
-  [Dunwich_Horror_Deck_id] = {43.34, 0.78, 14.37},
-  [Dunwich_Horror_Token_id] = {-29.21, 1.00, -19.99},
-  [Dunwich_Horror_Monster_id] = {-32.38, 1.03, -19.99},
-  [Dunwich_Board_Id] =   {-34.12, 1.07, -3.56},
+  [Dunwich_Horror_Token_id] = {-42.71, 0.74, -26.76},
+  [Dunwich_Horror_Monster_id] = {-39.51, 0.61, -26.76},
+  [Dunwich_Board_Id] =   {-40.39, 0.77, -7.29},
   -- [Dunwich_Clue_Deck_id] = {12.22, 7.5, 21.1},
   [Dunwich_Monster_bag_id] = {18.02, 1.01, 26.8},
-  [Dunwich_Gate_Marker_Bag_id] = {17.56, 1.01, 33.48},
-  [Kingsport_Board_Id] = {-48.03, 1.17, -3.42},
-  [dummy1] = {-48.17, 0.84, 3.37},
-  [dummy2] = {-45.43, 0.84, 3.37},
-  [dummy3] = {-42.70, 0.84, 3.37},
-  [Kingsport_Captain_Deck_id] = {24.92, 1.01, 15.58},
-  [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91},
-  [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
-  [Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
-  [Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
-  [Kingsport_South_Shore_Deck_id] = {46.96, 1.01, -9.85},
+  [Kingsport_Board_Id] = {-58.46, 0.80, -7.26},
+  [dummy1] = {-58.64, 0.86, 1.59},
+  [dummy2] = {-55.07, 0.87, 1.58},
+  [dummy3] = {-51.51, 0.89, 1.58},
+  --[Kingsport_Captain_Deck_id] = {24.92, 1.01, 15.58},
+  --[Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91},
+  --[Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
+  --[Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
+  --[Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
+  --[Kingsport_South_Shore_Deck_id] = {46.96, 1.01, -9.85},
   [Kingsport_Rift_Marker_Bag_id] = {-47.75, 1.02, 12.64},
   -- [Kingsport_Clue_Deck_id] = {12.22, 7.5, 21.1},
   [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
   [Kingsport_Gate_Marker_Bag_id] = {14.8, 1.01, 32.58},
   [Kingsport_Rift_Progress_Marker_Bag_id] = {-43.78, 1.01, 14.63}
-}
+} 
+
 
 local BoardPositionsInnsmouthSolo = {
   -- x, y, z for each die.
   -- y is the height over the table and setting it to
   -- a number higher than zero will make it fall down
   -- to the board
-  [Innsmouth_Board_Id] = {-20.18, 1.16, -3.58},
-  [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
+  [Innsmouth_Board_Id] = {-22.26, 0.69, -7.28},
+--[[   [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
   [Innsmouth_Shore_Deck_id] = {47.18, 1.01, 4.85},
   [Innsmouth_Church_Deck_id] = {47.14, 1.01, 2.08},
-  [Innsmouth_Look_Deck_id] = {37.98, 1.01, 13.95},
+  [Innsmouth_Look_Deck_id] = {37.98, 1.01, 13.95}, --]]
   [Innsmouth_Deep_one_Uprising_Token_id] = {-22.14, 1.01, 11.5},
   [Innsmouth_Clue_Tokens_id] = {-20.01, 1.01, 11.71},
-  [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03}
+ -- [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03}
   -- [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
   -- [Innsmouth_Clue_Deck_id] = {12.22, 5, 21.1}
 }
@@ -287,27 +380,18 @@ local BoardPositionsDunwichSolo = {
   -- y is the height over the table and setting it to
   -- a number higher than zero will make it fall down
   -- to the board
-  [Dunwich_Board_Id] = {-19.95, 1.01, -3.38},
-  [Dunwich_Village_Commons_Deck_id] = {46.99, 1.01, -19.24},
-  [Dunwich_Backwoods_Deck_id] = {47.09, 1.01, -22.89},
-  [Dunwich_Blasted_Heath_Deck_id] = {46.96, 1.01, -15.98},
-  [Dunwich_Rail_Pass_Deck_id] = {24.96, 0.60, 21.18},
-  [Dunwich_Sheldon_Gang_Deck_id] = {24.94, 1.01, 18.30},
-  [Dunwich_Condition_Deck_id] = {24.96, 1.01, 24.34},
-  [Dunwich_Horror_Deck_id] = {43.34, 0.78, 14.37},
-  [Dunwich_Horror_Token_id] = {-18.57, 1.00, -19.99},
-  [Dunwich_Horror_Monster_id] = {-21.73, 1.03, -19.99},
-  [Dunwich_Monster_bag_id] = {18.02, 1.01, 26.8},
-  [Dunwich_Gate_Marker_Bag_id] = {17.56, 1.01, 33.48}
-  -- [Dunwich_Gate_Marker_Bag_id] = {17.56, 1.01, 33.48},
-  -- [Dunwich_Clue_Deck_id] = {12.22, 7.5, 21.1}
+  [Dunwich_Board_Id] = {-22.23, 0.77, -7.25},
+  [Dunwich_Horror_Token_id] = {-19.07, 0.58, -27.13},
+  [Dunwich_Horror_Monster_id] = {-22.08, 0.71, -27.12},
+  [Dunwich_Monster_bag_id] = {18.02, 1.01, 26.8}
+
 }
 local BoardPositionsKingsportSolo = {
   -- x, y, z for each die.
   -- y is the height over the table and setting it to
   -- a number higher than zero will make it fall down
   -- to the board
-  [Kingsport_Board_Id] = {-20.17, 1.16, -3.57},
+  [Kingsport_Board_Id] = {-22.30, 0.69, -7.32},
   [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
   [Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
   [Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
@@ -318,17 +402,17 @@ local BoardPositionsKingsportSolo = {
   -- [Kingsport_Clue_Deck_id] = {12.22, 7.5, 21.1},
   [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
   [Kingsport_Gate_Marker_Bag_id] = {14.8, 1.01, 32.58},
-  [Kingsport_Rift_Progress_Marker_Bag_id] = {-20.29, 1.01, 14.55},
-  [dummy1] = {-20.31, 0.80, 3.22},
-  [dummy2] = {-17.56, 0.80, 3.22},
-  [dummy3] = {-14.83, 0.80, 3.22}
+  [Kingsport_Rift_Progress_Marker_Bag_id] = {-24.90, 0.47, 14.53},
+  [dummy1] = {-22.50, 0.76, 1.53},
+  [dummy2] = {-18.92, 0.75, 1.52},
+  [dummy3] = {-15.36, 0.75, 1.52}
 }
 local BoardPositionsKingsportDunwich = {
   -- x, y, z for each die.
   -- y is the height over the table and setting it to
   -- a number higher than zero will make it fall down
   -- to the board
-  [Kingsport_Board_Id] = {-20.17, 1.16, -3.57},
+  [Kingsport_Board_Id] = {-22.30, 0.69, -7.32},
   [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
   [Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
   [Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
@@ -336,42 +420,32 @@ local BoardPositionsKingsportDunwich = {
   [Kingsport_Captain_Deck_id] = {24.92, 1.01, 15.58},
   [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91},
   [Kingsport_Rift_Marker_Bag_id] = {-23.64, 1.01, 13.28},
-  [Kingsport_Rift_Progress_Marker_Bag_id] = {-20.29, 1.01, 14.55},
-  -- [Kingsport_Clue_Deck_id] = {12.22, 7.5, 21.1},
+  [Kingsport_Rift_Progress_Marker_Bag_id] = {-24.90, 0.47, 14.53},
   [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
   [Kingsport_Gate_Marker_Bag_id] = {14.8, 1.01, 32.58},
-  [dummy1] = {-20.31, 0.80, 3.22},
-  [dummy2] = {-17.56, 0.80, 3.22},
-  [dummy3] = {-14.83, 0.80, 3.22},
-  [Dunwich_Village_Commons_Deck_id] = {46.99, 1.01, -19.24},
-  [Dunwich_Backwoods_Deck_id] = {47.09, 1.01, -22.89},
-  [Dunwich_Blasted_Heath_Deck_id] = {46.96, 1.01, -15.98},
-  [Dunwich_Rail_Pass_Deck_id] = {24.96, 0.60, 21.18},
-  [Dunwich_Sheldon_Gang_Deck_id] = {24.94, 1.01, 18.30},
-  [Dunwich_Condition_Deck_id] = {24.96, 1.01, 24.34},
-  [Dunwich_Horror_Deck_id] = {43.34, 0.78, 14.37},
-  [Dunwich_Horror_Token_id] = {-29.21, 1.00, -19.99},
-  [Dunwich_Horror_Monster_id] = {-32.38, 1.03, -19.99},
-  -- [Dunwich_Clue_Deck_id] = {12.22, 7.5, 21.1},
+  [dummy1] = {-22.50, 0.76, 1.53},
+  [dummy2] = {-18.92, 0.75, 1.52},
+  [dummy3] = {-15.36, 0.75, 1.52},
+  [Dunwich_Horror_Token_id] = {-42.71, 0.74, -26.76},
+  [Dunwich_Horror_Monster_id] = {-39.51, 0.61, -26.76},
   [Dunwich_Monster_bag_id] = {18.02, 1.01, 26.8},
-  [Dunwich_Gate_Marker_Bag_id] = {17.56, 1.01, 33.48},
-  [Dunwich_Board_Id] = {-34.12, 1.07, -3.56}
+  [Dunwich_Board_Id] = {-40.39, 0.77, -7.29}
 }
 local BoardPositionsInnsmouthKingsport = {
   -- x, y, z for each die.
   -- y is the height over the table and setting it to
   -- a number higher than zero will make it fall down
   -- to the board
-  [Innsmouth_Board_Id] = {-20.18, 1.16, -3.58},
-  [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
+  [Innsmouth_Board_Id] = {-22.26, 0.69, -7.28},
+ --[[  [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
   [Innsmouth_Shore_Deck_id] = {47.18, 1.01, 4.85},
   [Innsmouth_Church_Deck_id] = {47.14, 1.01, 2.08},
-  [Innsmouth_Look_Deck_id] = {37.98, 1.01, 13.95},
+  [Innsmouth_Look_Deck_id] = {37.98, 1.01, 13.95}, --]]
   [Innsmouth_Deep_one_Uprising_Token_id] = {-22.14, 1.01, 11.5},
   [Innsmouth_Clue_Tokens_id] = {-20.01, 1.01, 11.71},
   -- [Innsmouth_Clue_Deck_id] = {12.22, 5, 21.1},
-  [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
-  [Kingsport_Board_Id] = {-34.12, 1.16, -3.55},
+ -- [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
+  [Kingsport_Board_Id] = {-40.41, 0.72, -7.20},
   [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
   [Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
   [Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
@@ -382,7 +456,7 @@ local BoardPositionsInnsmouthKingsport = {
   [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
   [Kingsport_Gate_Marker_Bag_id] = {14.8, 1.01, 32.58},
   -- [Kingsport_Clue_Deck_id] = {12.22, 7.5, 21.1},
-  [Kingsport_Rift_Progress_Marker_Bag_id] = {-33.19, 1.01, 15.28},
+  [Kingsport_Rift_Progress_Marker_Bag_id] = {-41.25, 0.49, 14.52},
   [dummy1] = {-34.26, 0.82, 3.24},
   [dummy2] = {-31.51, 0.82, 3.24},
   [dummy3] = {-28.78, 0.82, 3.24},
@@ -392,90 +466,100 @@ local BoardPositionsInnsmouthDunwich = {
   -- y is the height over the table and setting it to
   -- a number higher than zero will make it fall down
   -- to the board
-  [Innsmouth_Board_Id] = {-20.18, 1.16, -3.58},
-  [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
+  [Innsmouth_Board_Id] = {-22.26, 0.69, -7.28},
+--[[   [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
   [Innsmouth_Shore_Deck_id] = {47.18, 1.01, 4.85},
   [Innsmouth_Church_Deck_id] = {47.14, 1.01, 2.08},
-  [Innsmouth_Look_Deck_id] = {37.98, 1.01, 13.95},
+  [Innsmouth_Look_Deck_id] = {37.98, 1.01, 13.95}, --]]
   [Innsmouth_Deep_one_Uprising_Token_id] = {-22.14, 1.01, 11.5},
   [Innsmouth_Clue_Tokens_id] = {-20.01, 1.01, 11.71},
   -- [Innsmouth_Clue_Deck_id] = {12.22, 5, 21.1},
-  [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
-  [Dunwich_Village_Commons_Deck_id] = {46.99, 1.01, -19.24},
+ -- [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
+--[[   [Dunwich_Village_Commons_Deck_id] = {46.99, 1.01, -19.24},
   [Dunwich_Backwoods_Deck_id] = {47.09, 1.01, -22.89},
   [Dunwich_Blasted_Heath_Deck_id] = {46.96, 1.01, -15.98},
   [Dunwich_Rail_Pass_Deck_id] = {24.96, 0.60, 21.18},
   [Dunwich_Sheldon_Gang_Deck_id] = {24.94, 1.01, 18.30},
-  [Dunwich_Condition_Deck_id] = {24.96, 1.01, 24.34},
-  [Dunwich_Horror_Deck_id] = {43.34, 0.78, 14.37},
-  [Dunwich_Horror_Token_id] = {-29.21, 1.00, -19.99},
-  [Dunwich_Horror_Monster_id] = {-32.38, 1.03, -19.99},
+  [Dunwich_Condition_Deck_id] = {24.96, 1.01, 24.34}, --]]
+ -- [Dunwich_Horror_Deck_id] = {43.34, 0.78, 14.37},
+  [Dunwich_Horror_Token_id] = {-42.71, 0.74, -26.76},
+  [Dunwich_Horror_Monster_id] = {-39.51, 0.61, -26.76},
   -- [Dunwich_Clue_Deck_id] = {12.22, 7.5, 21.1},
   [Dunwich_Monster_bag_id] = {18.02, 1.01, 26.8},
-  [Dunwich_Gate_Marker_Bag_id] = {17.56, 1.01, 33.48},
-  [Dunwich_Board_Id] = {-34.12, 1.07, -3.56}
+  --[Dunwich_Gate_Marker_Bag_id] = {17.56, 1.01, 33.48},
+  [Dunwich_Board_Id] = {-40.39, 0.77, -7.29}
 }
+
+local BoardRotation = {
+    -- x, y, z for each die.
+    -- y is the height over the table and setting it to
+    -- a number higher than zero will make it fall down
+    -- to the board
+    [Innsmouth_Board_Id] = {0.08, 90.00, 359.98},
+    [Dunwich_Board_Id] =   {0.08, 90.01, 359.98},
+    [Kingsport_Board_Id] = {359.76, 90.01, 359.98}
+  }
 
 local Arkham_Unstable = {
   --Woods
-  {22.10, 1.30, -7.88},
+  {28.23, 0.72, -13.05},
 -- Historical Society
-  {22.10, 1.30, -3.33},
+  {28.21, 0.72, -7.24},
 -- Silver Twilight Lodge
-  {11.77, 1.33, -0.86},
+  {17.03, 0.74, -4.14},
 -- The Whitch House
-  {10.17, 1.31, 2.67},
+  {14.26, 0.75, 0.41},
 -- Science Building
-  {7.98, 1.39, -15.65},
+  {12.62, 0.74, -22.99},
 -- The Unnamable
-  {5.13, 1.25, -11.77},
+  {8.36, 0.75, -18.03},
 -- Unvisited Isle
-  {0.24, 1.25, -15.69},
+  {2.62, 0.76, -23.02},
 -- Black Cave
-  {5.08, 1.25, 2.66},
+  {8.31, 0.75, 0.42},
 -- Graveyard
-  {1.69, 1.25, 2.58},
+  {4.35, 0.76, 0.33},
 -- Hibb's Roadhouse
-  {-7.19, 1.25, -1.35},
+  {-6.06, 0.77, -4.72},
 -- Independence Square
-  {-11.53, 1.25, -1.47}
+  {-11.17, 0.78, -4.84}
 }
 
 local Innsmouth_Unstable_Solo = {
   --Devil Reef
-  {-25.60, 1.34, 3.51},
+  {-28.02, 0.81, 1.87},
 -- Y'ha_Nthlei
-  {-20.05, 1.34, 3.57},
+  {-20.67, 0.80, 1.74},
 -- Esoteric Order of Dagon
-  {-25.34, 1.34, -6.29},
+  {-28.29, 0.80, -10.96},
 -- Marsh Refinery
-  {-16.38, 1.34, -8.36}
+  {-16.82, 0.78, -13.58}
 }
 
 local Dunwich_Unstable_Second = {
 -- Whateley Farm
-  {-39.38, 1.25, -15.06},
+  {-46.91, 0.82, -22.37},
 --Wizards Hill
-  {-35.65, 1.25, -15.09},
+  {-42.12, 0.82, -21.83},
 --Cold Spring Glen
-  {-32.10, 1.25, -15.14},
+  {-37.27, 0.81, -22.32},
 -- Gardner's Place
-  {-39.38, 1.25, 2.44},
+  {-46.93, 0.83, 0.73},
 -- Devil's Hopyard
-  {-35.91, 1.25, 2.44}
+  {-41.79, 0.82, 0.62}
 }
 
 local Dunwich_Unstable_Solo = {
 -- Whateley Farm
-  {-25.30, 1.19, -14.94},
+{-28.74, 0.80, -22.33},
 --Wizards Hill
-  {-21.44, 1.19, -14.92},
+{-23.96, 0.79, -21.79},
 --Cold Spring Glen
-  {-17.98, 1.19, -14.94},
+{-19.10, 0.78, -22.30},
 -- Gardner's Place
-  {-25.31, 1.19, 2.75},
+{-28.76, 0.81, 0.76},
 -- Devil's Hopyard
-  {-21.95, 1.19, 2.83}
+{-23.63, 0.80, 0.66}
 }
 
 local Player_Starting_Position = {
@@ -619,10 +703,6 @@ function getBoardAlliesdeckId()
     return Board_Allies_deck_id
 end
 
--- function getBoardCluedeckId()
---     return Board_Clue_Deck_id
--- end
-
 function getBoardGateBagId()
     return Board_Gate_Bag_id
 end
@@ -671,10 +751,6 @@ end
 function getBoardMonsterBagPosition()
     return Board_Monster_Bag_Position
 end
-
--- function getBoardBankLoanDiscardPosition()
---     return Board_Bank_Loan_Discard
--- end
 
 function getBoardGreenEpicBattledeckid()
     return Board_Green_Epic_Battle_deck_id
@@ -761,6 +837,32 @@ function getYellowMagicalEffectDeckId()
     return Yellow_Magical_Effect_Deck_id
 end
 
+function getGoatEncountersDeckid()
+    return Goat_Encounters_Deck_id
+end
+    
+function getGoatMembershipDeckid()
+    return Goat_Membership_Deck_id
+end
+
+function getGoatRedCorruptionDeckid()
+    return Goat_Red_Corruption_Deck_id
+end
+
+function getGoatGreenCorruptionDeckId()
+    return Goat_Green_Corruption_Deck_Id
+end
+
+function getGoatMonsterBagId()
+    return Goat_Monster_Bag_Id
+end
+
+
+-------------------------- Board-Specific ----------------------------------
+function getBoardRotation(id)
+    return BoardRotation[id[1]]
+end
+
 
 -------------------------- Expansion-Specific ----------------------------------
 ------------------------ get board decks ---------------------------------------
@@ -816,6 +918,452 @@ end
 
 function getInnsmouthUnstable()
     return Innsmouth_Unstable_Solo
+end
+
+function getInnsmouthLookDeckid()
+    return Innsmouth_Look_Deck_id
+end
+
+function getInnsmouthLookDeckpos()
+    return Innsmouth_Look_Deck_pos
+end
+
+function getInnsmouthLookDeckrot()
+    return Innsmouth_Look_Deck_rot
+end
+
+function getInnsmouthFactoryDeckid()
+    return Innsmouth_Factory_Deck_id
+end
+
+function getInnsmouthFactoryDeckpos()
+    return Innsmouth_Factory_Deck_pos
+end
+
+function getInnsmouthFactoryDeckrot()
+    return Innsmouth_Factory_Deck_rot
+end
+
+function getInnsmouthShoreDeckid()
+    return Innsmouth_Shore_Deck_id
+end
+
+function getInnsmouthShoreDeckpos()
+    return Innsmouth_Shore_Deck_pos
+end
+
+function getInnsmouthShoreDeckrot()
+    return Innsmouth_Shore_Deck_rot
+end
+
+function getInnsmouthChurchDeckid()
+    return Innsmouth_Church_Deck_id
+end
+
+function getInnsmouthChurchDeckpos()
+    return Innsmouth_Church_Deck_pos
+end
+
+function getInnsmouthChurchDeckrot()
+    return Innsmouth_Church_Deck_rot
+end
+
+function getInnsmouthDeeponeUprisingTokenpos()
+    return Innsmouth_Deep_one_Uprising_Token_pos
+end
+
+function getInnsmouthDeeponeUprisingTokenrot()
+    return Innsmouth_Church_Deck_rot
+end
+
+function getInnsmouthMonsterbagpos()
+    return Innsmouth_Monster_bag_pos
+end
+
+function getInnsmouthBoardRot()
+    return Innsmouth_Board_rot
+end
+
+function getInnsmouthBoardSca()
+    return Innsmouth_Board_sca
+end
+
+function getInnsmouthClueTokenPos()
+    return Innsmouth_Clue_Tokens_pos
+end
+
+function getDunwichGateMarkerBagid()
+    return Dunwich_Gate_Marker_Bag_id
+end
+
+function getDunwichHorrorDeckid()
+    return Dunwich_Horror_Deck_id
+end
+
+function getDunwichHorrorDeckPos()
+    return Dunwich_Horror_Deck_pos
+end
+
+function getDunwichHorrorDeckDeckRot()
+    return Dunwich_Horror_Deck_rot
+end
+
+function getDunwichVillageCommonsDeckId()
+    return Dunwich_Village_Commons_Deck_id
+end
+
+function getDunwichVillageCommonsDeckPos()
+    return Dunwich_Village_Commons_Deck_pos
+end
+
+function getDunwichVillageCommonsDeckRot()
+    return Dunwich_Village_Commons_Deck_rot
+end
+
+function getDunwichBackwoodsDeckId()
+    return Dunwich_Backwoods_Deck_id 
+end
+
+function getDunwichBackwoodsDeckPos()
+    return Dunwich_Backwoods_Deck_pos
+end
+
+function getDunwichBackwoodsDeckRot()
+    return Dunwich_Backwoods_Deck_rot
+end
+
+function getDunwichBlastedHeathDeckId()
+    return Dunwich_Blasted_Heath_Deck_id
+end
+
+function getDunwichBlastedHeathDeckPos()
+    return Dunwich_Blasted_Heath_Deck_pos
+end
+
+function getDunwichBlastedHeathDeckRot()
+    return Dunwich_Blasted_Heath_Deck_rot
+end
+
+function getDunwichRailPassDeckId()
+    return Dunwich_Rail_Pass_Deck_id
+end
+
+function getDunwichRailPassDeckPos()
+    return Dunwich_Rail_Pass_Deck_pos
+end
+
+function getDunwichRailPassDeckRot()
+    return Dunwich_Rail_Pass_Deck_rot
+end
+
+function getDunwichSheldonGangDeckId()
+    return Dunwich_Sheldon_Gang_Deck_id
+end
+
+function getDunwichSheldonGangDeckPos()
+    return Dunwich_Sheldon_Gang_Deck_pos
+end
+
+function getDunwichSheldonGangDeckRot()
+    return Dunwich_Sheldon_Gang_Deck_rot
+end
+
+function getDunwichConditionDeckId()
+    return Dunwich_Condition_Deck_id
+end
+
+function getDunwichConditionDeckPos()
+    return Dunwich_Condition_Deck_pos
+end
+
+function getDunwichConditionDeckRot()
+    return Dunwich_Condition_Deck_rot
+end
+
+function getDunwichBoardRot()
+    return Dunwich_Board_rot
+end
+
+function getDunwichBoardSca()
+    return Dunwich_Board_sca
+end
+
+function getDunwichHorrorTokenRotation()
+    return Dunwich_Horror_Token_rot
+end
+
+function getDunwichHorrorMonsterRotation()
+    return Dunwich_Horror_Monster_rot
+end
+
+function getDunwichMonsterbagid()
+    return Dunwich_Monster_bag_id
+end
+
+function getDunwichGateMarkerBagid()
+    return Dunwich_Gate_Marker_Bag_id
+end
+
+function getDunwichMonsterbagpos()
+    return Dunwich_Monster_bag_pos
+end
+
+function getDunwichGateMarkerBagpos()
+    return Dunwich_Gate_Marker_Bag_pos
+end
+
+-- Kingsport
+
+function getKingsportCaptainDeckPosition()
+    return Kingsport_Captain_Deck_pos
+end
+
+function getKingsportCaptainDeckRotation()
+    return Kingsport_Captain_Deck_rot
+end
+
+function getKingsportChangedDeckPosition()
+    return Kingsport_Changed_Deck_pos
+end
+
+function getKingsportChangedDeckRotation()
+    return Kingsport_Changed_Deck_rot
+end
+
+function getKingsportHeadDeckPosition()
+    return Kingsport_Head_Deck_pos
+end
+
+function getKingsportHeadDeckRotation()
+    return Kingsport_Head_Deck_rot
+end
+
+function getKingsportHarborsideDeckPosition()
+    return Kingsport_Harborside_Deck_pos
+end
+
+function getKingsportHarborsideDeckRotation()
+    return Kingsport_Harborside_Deck_rot
+end
+
+function getKingsportCentralHillDeckPosition()
+    return Kingsport_Central_Hill_Deck_pos
+end
+
+function getKingsportCentralHillDeckRotation()
+    return Kingsport_Central_Hill_Deck_rot
+end
+
+function getKingsportSouthShoreDeckPosition()
+    return Kingsport_South_Shore_Deck_pos
+end
+
+function getKingsportSouthShoreDeckRotation()
+    return Kingsport_South_Shore_Deck_rot
+end
+
+function getKingsportRiftProgressMarkerRotation()
+    return Kingsport_Rift_Progress_Marker_Bag_rot
+end
+
+function getKingsportBoardScale()
+    return Kingsport_Board_sca
+end
+
+function getKingsportBoardRotation()
+    return Kingsport_Board_rot
+end
+
+-- Yellow
+function getYellowMagicalEffectDeckpos()
+    return Yellow_Magical_Effect_Deck_pos
+end
+
+function getYellowMagicalEffectDeckid()
+    return Yellow_Magical_Effect_Deck_id
+end
+
+function getYellowMagicalEffectDeckrot()
+    return Yellow_Acts_Deck_rot
+end
+
+function getYellowMagicalEffectDeckpos()
+    return Yellow_Magical_Effect_Deck_pos
+end
+
+function getYellowActsDeckid()
+    return Yellow_Acts_Deck_id
+end
+
+function getYellowActsDeckrot()
+    return Yellow_Acts_Deck_rot
+end
+
+function getYellowActsDeckpos()
+    return Yellow_Magical_Effect_Deck_pos
+end
+
+function getYellowOriginalActsDeckid()
+    return Yellow_Original_Acts_Deck_id
+end
+
+function getYellowOriginalActsDeckrot()
+    return Yellow_Original_Acts_Deck_rot
+end
+
+function getYellowOriginalActsDeckpos()
+    return Yellow_Original_Acts_Deck_pos
+end
+
+-- Goat
+function getGoatEncountersDeckPos()
+    return Goat_Encounters_Deck_pos
+end
+    
+function getGoatMembershipDeckPos()
+    return Goat_Membership_Deck_pos
+end
+
+function getGoatRedCorruptionDeckPos()
+    return Goat_Red_Corruption_Deck_pos
+end
+
+function getGoatGreenCorruptionDeckPos()
+    return Goat_Green_Corruption_Deck_pos
+end
+
+function getGoatMonsterBagPos()
+    return Goat_Monster_Bag_pos
+end
+
+function getGoatEncountersDeckRot()
+    return Goat_Encounters_Deck_rot
+end
+    
+function getGoatMembershipDeckRot()
+    return Goat_Membership_Deck_rot
+end
+
+function getGoatRedCorruptionDeckRot()
+    return Goat_Red_Corruption_Deck_rot
+end
+
+function getGoatGreenCorruptionDeckRot()
+    return Goat_Green_Corruption_Deck_rot
+end
+
+function getGoatMonsterBagRot()
+    return Goat_Monster_Bag_rot
+end
+
+------------------------------ Setters ------------------------------------
+
+function setInnsmouthLookDeckid()
+    Innsmouth_Look_Deck_id = id
+end
+
+function setInnsmouthFactoryDeckid()
+    Innsmouth_Factory_Deck_id = id
+end
+
+function setInnsmouthShoreDeckid()
+    Innsmouth_Shore_Deck_id = id
+end
+
+function setInnsmouthChurchDeckid()
+    Innsmouth_Church_Deck_id = id
+end
+
+function setDunwichMonsterbagid(id)
+    Dunwich_Monster_bag_id = id
+end
+
+function setDunwichGateMarkerBagid(id)
+    Dunwich_Gate_Marker_Bag_id = id
+end
+
+function setDunwichBlastedHeathDeckId(id)
+    Dunwich_Blasted_Heath_Deck_id = id
+end
+
+function setDunwichVillageCommonsDeckId(id)
+    Dunwich_Blasted_Heath_Deck_id = id
+end
+
+function setDunwichBackwoodsDeckId(id)
+    Dunwich_Blasted_Heath_Deck_id = id
+end
+
+function setDunwichHorrorDeckId(id)
+    Dunwich_Horror_Deck_id = id
+end
+
+function setDunwichConditionDeckId(id)
+    Dunwich_Condition_Deck_id = id
+end
+
+function setDunwichRailPassDeckId(id)
+    Dunwich_Rail_Pass_Deck_id = id
+end
+
+function setKingsportCaptainDeckId(id)
+    Kingsport_Captain_Deck_id = id
+end
+
+function setKingsportChangedDeckId(id)
+    Kingsport_Changed_Deck_id = id
+end
+
+function setKingsportHeadDeckId(id)
+    Kingsport_Head_Deck_id = id
+end
+
+function setKingsportHarborsideDeckId(id)
+    Kingsport_Harborside_Deck_id = id
+end
+
+function setKingsportCentralHillDeckId(id)
+    Kingsport_Central_Hill_Deck_id = id
+end
+
+function setKingsportSouthShoreDeckId(id)
+    Kingsport_South_Shore_Deck_id = id
+end
+
+-- Yellow
+
+function setYellowActsDeckid(id)
+    Yellow_Acts_Deck_id = id
+end
+
+function setYellowOriginalActsDeckid(id)
+    Yellow_Original_Acts_Deck_id = id
+end
+
+function setYellowMagicalEffectDeckid(id)
+    Yellow_Magical_Effect_Deck_id = id
+end
+
+-- Goat
+
+function setGoatEncountersDeckid(id)
+    Goat_Encounters_Deck_id = id
+end
+    
+function setGoatMembershipDeckid(id)
+    Goat_Membership_Deck_id = id
+end
+
+function setGoatRedCorruptionDeckid(id)
+    Goat_Red_Corruption_Deck_id = id
+end
+
+function setGoatGreenCorruptionDeckId(id)
+    Goat_Green_Corruption_Deck_Id = id
+end
+
+function setGoatMonsterBagId(id)
+    Goat_Monster_Bag_Id = id
 end
 
 

@@ -1,5 +1,5 @@
 --setup
-local SetupVariables = getObjectFromGUID('f9d0b7')
+local SetupVariables = getObjectFromGUID('2a8dee')
 local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 
 local ExpansionDeckShuffler1Id = 'f92f33'
@@ -246,13 +246,15 @@ end
 -- shuffles All the board's Decks -
 function boardDeckRandomizer()
 
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
 
     local decks = SetupVariables.call('getBoardDecksShuffle')
 
     for _, obj in pairs(decks) do
         ShuffleDeck = getObjectFromGUID(obj)
-        ShuffleDeck.randomize()
+        if ShuffleDeck != nil then
+            ShuffleDeck.randomize()
+        end
     end
 end
 
@@ -296,7 +298,7 @@ function Finisher()
     DunwichSet = ControlPanelVariables.call('isDunwichSet')
     GoatSet = ControlPanelVariables.call('isGoatSet')
     PharaohSet = ControlPanelVariables.call('isPharaohSet')
-    SetupVariables = getObjectFromGUID('f9d0b7')
+    SetupVariables = getObjectFromGUID('2a8dee')
     GoatVariables = getObjectFromGUID('293f5a')
 
     GlobalVariables = getObjectFromGUID('7fc89f')
@@ -308,13 +310,13 @@ function Finisher()
     InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
     AllThreeBoards = GlobalVariables.call('getAllThreeBoards')
 
-    local Board_Green_Epic_Battle_deck_id = SetupVariables.call('getBoardGreenEpicBattledeckid')
+--[[     local Board_Green_Epic_Battle_deck_id = SetupVariables.call('getBoardGreenEpicBattledeckid')
     local Board_Green_Epic_Battle_deck = getObjectFromGUID(Board_Green_Epic_Battle_deck_id)
     Board_Green_Epic_Battle_deck.setPosition({-16.01, 5, 14.1})
 
     local Board_Red_Epic_Battle_deck_id = SetupVariables.call('getBoardRedEpicBattledeckid')
     local Board_Red_Epic_Battle_deck = getObjectFromGUID(Board_Red_Epic_Battle_deck_id)
-    Board_Red_Epic_Battle_deck.setName("Epic Battle Deck")
+    Board_Red_Epic_Battle_deck.setName("Epic Battle Deck") --]]
 
     if GoatSet == true then
 
@@ -337,7 +339,7 @@ function Finisher()
         if KingsportSolo == true or KingsportDunwich == true then
             local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagId')
             local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
-            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local SetupVariables = getObjectFromGUID('2a8dee')
 
             local rift1 = KingsportVariables.call('getKingsportRift1')
             local rift2 = KingsportVariables.call('getKingsportRift2')
@@ -364,7 +366,7 @@ function Finisher()
         if InnsmouthKingsport == true then
             local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagId')
             local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
-            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local SetupVariables = getObjectFromGUID('2a8dee')
 
             local rift1 = KingsportVariables.call('getKingsportRift1')
             local rift2 = KingsportVariables.call('getKingsportRift2')
@@ -391,7 +393,7 @@ function Finisher()
         if AllThreeBoards == true then
             local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagId')
             local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
-            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local SetupVariables = getObjectFromGUID('2a8dee')
 
             local rift1 = KingsportVariables.call('getKingsportRift1')
             local rift2 = KingsportVariables.call('getKingsportRift2')
@@ -451,7 +453,7 @@ end
 function UnstableLocations()
 
     --Placing Arkham unstable Locations
-    local SetupVariables = getObjectFromGUID('f9d0b7')
+    local SetupVariables = getObjectFromGUID('2a8dee')
 
     local unstable_Arkham = SetupVariables.call('getArkhamUnstable')
 
@@ -465,7 +467,8 @@ function UnstableLocations()
 
         if InnsmouthSet == true then
             local unstable_Innsmouth = SetupVariables.call('getInnsmouthUnstable')
-            for _, obj in pairs(unstable_Innsmouth) do
+            for _, obj in pairs(unstable_Innsmouth) do
+
                 locationToSet = {}
                 locationToSet.position = {obj[1],obj[2]+0.2,obj[3]}
                 locationToSet.rotation = {0.00, 60.00, 0.00}

@@ -33,7 +33,7 @@ function onLoad(saveState)
     self.createButton(ShuffleUptownButton)
     self.createButton(ShuffleSouthsideButton)
 
-    FixHandZones()
+    --FixHandZones()
 
     if saveState ~= "" then
 

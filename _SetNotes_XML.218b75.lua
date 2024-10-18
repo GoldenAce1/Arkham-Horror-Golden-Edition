@@ -453,7 +453,7 @@ function formatNotebookDunwichHorror()
             for _,obj in ipairs(objectsInZone) do
                 local objName = obj.getName()
                 if objName ~= nil then
-                    if obj.getName() == 'Dunwich Horror Tokens' then
+                    if obj.getName() == 'Dunwich Horror Token' then
                         DunwichHorrorTokens = DunwichHorrorTokens + 1
                     end
                 end

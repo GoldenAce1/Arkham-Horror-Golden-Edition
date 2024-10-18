@@ -13,7 +13,7 @@ local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 local MiskatonicVariables = getObjectFromGUID('b76591')  
 
 --setup
-local SetupVariables = getObjectFromGUID('f9d0b7')
+local SetupVariables = getObjectFromGUID('2a8dee')
 
 -- What is set?
 local LurkerSet = false
@@ -80,9 +80,9 @@ function mixItAllUp()
     DunwichSmallCardsOnly = ControlPanelVariables.call('isDunwichSmallCardsOnly')
     Finisher = getObjectFromGUID(FinisherId)
 
-    EvaluateBoardPlacement()
+    --EvaluateBoardPlacement()
 
-    if InnsmouthSet == true or InnsmouthMonsterOnly == true or InnsmouthSmallCardsOnly == true then
+--[[     if InnsmouthSet == true or InnsmouthMonsterOnly == true or InnsmouthSmallCardsOnly == true then
         BoardPlacement.call('PlaceInnsmouth')
     end
 
@@ -102,11 +102,11 @@ function mixItAllUp()
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
         startLuaCoroutine(self, "coinsidePlaceDunwich") --must use this way to make coroutine in order to wait frames
-    end
+    end --]]
 
     -- Now that the boards are set, let's set the Locations
 
-    function coinsideSetupLocations()
+--[[     function coinsideSetupLocations()
         waitFrames(20)
         Finisher.call('SetupLocations')
         waitFrames(260)
@@ -150,7 +150,7 @@ function mixItAllUp()
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
         startLuaCoroutine(self, "coinsidePlaceLurker") --must use this way to make coroutine in order to wait frames
-    end
+    end --]]
 
     if LurkerGateSet == true then
         BagPlacement.call('placeLurkerBags')
@@ -190,20 +190,20 @@ function mixItAllUp()
         BoardMythosDeck.putObject(MiskatonicMythosDeck)
     end
 
-    Wait.time(function() Finisher.call('boardDeckRandomizer') end,1)
+    Wait.time(function() Finisher.call('boardDeckRandomizer') end,4)
 
-    Wait.time(function() Conan.call('ConanDestroys') end,3)
+    Wait.time(function() Conan.call('ConanDestroys') end,6)
 
     Finisher.call('boardBagsRandomizer')
 
-    Wait.time(function() Finisher.call('Finisher') end,2)
+    Wait.time(function() Finisher.call('Finisher') end,10)
 
 end
 --Counts number of extra boards. If none, skips this step
 -- These board flags are important to know the setup ( check _SetupVariables for the board positions
 -- depending on the number of extra boards)
 -- Btw, don't you love ASCII drawings? I made some with my Ifs... (how I miss switch functions...)
-function EvaluateBoardPlacement()
+--[[ function EvaluateBoardPlacement()
     -- board types - If big expansion apply, only one will be lit
     InnsmouthSolo = false
     KingsportSolo = false
@@ -275,7 +275,7 @@ function EvaluateBoardPlacement()
             GlobalVariables.call('setAllThreeBoards', {AllThreeBoards})
         end
     end
-end
+end --]]
 
 -- For Coroutines, waits X frames
 function waitFrames(frames)

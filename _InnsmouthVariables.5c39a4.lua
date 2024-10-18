@@ -20,6 +20,7 @@ local Innsmouth_Skills_deck_id = 'e87db8'
 
 local Innsmouth_Mythos_deck_id = 'fe4b0f'
 local Innsmouth_Gate_deck_id = '462d23'
+ 
 
 -- Innsmouth Specific Items
 local Innsmouth_Look_Deck_id = '38d9f4'
@@ -34,7 +35,7 @@ local Innsmouth_Mask_Bag_id = '6fd3a4'
 
 -- Position: {-20.10, 1.16,-3.38}
 -- Rotation: {0,89.99,0}
--- Scale: {5.26,1.00,5.26}
+-- Scale: {6.85, 1.00, 6.85}
 local Innsmouth_Board_Id = 'bd605e'
 
 
@@ -57,23 +58,23 @@ InnsmouthDecks={ '38d9f4','64a8bb','f6b4c1','9b96e6'
        -- to the board
 local InnsmouthPositions = {
   [Innsmouth_Bag_id] = {-78.13, 1.5, -30.12},
-  [Innsmouth_Mythos_deck_id] = {-78.13, 1.5, -23.55},
-  [Innsmouth_Gate_deck_id] = {-78.13, 1.5, -21.14},
-  [Innsmouth_Northside_deck_id] = {-78.13, 1.5, -18.98},
-  [Innsmouth_Downtown_deck_id] = {-78.13, 1.5, -16.57},
-  [Innsmouth_Easttown_deck_id] = {-78.13, 1.5, -14.25},
-  [Innsmouth_Merchant_deck_id] = {-78.13, 1.5, -11.85},
-  [Innsmouth_Rivertown_deck_id] = {-78.13, 1.5, -9.32},
-  [Innsmouth_Miskatonic_deck_id] = {-78.13, 1.5, -6.91},
-  [Innsmouth_French_deck_id] = {-78.13, 1.5, -4.34},
-  [Innsmouth_Uptown_deck_id] = {-78.13, 1.5, -1.87},
-  [Innsmouth_Southside_deck_id] = {-78.13, 1.5, 0.61},
-  [Innsmouth_Skills_deck_id] = {-78.13, 1.5, 2.99},
+  --[Innsmouth_Mythos_deck_id] = {-78.13, 1.5, -23.55},
+  --[Innsmouth_Gate_deck_id] = {-78.13, 1.5, -21.14},
+  --[Innsmouth_Northside_deck_id] = {-78.13, 1.5, -18.98},
+  --[Innsmouth_Downtown_deck_id] = {-78.13, 1.5, -16.57},
+  --[Innsmouth_Easttown_deck_id] = {-78.13, 1.5, -14.25},
+  --[Innsmouth_Merchant_deck_id] = {-78.13, 1.5, -11.85},
+  --[Innsmouth_Rivertown_deck_id] = {-78.13, 1.5, -9.32},
+  --[Innsmouth_Miskatonic_deck_id] = {-78.13, 1.5, -6.91},
+  --[Innsmouth_French_deck_id] = {-78.13, 1.5, -4.34},
+  --[Innsmouth_Uptown_deck_id] = {-78.13, 1.5, -1.87},
+  --[Innsmouth_Southside_deck_id] = {-78.13, 1.5, 0.61},
+  --[Innsmouth_Skills_deck_id] = {-78.13, 1.5, 2.99},
 
-  [Innsmouth_Look_Deck_id] = {-78.13, 1.5, 14},
-  [Innsmouth_Factory_Deck_id] = {-78.13, 1.5, 16.15},
-  [Innsmouth_Shore_Deck_id] = {-78.13, 1.5, 19.09},
-  [Innsmouth_Church_Deck_id] = {-78.13, 1.5, 22.21},
+  --[Innsmouth_Look_Deck_id] = {-78.13, 1.5, 14},
+  --[Innsmouth_Factory_Deck_id] = {-78.13, 1.5, 16.15},
+  --[Innsmouth_Shore_Deck_id] = {-78.13, 1.5, 19.09},
+  --[Innsmouth_Church_Deck_id] = {-78.13, 1.5, 22.21},
   [Innsmouth_Deep_one_Uprising_Token_id] = {-78.13, 1.5, 25.67},
   [Innsmouth_Monster_bag_id] = {-78.13, 1.5, 27.62},
   [Innsmouth_Clue_Tokens_id] = {-78.13, 1.5, 29.62},
@@ -452,10 +453,10 @@ function scaleDownInnsmouthBoard()
 end
 
 --Scales the board to its original dimensions
--- Scale: {5.26,1.00,5.26}
+-- Scale: {6.85, 1.00, 6.85}
 function scaleUpInnsmouthBoard()
     innsmouthBoard = getObjectFromGUID(Innsmouth_Board_Id)
-    innsmouthBoard.scale({5.26,1.00,5.26})
+    innsmouthBoard.scale({6.85, 1.00, 6.85})
 end
 --------------------------------- Board ---------------------------------------
 

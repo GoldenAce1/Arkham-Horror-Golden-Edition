@@ -7,17 +7,10 @@ local SetupVariablesNew = getObjectFromGUID('2a8dee')
 local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 
 --Placement
--- local LurkerPlacementTable = getObjectFromGUID('50aa7b')
 local LurkerPlacementTable = getObjectFromGUID('088dbc')
--- local PharaohPlacement = getObjectFromGUID('3b428a')
 local PharaohPlacementTable = getObjectFromGUID('2ae858')
--- local GoatPlacement = getObjectFromGUID('dfcecd')
 local GoatPlacementTable = getObjectFromGUID('f9567f')
--- local YellowPlacement = getObjectFromGUID('9cd357')
 local YellowPlacementTable = getObjectFromGUID('6dd14f')
--- local InnsmouthPlacement = getObjectFromGUID('27b7ac')
--- local KingsportPlacement = getObjectFromGUID('674ce4')
--- local DunwichPlacement = getObjectFromGUID('d05de5')
 local InnsmouthPlacementTable = getObjectFromGUID('55c8a4')
 local KingsportPlacementTable = getObjectFromGUID('5ac3e6')
 local DunwichPlacementTable = getObjectFromGUID('27d633')
@@ -42,6 +35,20 @@ local KingsportVariables = getObjectFromGUID('00ac75')
 local InnsmouthVariables = getObjectFromGUID('5c39a4')
 local GoatVariables = getObjectFromGUID('293f5a')
 local DunwichVariables = getObjectFromGUID('5932f9')
+local GlobalVariablesId = '7fc89f'
+local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+
+-- board types - If big expansion apply, only one will be lit
+local InnsmouthSolo = false
+local KingsportSolo = false
+local DunwichSolo = false
+local KingsportDunwich = false
+local InnsmouthKingsport = false
+local InnsmouthDunwich = false
+-- The bravest man of all - All boards!
+local AllThreeBoards = false
+
+local CountExtraBoards = 0
 
 local delay = 5
 local delay2 = 10
@@ -94,15 +101,16 @@ function performSetup()
         -- count = count + mediumDelay
     end
 
+    -- How Many boards do we use?
+    EvaluateBoardPlacement()    
+
     --    Add all the base setups you want.
     -- Since we might be putting cards on top of these, these go first
     if DunwichSet == true then
         function coinsideDunwich()
 
-            DunwichPlacementTable.call('SetDunwichComponentsOnTable',LurkerGateSet)
-            DunwichPlacementTable.call('SetDunwichMonstersOnTable')
-            -- DunwichPlacement.call('SetDunwichComponentsOnTable',LurkerGateSet)
-            -- DunwichPlacement.call('SetDunwichMonstersOnTable')
+            DunwichPlacementTable.call('SetNewDunwichComponentsOnTable',LurkerGateSet)
+           -- DunwichPlacementTable.call('SetNewDunwichMonstersOnTable',LurkerGateSet)
 
             local DunwichScriptZoneId = DunwichVariables.call('getDunwichScriptingZone')
             local DunwichScriptZone = getObjectFromGUID(DunwichScriptZoneId)
@@ -120,8 +128,8 @@ function performSetup()
 
     if DunwichSet == false and DunwichMonsterOnly == true then
         function coinsideDunwichMonsters()
-            DunwichPlacementTable.call('SetDunwichMonstersOnTable')
-            -- DunwichPlacement.call('SetDunwichMonstersOnTable')
+            DunwichPlacementTable.call('SetNewDunwichMonstersOnTable',LurkerGateSet)
+
             DunwichReady = true
             setDunwichReady(DunwichReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -137,11 +145,6 @@ function performSetup()
             DunwichPlacementTable.call('placeCommon')
             DunwichPlacementTable.call('placeUnique')
             DunwichPlacementTable.call('placeSpells')
-            -- DunwichPlacement.call('placeSkills')
-            -- DunwichPlacement.call('placeAllies')
-            -- DunwichPlacement.call('placeCommon')
-            -- DunwichPlacement.call('placeUnique')
-            -- DunwichPlacement.call('placeSpells')
             DunwichReady = true
             waitFrames(30)
             setDunwichReady(DunwichReady)
@@ -158,8 +161,8 @@ function performSetup()
                 yieldWhileFalse(DunwichReady, "DunwichReady")
             end
 
-            KingsportPlacementTable.call('SetKingsportComponentsOnTable',LurkerGateSet)
-            KingsportPlacementTable.call('SetKingsportMonstersOnTable')
+            KingsportPlacementTable.call('SetNewKingsportComponentsOnTable',LurkerGateSet)
+            --KingsportPlacementTable.call('SetKingsportMonstersOnTable')
             -- KingsportPlacement.call('SetKingsportComponentsOnTable',LurkerGateSet)
             -- KingsportPlacement.call('SetKingsportMonstersOnTable')
 
@@ -197,11 +200,6 @@ function performSetup()
         KingsportPlacementTable.call('placeCommon')
         KingsportPlacementTable.call('placeUnique')
         KingsportPlacementTable.call('placeSpells')
-        -- KingsportPlacement.call('placeSkills')
-        -- KingsportPlacement.call('placeAllies')
-        -- KingsportPlacement.call('placeCommon')
-        -- KingsportPlacement.call('placeUnique')
-        -- KingsportPlacement.call('placeSpells')
         KingsportReady = true
         setKingsportReady(KingsportReady)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -217,10 +215,8 @@ function performSetup()
                 yieldWhileFalse(KingsportReady, "KingsportReady")
             end
 
-            InnsmouthPlacementTable.call('SetInnsmouthComponentsOnTable')
-            InnsmouthPlacementTable.call('SetInnsmouthMonstersOnTable')
-            -- InnsmouthPlacement.call('SetInnsmouthComponentsOnTable')
-            -- InnsmouthPlacement.call('SetInnsmouthMonstersOnTable')
+            InnsmouthPlacementTable.call('SetNewInnsmouthComponentsOnTable')
+           -- InnsmouthPlacementTable.call('SetInnsmouthMonstersOnTable')
 
             local InnsmouthScriptZoneId = InnsmouthVariables.call('getInnsmouthScriptingZone')
             local InnsmouthScriptZone = getObjectFromGUID(InnsmouthScriptZoneId)
@@ -237,7 +233,6 @@ function performSetup()
 
     if InnsmouthSet == false and InnsmouthMonsterOnly == true then
         function coinsideInnsmouthMonsters()
-            -- InnsmouthPlacement.call('SetInnsmouthMonstersOnTable')
             InnsmouthPlacementTable.call('SetInnsmouthMonstersOnTable')
             InnsmouthReady = true
             setInnsmouthReady(InnsmouthReady)
@@ -248,7 +243,7 @@ function performSetup()
 
     if InnsmouthSet == false and InnsmouthSmallCardsOnly == true then
     function coinsideInnsmouthSmallCards()
-        InnsmouthPlacementTable.call('placeSkills')
+        InnsmouthPlacementTable.call('SetNewInnsmouthSmallCardsOnTable')
         -- InnsmouthPlacement.call('placeSkills')
         InnsmouthReady = true
         setInnsmouthReady(InnsmouthReady)
@@ -296,10 +291,7 @@ function performSetup()
 
     if LurkerSet == false and LurkerSmallCardsOnly == true then
     function coinsideLurkerSmallCards()
-        LurkerPlacementTable.call('placeSkills')
-        LurkerPlacementTable.call('placeCommon')
-        LurkerPlacementTable.call('placeUnique')
-        LurkerPlacementTable.call('placeSpells')
+        LurkerPlacementTable.call('SetNewLurkerSmallCardsOnTable')
         setLurkerReady(LurkerReady)
         LurkerReady = true
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -315,7 +307,7 @@ function performSetup()
                 yieldWhileFalse(LurkerReady, "LurkerReady")
             end
 
-            PharaohPlacementTable.call('SetPharaohComponentsOnTable')
+            PharaohPlacementTable.call('SetNewPharaohComponentsOnTable')
             -- PharaohPlacement.call('SetPharaohComponentsOnTable')
 
             local PharaohScriptZoneId = PharaohVariables.call('getPharaohScriptingZone')
@@ -339,11 +331,7 @@ function performSetup()
         PharaohPlacementTable.call('placeCommon')
         PharaohPlacementTable.call('placeUnique')
         PharaohPlacementTable.call('placeSpells')
-        -- PharaohPlacement.call('placeSkills')
-        -- PharaohPlacement.call('placeAllies')
-        -- PharaohPlacement.call('placeCommon')
-        -- PharaohPlacement.call('placeUnique')
-        -- PharaohPlacement.call('placeSpells')
+
         PharaohReady = true
         setPharaohReady(PharaohReady)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -359,10 +347,7 @@ function performSetup()
                 yieldWhileFalse(PharaohReady, "PharaohReady")
             end
 
-            -- GoatPlacement.call('SetGoatComponentsOnTable')
-            GoatPlacementTable.call('SetGoatComponentsOnTable')
-            -- GoatPlacement.call('SetGoatMonstersOnTable')
-            GoatPlacementTable.call('SetGoatMonstersOnTable')
+            GoatPlacementTable.call('SetNewGoatComponentsOnTable')
 
             local GoatScriptZoneId = GoatVariables.call('getGoatScriptingZone')
             local GoatScriptZone = getObjectFromGUID(GoatScriptZoneId)
@@ -375,13 +360,12 @@ function performSetup()
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
         startLuaCoroutine(self, "coinsideGoat") --must use this way to make coroutine in order to wait frames
-        -- count = count + delay2
     end
 
     if GoatSet == false and GoatMonsterOnly == true then
         function coinsideGoatMonster()
             -- GoatPlacement.call('SetGoatMonstersOnTable')
-            GoatPlacementTable.call('SetGoatMonstersOnTable')
+            GoatPlacementTable.call('SetNewGoatMonstersOnTable')
             GoatReady = true
             setGoatReady(GoatReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -391,14 +375,8 @@ function performSetup()
 
     if GoatSet == false and GoatSmallCardsOnly == true then
         function coinsideGoatSmallCards()
-            -- GoatPlacement.call('placeSkills')
-            -- GoatPlacement.call('placeCommon')
-            -- GoatPlacement.call('placeUnique')
-            -- GoatPlacement.call('placeSpells')
-            GoatPlacementTable.call('placeSkills')
-            GoatPlacementTable.call('placeCommon')
-            GoatPlacementTable.call('placeUnique')
-            GoatPlacementTable.call('placeSpells')
+            GoatPlacementTable.call('SetNewGoatSmallCardsOnTable')
+
             GoatReady = true
             setGoatReady(GoatReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -434,10 +412,8 @@ function performSetup()
                 yieldWhileFalse(GoatReady, "GoatReady")
             end
 
-            -- YellowPlacement.call('SetYellowComponentsOnTable')
-            -- YellowPlacement.call('PlaceActAccordingly')
-            YellowPlacementTable.call('SetYellowComponentsOnTable')
-            YellowPlacementTable.call('PlaceActAccordingly')
+            YellowPlacementTable.call('SetNewYellowComponentsOnTable')
+          --  YellowPlacementTable.call('PlaceActAccordingly')
 
             local YellowScriptZoneId = GoatVariables.call('getGoatScriptingZone')
             local YellowScriptZone = getObjectFromGUID(YellowScriptZoneId)
@@ -455,10 +431,6 @@ function performSetup()
 
     if YellowSet == false and YellowSmallCardsOnly == true then
         function coinsideYellowSmallCards()
-            -- YellowPlacement.call('placeSkills')
-            -- YellowPlacement.call('placeCommon')
-            -- YellowPlacement.call('placeUnique')
-            -- YellowPlacement.call('placeSpells')
             YellowPlacementTable.call('placeSkills')
             YellowPlacementTable.call('placeCommon')
             YellowPlacementTable.call('placeUnique')
@@ -1670,4 +1642,82 @@ end
 
 function setDunwichReady(flag)
     DunwichReady = flag
+end
+
+--Counts number of extra boards. If none, skips this step
+-- These board flags are important to know the setup ( check _SetupVariables for the board positions
+-- depending on the number of extra boards)
+-- Btw, don't you love ASCII drawings? I made some with my Ifs... (how I miss switch functions...)
+function EvaluateBoardPlacement()
+    -- board types - If big expansion apply, only one will be lit
+    InnsmouthSolo = false
+    KingsportSolo = false
+    DunwichSolo = false
+    KingsportDunwich = false
+    InnsmouthKingsport = false
+    InnsmouthDunwich = false
+    AllThreeBoards = false
+
+    GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+
+    GlobalVariables.call('setInnsmouthSolo', {InnsmouthSolo})
+    GlobalVariables.call('setKingsportSolo', {KingsportSolo})
+    GlobalVariables.call('setDunwichSolo', {DunwichSolo})
+    GlobalVariables.call('setInnsmouthDunwich', {InnsmouthDunwich})
+    GlobalVariables.call('setInnsmouthKingsport', {InnsmouthKingsport})
+    GlobalVariables.call('setKingsportDunwich', {KingsportDunwich})
+    GlobalVariables.call('setAllThreeBoards', {AllThreeBoards})
+
+    if InnsmouthSet == true then
+        CountExtraBoards = CountExtraBoards + 1
+    end
+
+    if KingsportSet == true then
+        CountExtraBoards = CountExtraBoards + 1
+    end
+
+    if DunwichSet == true then
+        CountExtraBoards = CountExtraBoards + 1
+    end
+
+    if CountExtraBoards > 0 then
+        -- one board
+        if CountExtraBoards == 1 then
+            if InnsmouthSet == true then
+                InnsmouthSolo = true
+                GlobalVariables.call('setInnsmouthSolo', {InnsmouthSolo})
+            end
+            if KingsportSet == true then
+                KingsportSolo = true
+                GlobalVariables.call('setKingsportSolo', {KingsportSolo})
+            end
+            if DunwichSet == true then
+                DunwichSolo = true
+                GlobalVariables.call('setDunwichSolo', {DunwichSolo})
+            end
+        end
+        -- Two Boards
+        if CountExtraBoards == 2 then
+            if InnsmouthSet == true then
+                if KingsportSet == true then
+                    InnsmouthKingsport = true
+                    GlobalVariables.call('setInnsmouthKingsport', {InnsmouthKingsport})
+                else
+                    InnsmouthDunwich = true
+                    GlobalVariables.call('setInnsmouthDunwich', {InnsmouthDunwich})
+                end
+            else
+                -- Since Innsmouth is out of the game and there are two extra boards...
+                KingsportDunwich = true
+                GlobalVariables.call('setKingsportDunwich', {KingsportDunwich})
+            end
+
+        end
+
+        if CountExtraBoards == 3 then
+            -- Iron man!
+            AllThreeBoards = true
+            GlobalVariables.call('setAllThreeBoards', {AllThreeBoards})
+        end
+    end
 end

@@ -177,56 +177,56 @@ end
  -- y is the height over the table and setting it to
  -- a number higher than zero will make it fall down
  -- to the board
- ["Innsmouth_ScrZone_Devil_Reef"] = {-24.69, 2.61, 3.41},
- ["Innsmouth_ScrZone_Jail"] = {-24.25, 2.61, -15.15},
- ["Innsmouth_ScrZone_Deep_Rising"] = {-20.20, 1.02, 7.89},
- ["Innsmouth_ScrZone_Sawbone_Alley"] = {-25.59, 2.61, -10.23},
- ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-25.02, 2.61, -6.51},
- ["Innsmouth_ScrZone_Church_Green"] = {-21.10, 2.61, -8.62},
- ["Innsmouth_ScrZone_Factory_District"] = {-19.77, 2.61, -13.81},
- ["Innsmouth_ScrZone_First_National_Grocery"] = {-15.98, 2.61, -15.74},
- ["Innsmouth_ScrZone_Gilman_House_Hotel"] = {-15.87, 2.61, -12.17},
- ["Innsmouth_ScrZone_Marsh_Refinery"] = {-16.08, 2.61, -8.51},
- ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-17.86, 2.61, -4.60},
- ["Innsmouth_ScrZone_Joe_Sargents"] = {-21.73, 2.61, -1.18},
- ["Innsmouth_ScrZone_Falcon_Point"] = {-16.49, 2.61, -0.30},
- ["Innsmouth_ScrZone_Yha_Nthlei"] = {-18.96, 2.61, 3.39},
- ["Dunwich_ScrZone_Whateley_Farm"] = {-39.10, 2.61, -15.12},
- ["Dunwich_ScrZone_Wizards_Hill"] = {-35.42, 2.61, -15.24},
- ["Dunwich_ScrZone_Cold_Spring"] = {-31.75, 2.61, -15.08},
- ["Dunwich_ScrZone_Backwoods"] = {-36.58, 2.61, -10.64},
- ["Dunwich_ScrZone_Sentinel_Hill"] = {-35.53, 2.61, -6.29},
- ["Dunwich_ScrZone_Village_Commons"] = {-32.71, 2.61, -6.30},
- ["Dunwich_ScrZone_Darkes_Carnival"] = {-29.59, 2.61, -11.09},
- ["Dunwich_ScrZone_Bishop_Brooke"] = {-29.09, 2.61, -6.35},
- ["Dunwich_ScrZone_Dunwich_Village"] = {-29.58, 2.61, -1.91},
- ["Dunwich_ScrZone_Blasted_Heath"] = {-36.57, 2.61, -1.95},
- ["Dunwich_ScrZone_Gardners_Place"] = {-39.12, 2.61, 2.59},
- ["Dunwich_ScrZone_Devils_Hopyard"] = {-35.19, 2.61, 2.50},
- ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-30.69, 2.61, 1.94},
- ["Dunwich_ScrZone_Another_Time"] = {-31.52, 2.61, 7.56},
- ["Dunwich_ScrZone_Lost_Carcosa"] = {-37.87, 2.61, 7.78},
- ["Dunwich_ScrZone_D_Horror"] = {-40.37, 1.35, -6.30},
- ["Kingsport_ScrZone_Hall_School"] = {-42.79, 1.25, -6.18},
- ["Kingsport_ScrZone_607_Water_Street"] = {-51.34, 1.25, -11.67},
- ["Kingsport_ScrZone_Central_Hill"] = {-47.45, 1.25, -11.26},
- ["Kingsport_ScrZone_Congregational_Hospital"] = {-47.73, 1.25, -15.64},
- ["Kingsport_ScrZone_Harborside"] = {-48.58, 1.25, -6.15},
- ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-52.88, 1.25, -8.39},
- ["Kingsport_ScrZone_Wireless_Station"] = {-52.07, 1.25, -0.04},
- ["Kingsport_ScrZone_Artists_Colony"] = {-42.99, 1.25, -10.72},
+ ["Innsmouth_ScrZone_Devil_Reef"] = {-27.97, 2.53, 1.73},
+ ["Innsmouth_ScrZone_Jail"] = {-27.53, 2.53, -22.29},
+ ["Innsmouth_ScrZone_Deep_Rising"] = {-22.27, 2.53, 7.89},
+ ["Innsmouth_ScrZone_Sawbone_Alley"] = {-29.09, 2.53, -16.02},
+ ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-28.52, 2.53, -10.89},
+ ["Innsmouth_ScrZone_Church_Green"] = {-23.54, 2.53, -13.73},
+ ["Innsmouth_ScrZone_Factory_District"] = {-21.80, 2.53, -20.60},
+ ["Innsmouth_ScrZone_First_National_Grocery"] = {-16.74, 2.53, -23.19},
+ ["Innsmouth_ScrZone_Gilman_House_Hotel"] = {-16.58, 2.53, -18.37},
+ ["Innsmouth_ScrZone_Marsh_Refinery"] = {-17.01, 2.53, -13.57},
+ ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-19.25, 2.53, -8.67},
+ ["Innsmouth_ScrZone_Joe_Sargents"] = {-24.23, 2.53, -4.28},
+ ["Innsmouth_ScrZone_Falcon_Point"] = {-17.39, 2.53, -2.90},
+ ["Innsmouth_ScrZone_Yha_Nthlei"] = {-20.56, 2.53, 1.85},
+ ["Dunwich_ScrZone_Whateley_Farm"] = {-46.82, 2.53, -22.46},
+ ["Dunwich_ScrZone_Wizards_Hill"] = {-42.12, 2.53, -22.36},
+ ["Dunwich_ScrZone_Cold_Spring"] = {-37.26, 2.53, -22.36},
+ ["Dunwich_ScrZone_Backwoods"] = {-43.59, 2.53, -16.50},
+ ["Dunwich_ScrZone_Sentinel_Hill"] = {-42.25, 2.53, -10.87},
+ ["Dunwich_ScrZone_Village_Commons"] = {-38.48, 2.53, -10.82},
+ ["Dunwich_ScrZone_Darkes_Carnival"] = {-34.54, 2.53, -17.26},
+ ["Dunwich_ScrZone_Bishop_Brooke"] = {-33.90, 2.53, -10.94},
+ ["Dunwich_ScrZone_Dunwich_Village"] = {-34.50, 2.53, -5.15},
+ ["Dunwich_ScrZone_Blasted_Heath"] = {-43.60, 2.53, -5.18},
+ ["Dunwich_ScrZone_Gardners_Place"] = {-46.96, 2.53, 0.57},
+ ["Dunwich_ScrZone_Devils_Hopyard"] = {-41.76, 2.53, 0.55},
+ ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-35.97, 2.53, -0.16},
+ ["Dunwich_ScrZone_Another_Time"] = {-36.85, 2.53, 7.25},
+ ["Dunwich_ScrZone_Lost_Carcosa"] = {-45.06, 2.53, 7.49},
+ ["Dunwich_ScrZone_D_Horror"] = {-48.43, 2.53, -10.70},
+ ["Kingsport_ScrZone_Hall_School"] = {-51.69, 2.53, -10.97},
+ ["Kingsport_ScrZone_607_Water_Street"] = {-62.72, 2.53, -18.04},
+ ["Kingsport_ScrZone_Central_Hill"] = {-57.64, 2.53, -17.45},
+ ["Kingsport_ScrZone_Congregational_Hospital"] = {-58.14, 2.53, -23.23},
+ ["Kingsport_ScrZone_Harborside"] = {-59.20, 2.53, -10.85},
+ ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-64.69, 2.53, -13.82},
+ ["Kingsport_ScrZone_Wireless_Station"] = {-63.69, 2.53, -3.00},
+ ["Kingsport_ScrZone_Artists_Colony"] = {-51.71, 2.53, -16.78},
  ["Kingsport_ScrZone_7th_House"] = {-43.33, 1.25, -15.04},
- ["Kingsport_ScrZone_Neils_Curiosity"] = {-43.26, 1.25, -1.79},
+ ["Kingsport_ScrZone_Neils_Curiosity"] = {-52.30, 2.53, -5.25},
  ["Kingsport_ScrZone_North_Point_Lighthouse"] = {-52.77, 1.25, -4.93},
- ["Kingsport_ScrZone_The_Causeway"] = {-47.86, 1.25, -1.78},
- ["Kingsport_ScrZone_St_Erasmus"] = {-52.46, 1.25, -15.64},
- ["Kingsport_ScrZone_Strange_High_House"] = {-52.75, 1.25, 3.49},
- ["Kingsport_ScrZone_South_Shore"] = {-46.19, 1.25, -6.16},
- ["Kingsport_ScrZone_The_Underworld"] = {-45.55, 1.25, 7.93},
- ["Kingsport_ScrZone_Unknown_Kadath"] = {-51.63, 1.25, 7.90},
- ["Kingsport_Scrzone_RiftProgress1"] = {-48.15, 1.25, 1.12},
- ["Kingsport_Scrzone_RiftProgress2"] = {-45.45, 1.25, 1.10},
- ["Kingsport_Scrzone_RiftProgress3"] = {-42.68, 1.25, 1.11}
+ ["Kingsport_ScrZone_The_Causeway"] = {-64.64, 2.53, -9.27},
+ ["Kingsport_ScrZone_St_Erasmus"] = {-64.23, 2.53, -23.22},
+ ["Kingsport_ScrZone_Strange_High_House"] = {-64.46, 2.53, 1.65},
+ ["Kingsport_ScrZone_South_Shore"] = {-56.04, 2.53, -10.86},
+ ["Kingsport_ScrZone_The_Underworld"] = {-54.95, 2.53, 7.38},
+ ["Kingsport_ScrZone_Unknown_Kadath"] = {-63.10, 2.53, 7.33},
+ ["Kingsport_Scrzone_RiftProgress1"] = {-58.70, 2.53, -1.32},
+ ["Kingsport_Scrzone_RiftProgress2"] = {-55.01, 2.53, -1.42},
+ ["Kingsport_Scrzone_RiftProgress3"] = {-51.40, 2.53, -1.38}
   }
 
   local BoardPositionsScrZonesInnsmouthSolo = {
@@ -234,20 +234,20 @@ end
  -- y is the height over the table and setting it to
  -- a number higher than zero will make it fall down
  -- to the board
- ["Innsmouth_ScrZone_Devil_Reef"] = {-24.69, 2.61, 3.41},
- ["Innsmouth_ScrZone_Jail"] = {-24.25, 2.61, -15.15},
- ["Innsmouth_ScrZone_Deep_Rising"] = {-20.20, 1.02, 7.89},
+ ["Innsmouth_ScrZone_Devil_Reef"] = {-27.97, 2.53, 1.73},
+ ["Innsmouth_ScrZone_Jail"] = {-27.53, 2.53, -22.29},
+ ["Innsmouth_ScrZone_Deep_Rising"] = {-22.27, 2.53, 7.89},
  ["Innsmouth_ScrZone_Sawbone_Alley"] = {-25.59, 2.61, -10.23},
- ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-25.02, 2.61, -6.51},
- ["Innsmouth_ScrZone_Church_Green"] = {-21.10, 2.61, -8.62},
- ["Innsmouth_ScrZone_Factory_District"] = {-19.77, 2.61, -13.81},
- ["Innsmouth_ScrZone_First_National_Grocery"] = {-15.98, 2.61, -15.74},
- ["Innsmouth_ScrZone_Gilman_House_Hotel"] =  {-15.87, 2.61, -12.17},
- ["Innsmouth_ScrZone_Marsh_Refinery"] = {-16.08, 2.61, -8.51},
- ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-17.86, 2.61, -4.60},
- ["Innsmouth_ScrZone_Joe_Sargents"] = {-21.73, 2.61, -1.18},
- ["Innsmouth_ScrZone_Falcon_Point"] = {-16.49, 2.61, -0.30},
- ["Innsmouth_ScrZone_Yha_Nthlei"] = {-18.96, 2.61, 3.39}
+ ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-28.52, 2.53, -10.89},
+ ["Innsmouth_ScrZone_Church_Green"] = {-23.54, 2.53, -13.73},
+ ["Innsmouth_ScrZone_Factory_District"] = {-21.80, 2.53, -20.60},
+ ["Innsmouth_ScrZone_First_National_Grocery"] = {-16.74, 2.53, -23.19},
+ ["Innsmouth_ScrZone_Gilman_House_Hotel"] =  {-16.58, 2.53, -18.37},
+ ["Innsmouth_ScrZone_Marsh_Refinery"] = {-17.01, 2.53, -13.57},
+ ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-19.25, 2.53, -8.67},
+ ["Innsmouth_ScrZone_Joe_Sargents"] = {-24.23, 2.53, -4.28},
+ ["Innsmouth_ScrZone_Falcon_Point"] = {-17.39, 2.53, -2.90},
+ ["Innsmouth_ScrZone_Yha_Nthlei"] = {-20.56, 2.53, 1.85}
   }
 
   local BoardPositionsScrZonesDunwichSolo = {
@@ -255,22 +255,22 @@ end
  -- y is the height over the table and setting it to
  -- a number higher than zero will make it fall down
  -- to the board
- ["Dunwich_ScrZone_Whateley_Farm"] = {-24.95, 1.11, -14.99},
- ["Dunwich_ScrZone_Wizards_Hill"] = {-21.26, 2.61, -15.15},
- ["Dunwich_ScrZone_Cold_Spring"] = {-17.56, 1.11, -14.92},
- ["Dunwich_ScrZone_Backwoods"] = {-22.40, 1.11, -10.47},
- ["Dunwich_ScrZone_Sentinel_Hill"] = {-21.37, 1.11, -6.12},
- ["Dunwich_ScrZone_Village_Commons"] = {-18.53, 1.11, -6.10},
- ["Dunwich_ScrZone_Darkes_Carnival"] = {-15.40, 1.11, -10.91},
- ["Dunwich_ScrZone_Bishop_Brooke"] = {-14.89, 1.11, -6.21},
- ["Dunwich_ScrZone_Dunwich_Village"] = {-15.38, 1.11, -1.74},
- ["Dunwich_ScrZone_Blasted_Heath"] = {-22.39, 1.11, -1.76},
- ["Dunwich_ScrZone_Gardners_Place"] = {-24.96, 1.11, 2.79},
- ["Dunwich_ScrZone_Devils_Hopyard"] = {-21.02, 1.11, 2.72},
- ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-16.54, 1.11, 2.12},
- ["Dunwich_ScrZone_Another_Time"] = {-17.35, 1.11, 7.71},
- ["Dunwich_ScrZone_Lost_Carcosa"] = {-23.66, 1.11, 7.94},
- ["Dunwich_ScrZone_D_Horror"] = {-26.07, 1.35, -6.30}
+ ["Dunwich_ScrZone_Whateley_Farm"] = {-28.67, 2.53, -22.49},
+ ["Dunwich_ScrZone_Wizards_Hill"] = {-23.95, 2.53, -22.40},
+ ["Dunwich_ScrZone_Cold_Spring"] = {-19.07, 2.53, -22.39},
+ ["Dunwich_ScrZone_Backwoods"] = {-25.37, 2.53, -16.54},
+ ["Dunwich_ScrZone_Sentinel_Hill"] = {-24.05, 3.40, -10.90},
+ ["Dunwich_ScrZone_Village_Commons"] = {-20.24, 2.53, -10.86},
+ ["Dunwich_ScrZone_Darkes_Carnival"] = {-16.37, 2.53, -17.14},
+ ["Dunwich_ScrZone_Bishop_Brooke"] = {-15.71, 3.48, -10.89},
+ ["Dunwich_ScrZone_Dunwich_Village"] = {-16.41, 3.17, -5.14},
+ ["Dunwich_ScrZone_Blasted_Heath"] = {-25.51, 3.19, -5.16},
+ ["Dunwich_ScrZone_Gardners_Place"] = {-28.75, 3.32, 0.56},
+ ["Dunwich_ScrZone_Devils_Hopyard"] = {-23.54, 2.70, 0.59},
+ ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-17.65, 3.01, -0.17},
+ ["Dunwich_ScrZone_Another_Time"] = {-18.93, 3.01, 7.22},
+ ["Dunwich_ScrZone_Lost_Carcosa"] = {-26.86, 2.53, 7.46},
+ ["Dunwich_ScrZone_D_Horror"] = {-30.34, 2.52, -10.78}
   }
 
   local BoardPositionsScrZonesKingsportSolo = {
@@ -278,26 +278,26 @@ end
  -- y is the height over the table and setting it to
  -- a number higher than zero will make it fall down
  -- to the board
- ["Kingsport_ScrZone_Hall_School"] = {-14.90, 1.25, -6.36},
- ["Kingsport_ScrZone_607_Water_Street"] = {-23.40, 1.25, -11.86},
- ["Kingsport_ScrZone_Central_Hill"] = {-19.55, 1.25, -11.42},
- ["Kingsport_ScrZone_Congregational_Hospital"] = {-19.85, 1.25, -15.81},
- ["Kingsport_ScrZone_Harborside"] = {-20.69, 1.25, -6.34},
- ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-25.02, 1.25, -8.56},
- ["Kingsport_ScrZone_Wireless_Station"] = {-24.18, 1.25, -0.19},
- ["Kingsport_ScrZone_Artists_Colony"] = {-15.15, 1.25, -10.87},
- ["Kingsport_ScrZone_7th_House"] = {-15.50, 1.25, -15.19},
- ["Kingsport_ScrZone_Neils_Curiosity"] = {-15.46, 1.25,-1.95},
- ["Kingsport_ScrZone_North_Point_Lighthouse"] = {-24.91, 1.25, -5.08},
- ["Kingsport_ScrZone_The_Causeway"] = {-20.07, 1.25, -1.98},
- ["Kingsport_ScrZone_St_Erasmus"] = {-24.62, 1.25, -15.81},
- ["Kingsport_ScrZone_Strange_High_House"] = {-24.83, 1.25, 3.32},
- ["Kingsport_ScrZone_South_Shore"] = {-18.31, 1.25, -6.30},
- ["Kingsport_ScrZone_The_Underworld"] = {-17.66, 1.25, 7.72},
- ["Kingsport_ScrZone_Unknown_Kadath"] = {-23.73, 1.25, 7.74},
- ["Kingsport_Scrzone_RiftProgress1"] = {-20.31, 1.25, 0.95},
- ["Kingsport_Scrzone_RiftProgress2"] = {-17.51, 1.25, 0.96},
- ["Kingsport_Scrzone_RiftProgress3"] = {-14.77, 1.25, 0.98}
+ ["Kingsport_ScrZone_Hall_School"] = {-15.37, 2.53, -11.02},
+ ["Kingsport_ScrZone_607_Water_Street"] = {-26.62, 2.53, -18.06},
+ ["Kingsport_ScrZone_Central_Hill"] = {-21.56, 2.53, -17.55},
+ ["Kingsport_ScrZone_Congregational_Hospital"] = {-21.96, 2.53, -23.26},
+ ["Kingsport_ScrZone_Harborside"] = {-23.05, 1.25, -10.85},
+ ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-28.52, 2.53, -13.85},
+ ["Kingsport_ScrZone_Wireless_Station"] = {-27.53, 2.53, -2.95},
+ ["Kingsport_ScrZone_Artists_Colony"] = {-15.52, 2.53, -16.80},
+ ["Kingsport_ScrZone_7th_House"] = {-16.03, 2.53, -22.43},
+ ["Kingsport_ScrZone_Neils_Curiosity"] = {-16.11, 2.53, -5.31},
+ ["Kingsport_ScrZone_North_Point_Lighthouse"] = {-28.47, 2.53, -9.30},
+ ["Kingsport_ScrZone_The_Causeway"] = {-21.97, 2.53, -5.32},
+ ["Kingsport_ScrZone_St_Erasmus"] = {-27.95, 2.53, -23.31},
+ ["Kingsport_ScrZone_Strange_High_House"] = {-28.33, 2.53, 1.62},
+ ["Kingsport_ScrZone_South_Shore"] = {-19.89, 2.53, -10.85},
+ ["Kingsport_ScrZone_The_Underworld"] = {-18.85, 2.53, 7.38},
+ ["Kingsport_ScrZone_Unknown_Kadath"] = {-26.99, 2.53, 7.41},
+ ["Kingsport_Scrzone_RiftProgress1"] = {-22.47, 2.53, -1.39},
+ ["Kingsport_Scrzone_RiftProgress2"] = {-18.94, 2.53, -1.38},
+ ["Kingsport_Scrzone_RiftProgress3"] = {-15.18, 2.53, -1.45}
   }
 
   local BoardPositionsScrZonesKingsportDunwich = {
@@ -305,42 +305,42 @@ end
  -- y is the height over the table and setting it to
  -- a number higher than zero will make it fall down
  -- to the board
- ["Kingsport_ScrZone_Hall_School"] = {-14.90, 1.25, -6.36},
- ["Kingsport_ScrZone_607_Water_Street"] = {-23.40, 1.25, -11.86},
- ["Kingsport_ScrZone_Central_Hill"] = {-19.55, 1.25, -11.42},
- ["Kingsport_ScrZone_Congregational_Hospital"] = {-19.85, 1.25, -15.81},
- ["Kingsport_ScrZone_Harborside"] = {-20.69, 1.25, -6.34},
- ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-25.02, 1.25, -8.56},
- ["Kingsport_ScrZone_Wireless_Station"] = {-24.18, 1.25, -0.19},
- ["Kingsport_ScrZone_Artists_Colony"] = {-15.15, 1.25, -10.87},
- ["Kingsport_ScrZone_7th_House"] = {-15.50, 1.25, -15.19},
+ ["Kingsport_ScrZone_Hall_School"] = {-15.37, 2.53, -11.02},
+ ["Kingsport_ScrZone_607_Water_Street"] = {-26.62, 2.53, -18.06},
+ ["Kingsport_ScrZone_Central_Hill"] = {-21.56, 2.53, -17.55},
+ ["Kingsport_ScrZone_Congregational_Hospital"] = {-21.96, 2.53, -23.26},
+ ["Kingsport_ScrZone_Harborside"] = {-23.05, 1.25, -10.85},
+ ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-28.52, 2.53, -13.85},
+ ["Kingsport_ScrZone_Wireless_Station"] = {-27.53, 2.53, -2.95},
+ ["Kingsport_ScrZone_Artists_Colony"] = {-15.52, 2.53, -16.80},
+ ["Kingsport_ScrZone_7th_House"] = {-16.03, 2.53, -22.43},
  ["Kingsport_ScrZone_Neils_Curiosity"] = {-15.46, 1.25, -1.95},
- ["Kingsport_ScrZone_North_Point_Lighthouse"] = {-24.91, 1.25, -5.08},
- ["Kingsport_ScrZone_The_Causeway"] = {-20.07, 1.25, -1.98},
- ["Kingsport_ScrZone_St_Erasmus"] = {-24.62, 1.25, -15.81},
- ["Kingsport_ScrZone_Strange_High_House"] = {-24.83, 1.25, 3.32},
- ["Kingsport_ScrZone_South_Shore"] = {-18.31, 1.25, -6.30},
- ["Kingsport_ScrZone_The_Underworld"] = {-17.66, 1.25, 7.72},
- ["Kingsport_ScrZone_Unknown_Kadath"] = {-23.73, 1.25, 7.74},
- ["Kingsport_Scrzone_RiftProgress1"] = {-20.31, 1.25, 0.95},
- ["Kingsport_Scrzone_RiftProgress2"] = {-17.51, 1.25, 0.96},
- ["Kingsport_Scrzone_RiftProgress3"] = {-14.77, 1.25, 0.98},
- ["Dunwich_ScrZone_Whateley_Farm"] = {-39.10, 2.61, -15.12},
- ["Dunwich_ScrZone_Wizards_Hill"] = {-35.42, 2.61, -15.24},
+ ["Kingsport_ScrZone_North_Point_Lighthouse"] = {-28.47, 2.53, -9.30},
+ ["Kingsport_ScrZone_The_Causeway"] = {-21.97, 2.53, -5.32},
+ ["Kingsport_ScrZone_St_Erasmus"] = {-27.95, 2.53, -23.31},
+ ["Kingsport_ScrZone_Strange_High_House"] = {-28.33, 2.53, 1.62},
+ ["Kingsport_ScrZone_South_Shore"] = {-19.89, 2.53, -10.85},
+ ["Kingsport_ScrZone_The_Underworld"] = {-18.85, 2.53, 7.38},
+ ["Kingsport_ScrZone_Unknown_Kadath"] = {-26.99, 2.53, 7.41},
+ ["Kingsport_Scrzone_RiftProgress1"] = {-22.47, 2.53, -1.39},
+ ["Kingsport_Scrzone_RiftProgress2"] = {-18.94, 2.53, -1.38},
+ ["Kingsport_Scrzone_RiftProgress3"] = {-15.18, 2.53, -1.45},
+ ["Dunwich_ScrZone_Whateley_Farm"] = {-46.82, 2.53, -22.46},
+ ["Dunwich_ScrZone_Wizards_Hill"] = {-42.12, 2.53, -22.36},
  ["Dunwich_ScrZone_Cold_Spring"] = {-31.75, 1.23, -15.08},
- ["Dunwich_ScrZone_Backwoods"] = {-36.58, 2.61, -10.64},
- ["Dunwich_ScrZone_Sentinel_Hill"] = {-35.53, 2.61, -6.29},
- ["Dunwich_ScrZone_Village_Commons"] = {-32.71, 2.61, -6.30},
- ["Dunwich_ScrZone_Darkes_Carnival"] = {-29.59, 2.61, -11.09},
- ["Dunwich_ScrZone_Bishop_Brooke"] = {-29.09, 2.61, -6.35},
- ["Dunwich_ScrZone_Dunwich_Village"] = {-29.58, 2.61, -1.91},
- ["Dunwich_ScrZone_Blasted_Heath"] = {-36.57, 2.61, -1.95},
- ["Dunwich_ScrZone_Gardners_Place"] = {-39.12, 2.61, 2.59},
- ["Dunwich_ScrZone_Devils_Hopyard"] = {-35.19, 2.61, 2.50},
- ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-30.69, 2.61, 1.94},
- ["Dunwich_ScrZone_Another_Time"] = {-31.52, 2.61, 7.56},
- ["Dunwich_ScrZone_Lost_Carcosa"] = {-37.87, 2.61, 7.78},
- ["Dunwich_ScrZone_D_Horror"] = {-40.37, 1.35, -6.30}
+ ["Dunwich_ScrZone_Backwoods"] = {-43.59, 2.53, -16.50},
+ ["Dunwich_ScrZone_Sentinel_Hill"] = {-42.25, 2.53, -10.87},
+ ["Dunwich_ScrZone_Village_Commons"] = {-38.48, 2.53, -10.82},
+ ["Dunwich_ScrZone_Darkes_Carnival"] = {-34.54, 2.53, -17.26},
+ ["Dunwich_ScrZone_Bishop_Brooke"] = {-33.90, 2.53, -10.94},
+ ["Dunwich_ScrZone_Dunwich_Village"] = {-34.50, 2.53, -5.15},
+ ["Dunwich_ScrZone_Blasted_Heath"] = {-43.60, 2.53, -5.18},
+ ["Dunwich_ScrZone_Gardners_Place"] = {-46.96, 2.53, 0.57},
+ ["Dunwich_ScrZone_Devils_Hopyard"] = {-41.76, 2.53, 0.55},
+ ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-35.97, 2.53, -0.16},
+ ["Dunwich_ScrZone_Another_Time"] = {-36.85, 2.53, 7.25},
+ ["Dunwich_ScrZone_Lost_Carcosa"] = {-45.06, 2.53, 7.49},
+ ["Dunwich_ScrZone_D_Horror"] = {-48.43, 2.53, -10.70}
   }
 
   local BoardPositionsScrZonesInnsmouthKingsport = {
@@ -348,40 +348,40 @@ end
  -- y is the height over the table and setting it to
  -- a number higher than zero will make it fall down
  -- to the board
- ["Innsmouth_ScrZone_Devil_Reef"] = {-24.69, 2.61, 3.41},
- ["Innsmouth_ScrZone_Jail"] = {-24.25, 2.61, -15.15},
- ["Innsmouth_ScrZone_Deep_Rising"] = {-20.20, 1.02, 7.89},
+ ["Innsmouth_ScrZone_Devil_Reef"] = {-27.97, 2.53, 1.73},
+ ["Innsmouth_ScrZone_Jail"] = {-27.53, 2.53, -22.29},
+ ["Innsmouth_ScrZone_Deep_Rising"] = {-22.27, 2.53, 7.89},
  ["Innsmouth_ScrZone_Sawbone_Alley"] = {-25.59, 2.61, -10.23},
- ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-25.02, 2.61, -6.51},
- ["Innsmouth_ScrZone_Church_Green"] = {-21.10, 2.61, -8.62},
- ["Innsmouth_ScrZone_Factory_District"] = {-19.77, 2.61, -13.81},
- ["Innsmouth_ScrZone_First_National_Grocery"] = {-15.98, 2.61, -15.74},
- ["Innsmouth_ScrZone_Gilman_House_Hotel"] =  {-15.87, 2.61, -12.17},
- ["Innsmouth_ScrZone_Marsh_Refinery"] = {-16.08, 2.61, -8.51},
- ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-17.86, 2.61, -4.60},
- ["Innsmouth_ScrZone_Joe_Sargents"] = {-21.73, 2.61, -1.18},
- ["Innsmouth_ScrZone_Falcon_Point"] = {-16.49, 2.61, -0.30},
- ["Innsmouth_ScrZone_Yha_Nthlei"] = {-18.96, 2.61, 3.39},
- ["Kingsport_ScrZone_Hall_School"] = {-28.84, 0.82, -6.31},
- ["Kingsport_ScrZone_607_Water_Street"] = {-37.40, 0.83, -11.83},
- ["Kingsport_ScrZone_Central_Hill"] = {-33.55, 0.83, -11.42},
- ["Kingsport_ScrZone_Congregational_Hospital"] = {-33.82, 0.82, -15.76},
- ["Kingsport_ScrZone_Harborside"] = {-34.60, 0.83, -6.28},
- ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-38.92, 0.83, -8.57},
- ["Kingsport_ScrZone_Wireless_Station"] = {-38.09, 0.84, -0.17},
- ["Kingsport_ScrZone_Artists_Colony"] = {-29.11, 0.82, -10.83},
- ["Kingsport_ScrZone_7th_House"] = {-29.44, 0.82, -15.19},
- ["Kingsport_ScrZone_Neils_Curiosity"] = {-29.33, 0.82, -1.91},
+ ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-28.52, 2.53, -10.89},
+ ["Innsmouth_ScrZone_Church_Green"] = {-23.54, 2.53, -13.73},
+ ["Innsmouth_ScrZone_Factory_District"] = {-21.80, 2.53, -20.60},
+ ["Innsmouth_ScrZone_First_National_Grocery"] = {-16.74, 2.53, -23.19},
+ ["Innsmouth_ScrZone_Gilman_House_Hotel"] =  {-16.58, 2.53, -18.37},
+ ["Innsmouth_ScrZone_Marsh_Refinery"] = {-17.01, 2.53, -13.57},
+ ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-19.25, 2.53, -8.67},
+ ["Innsmouth_ScrZone_Joe_Sargents"] = {-24.23, 2.53, -4.28},
+ ["Innsmouth_ScrZone_Falcon_Point"] = {-17.39, 2.53, -2.90},
+ ["Innsmouth_ScrZone_Yha_Nthlei"] = {-20.56, 2.53, 1.85},
+ ["Kingsport_ScrZone_Hall_School"] = {-33.50, 2.53, -10.85},
+ ["Kingsport_ScrZone_607_Water_Street"] = {-44.94, 2.53, -17.98},
+ ["Kingsport_ScrZone_Central_Hill"] = {-39.87, 2.53, -17.51},
+ ["Kingsport_ScrZone_Congregational_Hospital"] = {-40.36, 2.53, -23.13},
+ ["Kingsport_ScrZone_Harborside"] = {-41.33, 2.53, -10.81},
+ ["Kingsport_ScrZone_Rope_And_Anchor_Commons"] = {-46.89, 2.53, -13.72},
+ ["Kingsport_ScrZone_Wireless_Station"] = {-45.89, 2.53, -2.91},
+ ["Kingsport_ScrZone_Artists_Colony"] = {-33.80, 2.53, -16.69},
+ ["Kingsport_ScrZone_7th_House"] = {-34.53, 2.53, -22.19},
+ ["Kingsport_ScrZone_Neils_Curiosity"] = {-34.46, 2.53, -5.15},
  ["Kingsport_ScrZone_North_Point_Lighthouse"] = {-38.88, 0.83, -5.05},
- ["Kingsport_ScrZone_The_Causeway"] = {-33.92, 0.83, -1.94},
- ["Kingsport_ScrZone_St_Erasmus"] = {-38.56, 0.83, -15.77},
- ["Kingsport_ScrZone_Strange_High_House"] = {-38.80, 0.84, 3.35},
- ["Kingsport_ScrZone_South_Shore"] = {-32.23, 0.83, -6.27},
- ["Kingsport_ScrZone_The_Underworld"] = {-31.62, 0.83, 7.73},
- ["Kingsport_ScrZone_Unknown_Kadath"] = {-37.69, 0.84, 7.74},
- ["Kingsport_Scrzone_RiftProgress1"] = {-34.29, 1.25, 0.97},
- ["Kingsport_Scrzone_RiftProgress2"] = {-31.50, 1.25, 0.97},
- ["Kingsport_Scrzone_RiftProgress3"] = {-28.77, 1.25, 0.98}
+ ["Kingsport_ScrZone_The_Causeway"] = {-40.32, 2.53, -5.17},
+ ["Kingsport_ScrZone_St_Erasmus"] = {-46.44, 2.53, -23.14},
+ ["Kingsport_ScrZone_Strange_High_House"] = {-46.65, 2.53, 1.78},
+ ["Kingsport_ScrZone_South_Shore"] = {-38.28, 2.53, -10.72},
+ ["Kingsport_ScrZone_The_Underworld"] = {-37.08, 3.45, 7.38},
+ ["Kingsport_ScrZone_Unknown_Kadath"] = {-45.69, 3.36, 7.39},
+ ["Kingsport_Scrzone_RiftProgress1"] = {-40.82, 3.41, -1.33},
+ ["Kingsport_Scrzone_RiftProgress2"] = {-37.31, 2.53, -1.29},
+ ["Kingsport_Scrzone_RiftProgress3"] = {-33.70, 2.53, -1.32}
   }
 
   local BoardPositionsScrZonesInnsmouthDunwich = {
@@ -389,36 +389,36 @@ end
  -- y is the height over the table and setting it to
  -- a number higher than zero will make it fall down
  -- to the board
- ["Innsmouth_ScrZone_Devil_Reef"] = {-24.69, 2.61, 3.41},
- ["Innsmouth_ScrZone_Jail"] = {-24.25, 2.61, -15.15},
- ["Innsmouth_ScrZone_Deep_Rising"] = {-20.20, 1.02, 7.89},
+ ["Innsmouth_ScrZone_Devil_Reef"] = {-27.97, 2.53, 1.73},
+ ["Innsmouth_ScrZone_Jail"] = {-27.53, 2.53, -22.29},
+ ["Innsmouth_ScrZone_Deep_Rising"] = {-22.27, 2.53, 7.89},
  ["Innsmouth_ScrZone_Sawbone_Alley"] = {-25.59, 2.61, -10.23},
- ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-25.02, 2.61, -6.51},
- ["Innsmouth_ScrZone_Church_Green"] = {-21.10, 2.61, -8.62},
- ["Innsmouth_ScrZone_Factory_District"] = {-19.77, 2.61, -13.81},
- ["Innsmouth_ScrZone_First_National_Grocery"] = {-15.98, 2.61, -15.74},
- ["Innsmouth_ScrZone_Gilman_House_Hotel"] =  {-15.87, 2.61, -12.17},
- ["Innsmouth_ScrZone_Marsh_Refinery"] = {-16.08, 2.61, -8.51},
- ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-17.86, 2.61, -4.60},
- ["Innsmouth_ScrZone_Joe_Sargents"] = {-21.73, 2.61, -1.18},
- ["Innsmouth_ScrZone_Falcon_Point"] = {-16.49, 2.61, -0.30},
- ["Innsmouth_ScrZone_Yha_Nthlei"] = {-18.96, 2.61, 3.39},
- ["Dunwich_ScrZone_Whateley_Farm"] = {-39.10, 2.61, -15.12},
- ["Dunwich_ScrZone_Wizards_Hill"] = {-35.42, 2.61, -15.24},
- ["Dunwich_ScrZone_Cold_Spring"] = {-31.75, 2.61, -15.08},
- ["Dunwich_ScrZone_Backwoods"] = {-36.58, 2.61, -10.64},
- ["Dunwich_ScrZone_Sentinel_Hill"] = {-35.53, 2.61, -6.29},
- ["Dunwich_ScrZone_Village_Commons"] = {-32.71, 2.61, -6.30},
- ["Dunwich_ScrZone_Darkes_Carnival"] = {-29.59, 2.61, -11.09},
- ["Dunwich_ScrZone_Bishop_Brooke"] = {-29.09, 2.61, -6.35},
- ["Dunwich_ScrZone_Dunwich_Village"] = {-29.58, 2.61, -1.91},
- ["Dunwich_ScrZone_Blasted_Heath"] = {-36.57, 2.61, -1.95},
- ["Dunwich_ScrZone_Gardners_Place"] = {-39.12, 2.61, 2.59},
- ["Dunwich_ScrZone_Devils_Hopyard"] = {-35.19, 2.61, 2.50},
- ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-30.69, 2.61, 1.94},
- ["Dunwich_ScrZone_Another_Time"] = {-31.52, 2.61, 7.56},
- ["Dunwich_ScrZone_Lost_Carcosa"] = {-37.87, 2.61, 7.78},
- ["Dunwich_ScrZone_D_Horror"] = {-40.37, 1.35, -6.30}
+ ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-28.52, 2.53, -10.89},
+ ["Innsmouth_ScrZone_Church_Green"] = {-23.54, 2.53, -13.73},
+ ["Innsmouth_ScrZone_Factory_District"] = {-21.80, 2.53, -20.60},
+ ["Innsmouth_ScrZone_First_National_Grocery"] = {-16.74, 2.53, -23.19},
+ ["Innsmouth_ScrZone_Gilman_House_Hotel"] =  {-16.58, 2.53, -18.37},
+ ["Innsmouth_ScrZone_Marsh_Refinery"] = {-17.01, 2.53, -13.57},
+ ["Innsmouth_ScrZone_Innsmouth_Shore"] = {-19.25, 2.53, -8.67},
+ ["Innsmouth_ScrZone_Joe_Sargents"] = {-24.23, 2.53, -4.28},
+ ["Innsmouth_ScrZone_Falcon_Point"] = {-17.39, 2.53, -2.90},
+ ["Innsmouth_ScrZone_Yha_Nthlei"] = {-20.56, 2.53, 1.85},
+ ["Dunwich_ScrZone_Whateley_Farm"] = {-46.82, 2.53, -22.46},
+ ["Dunwich_ScrZone_Wizards_Hill"] = {-42.12, 2.53, -22.36},
+ ["Dunwich_ScrZone_Cold_Spring"] = {-37.26, 2.53, -22.36},
+ ["Dunwich_ScrZone_Backwoods"] = {-43.59, 2.53, -16.50},
+ ["Dunwich_ScrZone_Sentinel_Hill"] = {-42.25, 2.53, -10.87},
+ ["Dunwich_ScrZone_Village_Commons"] = {-38.48, 2.53, -10.82},
+ ["Dunwich_ScrZone_Darkes_Carnival"] = {-34.54, 2.53, -17.26},
+ ["Dunwich_ScrZone_Bishop_Brooke"] = {-33.90, 2.53, -10.94},
+ ["Dunwich_ScrZone_Dunwich_Village"] = {-34.50, 2.53, -5.15},
+ ["Dunwich_ScrZone_Blasted_Heath"] = {-43.60, 2.53, -5.18},
+ ["Dunwich_ScrZone_Gardners_Place"] = {-46.96, 2.53, 0.57},
+ ["Dunwich_ScrZone_Devils_Hopyard"] = {-41.76, 2.53, 0.55},
+ ["Dunwich_ScrZone_Harney_Jones_Shack"] = {-35.97, 2.53, -0.16},
+ ["Dunwich_ScrZone_Another_Time"] = {-36.85, 2.53, 7.25},
+ ["Dunwich_ScrZone_Lost_Carcosa"] = {-45.06, 2.53, 7.49},
+ ["Dunwich_ScrZone_D_Horror"] = {-48.43, 2.53, -10.70}
 }
 
 -- Getters
@@ -829,403 +829,413 @@ end
 -- Setters end
 
 function getInnsmouthScrZoneDevilReefRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneJailRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneDeepRisingRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 271.74, 0.00}
 end
 
 function getInnsmouthScrZoneSawboneAlleyRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneEsotericDagonRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneChurchGreenRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneFactoryDistrictRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneFirstNationalGroceryRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneGilmanHouseHotelRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneMarshRefineryRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneInnsmouthShoreRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneJoeSargentsRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneFalconPointRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getInnsmouthScrZoneYhaNthleiRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
+-- Dunwich
+
 function getDunwichScrZoneWhateleyFarmRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneWizardsHillRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneColdSpringRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneBackwoodsRotation()
-     return  {0.00, 270, 0.00}
+     return  {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneSentinelHillRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneVillageCommonsRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneDarkesCarnivalRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneBishopBrookeRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneDunwichVillageRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneBlastedHeathRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneGardnersPlaceRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneDevilsHopyardRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneHarneyJonesShackRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneAnotherTimeRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneLostCarcosaRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
 function getDunwichScrZoneDHorrorRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 270.10, 0.00}
 end
 
+-- Kingsport
+
 function getKingsportScrZoneHallSchoolRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZone607WaterStreetRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneCentralHillRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneCongregationalHospitalRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneHarborsideRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneRopeAndAnchorCommonsRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneWirelessStationRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneArtistsColonyRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZone7thHouseRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneNeilsCuriosityRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneNorthPointLighthouseRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneTheCausewayRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneStErasmusRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneStrangeHighHouseRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneSouthShoreRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneTheUnderworldRotation()
-     return  {0.00, 270, 0.00}
+     return  {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrZoneUnknownKadathRotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrzoneRiftProgress1Rotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrzoneRiftProgress2Rotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
 
 function getKingsportScrzoneRiftProgress3Rotation()
-     return {0.00, 270, 0.00}
+     return {0.00, 269.27, 0.00}
 end
+
+--Innsmouth Scale
 
 function getInnsmouthScrZoneDevilReefScale()
      return {3.48, 4.00, 4.84}
 end
 
 function getInnsmouthScrZoneJailScale()
-     return {4.14, 4.00, 5.65}
+     return {6.12, 5.10, 7.42}
 end
 
 function getInnsmouthScrZoneDeepRisingScale()
-     return {4.84, 0.96, 13.88}
+     return {5.94, 5.10, 17.87}
 end
 
 function getInnsmouthScrZoneSawboneAlleyScale()
-     return {3.91, 4.00, 2.89}
+     return {5.42, 5.10, 4.12}
 end
 
 function getInnsmouthScrZoneEsotericDagonScale()
-     return {3.07, 4.00, 3.73}
+     return {4.37, 5.10, 5.31}
 end
 
 function getInnsmouthScrZoneChurchGreenScale()
-     return {3.64, 4.00, 2.71}
+     return {5.77, 5.10, 3.66}
 end
 
 function getInnsmouthScrZoneFactoryDistrictScale()
-     return {3.80, 4.00, 2.56}
+     return {5.69, 5.10, 3.52}
 end
 
 function getInnsmouthScrZoneFirstNationalGroceryScale()
-     return {3.28, 4.00, 4.86}
+     return {4.37, 5.10, 6.39}
 end
 
 function getInnsmouthScrZoneGilmanHouseHotelScale()
-     return {3.17, 4.00, 4.67}
+     return {4.44, 5.10, 6.37}
 end
 
 function getInnsmouthScrZoneMarshRefineryScale()
-     return {3.56, 4.00, 3.76}
+     return {4.17, 5.10, 5.37}
 end
 
 function getInnsmouthScrZoneInnsmouthShoreScale()
-     return {3.82, 4.00, 2.49}
+     return {5.35, 5.10, 3.51}
 end
 
 function getInnsmouthScrZoneJoeSargentsScale()
-     return {3.36, 4.00, 2.16}
+     return {4.98, 5.10, 3.63}
 end
 
 function getInnsmouthScrZoneFalconPointScale()
-     return {3.48, 4.00, 5.82}
+     return {4.37, 5.10, 7.90}
 end
 
 function getInnsmouthScrZoneYhaNthleiScale()
-     return {3.48, 4.00, 5.13}
+     return {4.53, 5.10, 6.85}
 end
 
+-- Dunwich Scale
+
 function getDunwichScrZoneWhateleyFarmScale()
-     return {4.39, 4.00, 3.50}
+     return {4.88, 5.10, 4.58}
 end
 
 function getDunwichScrZoneWizardsHillScale()
-     return {3.40, 4.00, 3.72}
+     return {4.43, 5.10, 4.43}
 end
 
 function getDunwichScrZoneColdSpringScale()
-     return {3.81, 4.00, 3.56}
+     return {4.54, 5.10, 4.48}
 end
 
 function getDunwichScrZoneBackwoodsScale()
-     return  {4.02, 4.00, 2.20}
+     return  {5.12, 5.10, 2.94}
 end
 
 function getDunwichScrZoneSentinelHillScale()
-     return {3.39, 4.00, 1.74}
+     return {4.53, 5.10, 2.32}
 end
 
 function getDunwichScrZoneVillageCommonsScale()
-     return {4.15, 4.00, 2.46}
+     return {5.16, 5.10, 2.99}
 end
 
 function getDunwichScrZoneDarkesCarnivalScale()
-     return {3.68, 4.00, 4.48}
+     return {4.33, 5.10, 5.62}
 end
 
 function getDunwichScrZoneBishopBrookeScale()
-     return {3.73, 4.00, 3.73}
+     return {4.31, 5.10, 4.49}
 end
 
 function getDunwichScrZoneDunwichVillageScale()
-     return {3.62, 4.00, 4.76}
+     return {4.53, 5.10, 5.87}
 end
 
 function getDunwichScrZoneBlastedHeathScale()
-     return {4.07, 4.00, 2.20}
+     return {5.28, 5.10, 2.94}
 end
 
 function getDunwichScrZoneGardnersPlaceScale()
-     return {3.58, 4.00, 3.45}
+     return {4.47, 5.10, 4.40}
 end
 
 function getDunwichScrZoneDevilsHopyardScale()
-     return {3.47, 4.00, 4.32}
+     return {4.35, 5.10, 5.79}
 end
 
 function getDunwichScrZoneHarneyJonesShackScale()
-     return {3.47, 4.00, 4.32}
+     return {4.54, 5.10, 5.44}
 end
 
 function getDunwichScrZoneAnotherTimeScale()
-     return {4.91, 4.00, 4.92}
+     return {6.50, 5.10, 6.09}
 end
 
 function getDunwichScrZoneLostCarcosaScale()
-     return {4.95, 4.00, 4.44}
+     return {6.87, 5.10, 5.82}
 end
 
 function getDunwichScrZoneDHorrorScale()
-     return {4.68, 1.00, 1.27}
+     return {6.40, 5.10, 1.60}
 end
 
+-- Kingsport
+
 function getKingsportScrZoneHallSchoolScale()
-     return {3.26, 4.00, 3.48}
+     return {4.26, 5.10, 4.54}
 end
 
 function getKingsportScrZone607WaterStreetScale()
-     return {3.19, 4.00, 3.28}
+     return {4.26, 5.10, 4.44}
 end
 
 function getKingsportScrZoneCentralHillScale()
-     return {3.83, 4.00, 2.13}
+     return {5.16, 5.10, 2.96}
 end
 
 function getKingsportScrZoneCongregationalHospitalScale()
-     return {3.03, 4.00, 4.20}
+     return {4.23, 5.10, 5.39}
 end
 
 function getKingsportScrZoneHarborsideScale()
-     return {3.93, 4.00, 2.24}
+     return {5.05, 5.10, 2.89}
 end
 
 function getKingsportScrZoneRopeAndAnchorCommonsScale()
-     return {3.19, 4.00, 4.27}
+     return {4.11, 5.10, 5.59}
 end
 
 function getKingsportScrZoneWirelessStationScale()
-     return {3.31, 4.00, 4.20}
+     return {4.26, 5.10, 5.47}
 end
 
 function getKingsportScrZoneArtistsColonyScale()
-     return {3.35, 4.00, 3.70}
+     return {4.17, 5.10, 4.56}
 end
 
 function getKingsportScrZone7thHouseScale()
-     return {3.52, 4.00, 3.42}
+     return {4.33, 5.10, 4.61}
 end
 
 function getKingsportScrZoneNeilsCuriosityScale()
-     return {3.44, 4.00, 4.50}
+     return {4.16, 5.10, 5.86}
 end
 
 function getKingsportScrZoneNorthPointLighthouseScale()
-     return {3.27, 4.00, 4.36}
+     return {4.24, 5.10, 5.72}
 end
 
 function getKingsportScrZoneTheCausewayScale()
-     return {3.42, 4.00, 4.00}
+     return {4.19, 5.10, 5.39}
 end
 
 function getKingsportScrZoneStErasmusScale()
-     return {3.07, 4.00, 3.35}
+     return {4.22, 5.10, 4.50}
 end
 
 function getKingsportScrZoneStrangeHighHouseScale()
-     return {3.41, 4.00, 4.57}
+     return {4.22, 5.10, 5.98}
 end
 
 function getKingsportScrZoneSouthShoreScale()
-     return {4.14, 4.00, 2.20}
+     return {5.26, 5.10, 3.04}
 end
 
 function getKingsportScrZoneTheUnderworldScale()
-     return  {4.99, 4.00, 4.70}
+     return  {6.20, 5.10, 5.69}
 end
 
 function getKingsportScrZoneUnknownKadathScale()
-     return {5.31, 4.00, 4.79}
+     return {6.23, 5.10, 5.99}
 end
 
 function getKingsportScrzoneRiftProgress1Scale()
-     return {2.07, 3.00, 2.23}
+     return {2.61, 5.10, 2.93}
 end
 
 function getKingsportScrzoneRiftProgress2Scale()
-     return {2.03, 3.00, 2.27}
+     return {2.86, 5.10, 2.97}
 end
 
 function getKingsportScrzoneRiftProgress3Scale()
-     return {2.02, 3.00, 2.29}
+     return {2.85, 5.10, 3.21}
 end
 
 --Returns a vector with the placing positions for the object id given

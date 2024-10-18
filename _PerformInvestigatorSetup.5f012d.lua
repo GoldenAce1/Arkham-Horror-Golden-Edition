@@ -365,7 +365,7 @@ function SetupFixedSpecialItems(FixedSpecialItems, FixedSpecialPosition, FixedSp
         end
 
         if ItemName == 'Bank Loan' then
-            local SetupVariables = getObjectFromGUID('f9d0b7')
+            local SetupVariables = getObjectFromGUID('2a8dee')
             local BankLoandeckId = SetupVariables.call('getBankLoanId')
             local BankLoandeck = getObjectFromGUID(BankLoandeckId)
             SpecialItem = BankLoandeck.takeObject({
