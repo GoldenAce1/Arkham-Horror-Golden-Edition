@@ -94,7 +94,7 @@ function SetNewLurkerComponentsOnTable()
     
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
-    local LurkerBagId = LurkerVariables.call('getLurkerBagId')
+    local LurkerBagId = SetupVariablesNew.call('getLurkerBagId')
     
     --Get the bag
     local LurkerBag = getObjectFromGUID(LurkerBagId)

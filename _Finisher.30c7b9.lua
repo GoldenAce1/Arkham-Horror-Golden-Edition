@@ -284,7 +284,7 @@ function boardBagsRandomizer()
         local KingsportRiftProgressBag = getObjectFromGUID(KingsportRiftProgressBagId)
         KingsportRiftProgressBag.randomize()
 
-        local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagId')
+        local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagid')
         local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
         KingsportRiftMarkerBag.randomize()
     end
@@ -298,7 +298,8 @@ function Finisher()
     DunwichSet = ControlPanelVariables.call('isDunwichSet')
     GoatSet = ControlPanelVariables.call('isGoatSet')
     PharaohSet = ControlPanelVariables.call('isPharaohSet')
-    SetupVariables = getObjectFromGUID('2a8dee')
+    YellowSet = ControlPanelVariables.call('isYellowSet')    
+    SetupVariablesNew = getObjectFromGUID('2a8dee')
     GoatVariables = getObjectFromGUID('293f5a')
 
     GlobalVariables = getObjectFromGUID('7fc89f')
@@ -321,14 +322,15 @@ function Finisher()
     if GoatSet == true then
 
         -- Set GreenCorruption Deck on top of the Red Deck
-        local Goat_Green_Corruption_Deck_Id = GoatVariables.call("getGoatGreenCorruptionDeckId")
-        local Goat_Green_Corruption_Deck = getObjectFromGUID(Goat_Green_Corruption_Deck_Id)
+        local Goat_Green_Corruption_Deck_Id = SetupVariablesNew.call('getGoatGreenCorruptionDeckId')
+        local Goat_Green_Corruption_Deck = getObjectFromGUID(Goat_Green_Corruption_Deck_Id[1])
         Goat_Green_Corruption_Deck.setName("Corruption Deck")
-        Goat_Green_Corruption_Deck.setPosition({47.86, 5, 19.28})
+        local position = SetupVariablesNew.call('getGoatRedCorruptionDeckPos')
+        Goat_Green_Corruption_Deck.setPosition({position[1], position[2]+0.5, position[3]})
 
 
-        local Goat_Red_Corruption_Deck_id = GoatVariables.call("getGoatRedCorruptionDeckId")
-        local Goat_Red_Corruption_Deck = getObjectFromGUID(Goat_Red_Corruption_Deck_id)
+        local Goat_Red_Corruption_Deck_id = SetupVariablesNew.call('getGoatRedCorruptionDeckid')
+        local Goat_Red_Corruption_Deck = getObjectFromGUID(Goat_Red_Corruption_Deck_id[1])
         Goat_Red_Corruption_Deck.setName("Corruption Deck")
     end
 
@@ -337,16 +339,15 @@ function Finisher()
         local KingsportVariables = getObjectFromGUID('00ac75')
 
         if KingsportSolo == true or KingsportDunwich == true then
-            local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagId')
-            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
-            local SetupVariables = getObjectFromGUID('2a8dee')
+            local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagid')
+            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
 
-            local rift1 = KingsportVariables.call('getKingsportRift1')
-            local rift2 = KingsportVariables.call('getKingsportRift2')
-            local rift3 = KingsportVariables.call('getKingsportRift3')
-            local RiftPosition1 = SetupVariables.call('getBoardPositionsKingsportSoloById', {rift1})
-            local RiftPosition2 = SetupVariables.call('getBoardPositionsKingsportSoloById', {rift2})
-            local RiftPosition3 = SetupVariables.call('getBoardPositionsKingsportSoloById', {rift3})
+            local rift1 = SetupVariablesNew.call('getKingsportRift1')
+            local rift2 = SetupVariablesNew.call('getKingsportRift2')
+            local rift3 = SetupVariablesNew.call('getKingsportRift3')
+            local RiftPosition1 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift1})
+            local RiftPosition2 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift2})
+            local RiftPosition3 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift3})
 
             locationToSet = {}
             locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
@@ -364,16 +365,15 @@ function Finisher()
             KingsportRiftMarkerBag.takeObject(locationToSet)
         end
         if InnsmouthKingsport == true then
-            local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagId')
-            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
-            local SetupVariables = getObjectFromGUID('2a8dee')
+            local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
+            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
 
-            local rift1 = KingsportVariables.call('getKingsportRift1')
-            local rift2 = KingsportVariables.call('getKingsportRift2')
-            local rift3 = KingsportVariables.call('getKingsportRift3')
-            local RiftPosition1 = SetupVariables.call('getBoardPositionsInnsmouthKingsportById', {rift1})
-            local RiftPosition2 = SetupVariables.call('getBoardPositionsInnsmouthKingsportById', {rift2})
-            local RiftPosition3 = SetupVariables.call('getBoardPositionsInnsmouthKingsportById', {rift3})
+            local rift1 = SetupVariablesNew.call('getKingsportRift1')
+            local rift2 = SetupVariablesNew.call('getKingsportRift2')
+            local rift3 = SetupVariablesNew.call('getKingsportRift3')
+            local RiftPosition1 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift1})
+            local RiftPosition2 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift2})
+            local RiftPosition3 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift3})
 
             locationToSet = {}
             locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
@@ -391,16 +391,15 @@ function Finisher()
             KingsportRiftMarkerBag.takeObject(locationToSet)
         end
         if AllThreeBoards == true then
-            local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagId')
-            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
-            local SetupVariables = getObjectFromGUID('2a8dee')
+            local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
+            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
 
-            local rift1 = KingsportVariables.call('getKingsportRift1')
-            local rift2 = KingsportVariables.call('getKingsportRift2')
-            local rift3 = KingsportVariables.call('getKingsportRift3')
-            local RiftPosition1 = SetupVariables.call('getBoardPositions3BoardsById', {rift1})
-            local RiftPosition2 = SetupVariables.call('getBoardPositions3BoardsById', {rift2})
-            local RiftPosition3 = SetupVariables.call('getBoardPositions3BoardsById', {rift3})
+            local rift1 = SetupVariablesNew.call('getKingsportRift1')
+            local rift2 = SetupVariablesNew.call('getKingsportRift2')
+            local rift3 = SetupVariablesNew.call('getKingsportRift3')
+            local RiftPosition1 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift1})
+            local RiftPosition2 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift2})
+            local RiftPosition3 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift3})
 
             locationToSet = {}
             locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
@@ -453,9 +452,9 @@ end
 function UnstableLocations()
 
     --Placing Arkham unstable Locations
-    local SetupVariables = getObjectFromGUID('2a8dee')
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
 
-    local unstable_Arkham = SetupVariables.call('getArkhamUnstable')
+    local unstable_Arkham = SetupVariablesNew.call('getArkhamUnstable')
 
     if findClueBag() == true then
         for _, obj in pairs(unstable_Arkham) do
@@ -466,7 +465,7 @@ function UnstableLocations()
         end
 
         if InnsmouthSet == true then
-            local unstable_Innsmouth = SetupVariables.call('getInnsmouthUnstable')
+            local unstable_Innsmouth = SetupVariablesNew.call('getInnsmouthUnstable')
             for _, obj in pairs(unstable_Innsmouth) do
 
                 locationToSet = {}
@@ -480,10 +479,10 @@ function UnstableLocations()
 
             local unstable_Dunwich = {}
             if DunwichSolo == true then
-                unstable_Dunwich = SetupVariables.call('getDunwichUnstableSolo')
+                unstable_Dunwich = SetupVariablesNew.call('getDunwichUnstableSolo')
             else
                 -- In all other cases, Dunwich is second
-                unstable_Dunwich = SetupVariables.call('getDunwichUnstableSecond')
+                unstable_Dunwich = SetupVariablesNew.call('getDunwichUnstableSecond')
             end
 
             for _, obj in pairs(unstable_Dunwich) do
@@ -599,6 +598,12 @@ function Create3DTextExpansions()
         local SpawnableText = getObjectFromGUID(SpawnableTextId)
         SpawnableText.call('SpawnPharaohLabels')
     end
+
+    if YellowSet == true then
+        local SpawnableText = getObjectFromGUID(SpawnableTextId)
+        SpawnableText.call('SpawnYellowLabels')
+    end
+    
 end
 
 function CreateScriptZonesExpansions()

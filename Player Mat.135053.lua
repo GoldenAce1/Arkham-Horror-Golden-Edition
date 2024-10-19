@@ -7,45 +7,45 @@ SanityToken = '014431'
 MirroredLocationsGuid = 'b2f3b2'
 InvestigatorStatusId = 'ac0143'
 
-FirstplayerPosition = {63.17, 0.58, -6.25}
+FirstplayerPosition = {52.14, 0.55, -6.13}
 FirstplayerRotation = {0, 90, 180}
-PhaseIndicatorPosition = {67.68, 0.52, -2.52}
+PhaseIndicatorPosition = {56.85, 0.55, -2.11}
 PhaseIndicatorRotation = {0,90,0}
 
-moneyPosition = {67.31, 1.08, -28.34}
+moneyPosition = {57.42, 1.08, -22.76}
 moneyRotation = {0.00, 0.00, 180.00}
 
-cluesPosition = {67.31, 1.08, -27.00}
+cluesPosition = {57.42, 1.08, -20.68}
 cluesRotation = {0.00, 0.00, 180.00}
 
-staminaPosition = {71.57, 0.74, -23.49}
+staminaPosition = {57.42, 0.74, -18.35}
 staminaRotation = {0.00, 0.00, 180.00}
 
-sanityPosition = {73.39, 0.74, -23.46}
+sanityPosition = {57.42, 0.74, -16.19}
 sanityRotation = {0.00, 0.00, 180.00}
 
-FixedCommonPosition = {67.31, 2.08, -25.00}
+FixedCommonPosition = {60.88, 2.08, -22.40}
 FixedCommonRotation = {0.00, 90.00, 0.00}
 
-FixedUniquePosition = {67.31, 2.08, -23.00}
+FixedUniquePosition = {60.88, 2.08, -20.40}
 FixedUniqueRotation = {0.00, 90.00, 0.00}
 
-FixedSpellPosition = {67.31, 2.08, -21.00}
+FixedSpellPosition = {60.88, 2.08, -18.40}
 FixedSpellRotation = {0.00, 90.00, 0.00}
 
-FixedSkillPosition = {67.31, 2.08, -19.00}
+FixedSkillPosition = {60.88, 2.08, -16.40}
 FixedSkillRotation = {0.00, 90.00, 0.00}
 
-FixedAllyPosition = {67.31, 2.08, -21.00}
+FixedAllyPosition = {60.88, 2.08, -14.40}
 FixedAllyRotation = {0.00, 90.00, 0.00}
 
-FixedSpecialPosition = {67.31, 2.08, -19.00}
+FixedSpecialPosition = {60.88, 2.08, -12.40}
 FixedSpecialRotation = {0.00, 90.00, 0.00}
 
-RandomDeckPosition = {71.31, 2.08, -25.00}
+RandomDeckPosition = {65.13, 2.08, -22.40}
 RandomDeckRotation = {0.00, 90.00, 0.00}
 
-RandomSpecialPosition = {71.31, 2.08, -23.00}
+RandomSpecialPosition = {65.13, 2.08, -20.40}
 RandomSpecialRotation = {0.00, 90.00, 0.00}
 
 require("Playermat_Functions")

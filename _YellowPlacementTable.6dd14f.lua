@@ -92,13 +92,6 @@ function SetNewYellowSmallCardsOnTable()
                 break
             end
         end
-        
-        if foundTag == false then
-            log('Yellow not found ' .. objGUID)
-            log('Tag ' .. tag)
-           -- log('Name ' .. getObjectFromGUID(objGUID).getName())
-            --log('Name ' .. getObjectFromGUID(objGUID).getDescription())
-        end
     end
 end
 
@@ -316,7 +309,6 @@ function SetNewYellowComponentsOnTable()
             if tag == 'Acts_MH' then
                 foundTag = true
                 if YellowOriginalActs == false then
-                    log("Yellow MH Acts")
                     
                     local item = YellowBag.takeObject({guid = objGUID})
                                     
@@ -336,7 +328,6 @@ function SetNewYellowComponentsOnTable()
             if tag == 'Acts_Original' then
                 foundTag = true
                 if YellowOriginalActs == true then
-                    log("Yellow Original Acts")
                     
                     local item = YellowBag.takeObject({guid = objGUID})
                                     

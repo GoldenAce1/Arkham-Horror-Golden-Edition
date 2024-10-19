@@ -36,7 +36,7 @@ function SpawnDunwichLabels()
     -- Dunwich Horror Deck
 
     local text = spawnObject({
-        position = {48.17, 0.67, -15.95},
+        position = {47.42, 0.67, 16.87},
         rotation = {90.00, 269.91, 0.00},
         type = '3DText'
     })
@@ -47,13 +47,24 @@ function SpawnDunwichLabels()
     -- Discard
 
     local text = spawnObject({
-        position = {48.13, 0.66, -11.21},
+        position = {47.46, 0.66, 20.92},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
     text.TextTool.setValue("Discard")
     text.TextTool.setFontSize(28)
-    text.TextTool.setFontColor({1, 1, 1, 1})
+    text.TextTool.setFontColor({0.768, 0.365, 0.1, 1})
+
+    -- Sheldon Gang
+
+    local text = spawnObject({
+        position = {26.93, 0.67, 20.18},
+        rotation = {90.00, 270.10, 0.00},
+        type = '3DText'
+    })
+    text.TextTool.setValue("Sheldon Gang\nMembership")
+    text.TextTool.setFontSize(28)
+    text.TextTool.setFontColor({1, 1, 1, 1})    
 
 end
 
@@ -103,6 +114,28 @@ function SpawnKingsportLabels()
     text.TextTool.setFontSize(28)
     text.TextTool.setFontColor({1, 1, 1, 1})
 
+    -- Changed
+
+    local text = spawnObject({
+        position = {26.92, 0.67, 16.52},
+        rotation = {90.00, 270.10, 0.00},
+        type = '3DText'
+    })
+    text.TextTool.setValue("Captain of the\nWhite Ship")
+    text.TextTool.setFontSize(28)
+    text.TextTool.setFontColor({1, 1, 1, 1})    
+
+    -- Changed
+
+    local text = spawnObject({
+        position = {26.91, 0.67, 12.68},
+        rotation = {90.00, 270.10, 0.00},
+        type = '3DText'
+    })
+    text.TextTool.setValue("Changed")
+    text.TextTool.setFontSize(28)
+    text.TextTool.setFontColor({1, 1, 1, 1})       
+
 end
 
 function SpawnInnsmouthLabels()
@@ -143,7 +176,7 @@ function SpawnInnsmouthLabels()
     -- Innsmouth Look {49.86, 0.54, -23.12}
 
     local text = spawnObject({
-        position = {48.23, 0.67, -23.26},
+        position = {41.49, 0.67, 16.95},
         rotation = {90.00, 270.00, 0.00},
         type = '3DText'
     })
@@ -154,13 +187,13 @@ function SpawnInnsmouthLabels()
     -- Innsmouth Look Discard
 
     local text = spawnObject({
-        position = {48.17, 0.67, -20.32},
+        position = {41.51, 0.67, 19.94},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
     text.TextTool.setValue("Discard")
     text.TextTool.setFontSize(28)
-    text.TextTool.setFontColor({1, 1, 1, 1})
+    text.TextTool.setFontColor({0.153, 0.573, 0.301, 1})
 
 end
 
@@ -169,7 +202,7 @@ function SpawnGoatLabels()
     -- Corruption
 
     local text = spawnObject({
-        position = {49.84, 0.67, 19.30},
+        position = {31.75, 0.67, 20.59},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -177,11 +210,22 @@ function SpawnGoatLabels()
     text.TextTool.setFontSize(28)
     text.TextTool.setFontColor({1, 1, 1, 1})
 
+    -- Discard
+
+    local text = spawnObject({
+        position = {31.73, 0.72, 24.24},
+        rotation = {90.00, 270.10, 0.00},
+        type = '3DText'
+    })
+    text.TextTool.setValue("Discard")
+    text.TextTool.setFontSize(28)
+    text.TextTool.setFontColor({1, 1, 1, 1})    
+
     -- "One of the Thousand"
     --  Cult Membership
 
     local text = spawnObject({
-        position = {40.29, 0.67, 19.88},
+        position = {27.03, 0.67, 24.20},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -192,7 +236,7 @@ function SpawnGoatLabels()
     -- Cult Encounters
 
     local text = spawnObject({
-        position = {40.32, 0.67, 24.38},
+        position = {36.75, 0.67, 21.26},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -206,7 +250,7 @@ function SpawnPharaohLabels()
     -- Patrol
 
     local text = spawnObject({
-        position = {38.55, 0.67, 4.99},
+        position = {31.70, 0.67, 27.89},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -217,7 +261,7 @@ function SpawnPharaohLabels()
     -- Exhibit Encounter
 
     local text = spawnObject({
-        position = {40.19, 0.67, 7.68},
+        position = {36.72, 0.67, 13.10},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -228,7 +272,7 @@ function SpawnPharaohLabels()
     -- Exhibit Item 
 
     local text = spawnObject({
-        position = {40.21, 0.67, 10.99},
+        position = {36.75, 0.67, 17.10},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -239,7 +283,7 @@ function SpawnPharaohLabels()
     -- Benefits
 
     local text = spawnObject({
-        position = {45.74, 0.67, 7.81},
+        position = {31.76, 0.67, 13.28},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -250,11 +294,26 @@ function SpawnPharaohLabels()
     -- Detriments
 
     local text = spawnObject({
-        position = {45.78, 0.67, 10.72},
+        position = {31.72, 0.67, 17.17},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
     text.TextTool.setValue("Detriments")
     text.TextTool.setFontSize(28)
     text.TextTool.setFontColor({1, 1, 1, 1})
+end
+
+function SpawnYellowLabels() 
+
+    -- Magical Effect
+
+    local text = spawnObject({
+        position = {26.98, 0.67, 28.46},
+        rotation = {90.00, 270.10, 0.00},
+        type = '3DText'
+    })
+    text.TextTool.setValue("Magical\nEffect")
+    text.TextTool.setFontSize(28)
+    text.TextTool.setFontColor({1, 1, 1, 1})       
+
 end

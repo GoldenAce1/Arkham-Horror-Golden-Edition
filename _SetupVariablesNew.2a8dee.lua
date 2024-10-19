@@ -12,7 +12,7 @@
 --Kingsport_Harborside_Deck_id
 --Kingsport_Central_Hill_Deck_id
 --Kingsport_South_Shore_Deck_id
--- setKingsportRiftMarkerBagid
+-- Kingsport_Rift_Marker_Bag_id
 --Innsmouth_Look_Deck_id
 --Innsmouth_Factory_Deck_id
 --Innsmouth_Shore_Deck_id
@@ -25,6 +25,13 @@
 -- Goat_Red_Corruption_Deck_id
 -- Goat_Green_Corruption_Deck_Id
 -- Goat_Monster_Bag_Id
+
+-- Pharaoh_Benefits_Deck_id 
+-- Pharaoh_Detriments_Deck_id
+-- Pharaoh_Exhibit_Item_Deck_id
+-- Pharaoh_Exhibit_Encounter_Deck_Id 
+-- Pharaoh_Patrol_Marker_Id
+-- Pharaoh_Ancient_Whispers_Token_Id
 
 local PharaohVariables = getObjectFromGUID('43e2a0')
 local YellowVariables = getObjectFromGUID('2be879')
@@ -51,6 +58,29 @@ local Dunwich_Monster_bag_id = ''
 local Dunwich_Monster_bag_pos = {-106.94, 0.78, 2.60} 
 local Dunwich_Gate_Marker_Bag_id = ''
 local Dunwich_Gate_Marker_Bag_pos = {-106.74, 0.78, 9.90}
+local Dunwich_Gate_Marker_Bag_id = {17.56, 1.01, 33.48}
+local Dunwich_Board_rot = {0, 90, 0}
+local Dunwich_Board_sca = {6.85, 1.00, 6.85}
+
+local Dunwich_Horror_Deck_pos = {45.92, 0.64, 16.98}
+local Dunwich_Horror_Deck_rot = {0, 270, 180}
+local Dunwich_Village_Commons_Deck_id = ''
+local Dunwich_Village_Commons_Deck_pos = {5.27, 0.73, -32.25}
+local Dunwich_Village_Commons_Deck_rot = {0,90,180}
+local Dunwich_Backwoods_Deck_id = ''
+local Dunwich_Backwoods_Deck_pos = {5.27, 0.72, -36.20}
+local Dunwich_Backwoods_Deck_rot = {0,90,180}
+local Dunwich_Blasted_Heath_Deck_id = ''
+local Dunwich_Blasted_Heath_Deck_pos = {5.35, 0.73, -28.20}
+local Dunwich_Blasted_Heath_Deck_rot = {0,90,180}
+local Dunwich_Rail_Pass_Deck_pos = {25.27, 0.67, 27.90}
+local Dunwich_Rail_Pass_Deck_rot = {0,90,180}
+local Dunwich_Sheldon_Gang_Deck_pos = {25.32, 0.65, 20.21}
+local Dunwich_Sheldon_Gang_Deck_rot = {0,90,180}
+local Dunwich_Condition_Deck_pos = {24.96, 1.01, 24.34}
+local Dunwich_Condition_Deck_rot = {0,90,180}
+local Dunwich_Horror_Token_rot = {0, 90, 0}
+local Dunwich_Horror_Monster_rot = {0, 90, 0}
 
 
 -- Innsmouth Specific Items
@@ -62,7 +92,7 @@ local Innsmouth_Factory_Deck_id = ''
 local Innsmouth_Shore_Deck_id = ''
 local Innsmouth_Church_Deck_id = ''
 local Innsmouth_Deep_one_Uprising_Token_id = ''
-local Innsmouth_Look_Deck_pos = {46.50, 0.64, -23.21}
+local Innsmouth_Look_Deck_pos = {39.94, 0.66, 16.99}
 local Innsmouth_Factory_Deck_pos = {12.51, 0.71, -36.42}
 local Innsmouth_Shore_Deck_pos = {12.49, 0.72, -28.21}
 local Innsmouth_Church_Deck_pos = {12.47, 0.72, -32.28}
@@ -85,10 +115,10 @@ local Kingsport_Board_Id = KingsportVariables.call('getKingsportBoardId')
 local Kingsport_Board_sca = {6.85, 1.00, 6.85}
 local Kingsport_Board_rot = {0, 90, 0}
 local Kingsport_Captain_Deck_id = ''
-local Kingsport_Captain_Deck_pos = {24.92, 1.01, 15.58}
+local Kingsport_Captain_Deck_pos = {25.33, 0.62, 16.52}
 local Kingsport_Captain_Deck_rot = {0,90,180}
 local Kingsport_Changed_Deck_id = ''
-local Kingsport_Changed_Deck_pos = {24.89, 1.01, 12.91}
+local Kingsport_Changed_Deck_pos = {25.28, 0.61, 12.75}
 local Kingsport_Changed_Deck_rot = {0,90,180}
 local Kingsport_Head_Deck_id = ''
 local Kingsport_Harborside_Deck_id = ''
@@ -126,7 +156,7 @@ local Yellow_Original_Acts_Deck_pos = {3.76, 0.9, 22.03}
 local Yellow_Original_Acts_Deck_rot = {0,90,180}
 local Yellow_Acts_Deck_pos = {3.60, 0.9, 22.02}
 local Yellow_Acts_Deck_rot = {0,90,180}
-local Yellow_Magical_Effect_Deck_pos = {20.60, 1, 26.70}
+local Yellow_Magical_Effect_Deck_pos = {25.37, 0.64, 28.46}
 local Yellow_Magical_Effect_Deck_rot = {0,90,0}
 local Yellow_Placemat_Id = '76b211'
 local Yellow_Placemat_Position = {5.57, 0.61, 22.05}
@@ -140,15 +170,15 @@ local Goat_Membership_Deck_id = ''
 local Goat_Red_Corruption_Deck_id = ''
 local Goat_Green_Corruption_Deck_Id = ''
 local Goat_Monster_Bag_Id = ''
-local Goat_Encounters_Deck_pos = {37.99, 0.97, 24.26}
-local Goat_Membership_Deck_pos = {38.26, 1.21, 19.40}
-local Goat_Red_Corruption_Deck_pos = {47.90, 0.80, 19.33}
-local Goat_Green_Corruption_Deck_pos = {47.91, 0.97, 22.20}
-local Goat_Monster_Bag_pos = {20.14, 1.01, 24.27}	
-local Goat_Encounters_Deck_rot = {0,90,0}
-local Goat_Membership_Deck_rot = {0,90,0}
-local Goat_Red_Corruption_Deck_rot = {0,90,0}
-local Goat_Green_Corruption_Deck_rot = {0,90,0}
+local Goat_Encounters_Deck_pos = {34.86, 0.83, 21.15}
+local Goat_Membership_Deck_pos = {25.34, 0.65, 24.10}
+local Goat_Red_Corruption_Deck_pos = {30.06, 0.75, 20.61}
+local Goat_Green_Corruption_Deck_pos = {30.10, 0.59, 24.23}
+local Goat_Monster_Bag_pos = {-88.12, 0.78, -24.50}	
+local Goat_Encounters_Deck_rot = {0,90,180}
+local Goat_Membership_Deck_rot = {0,90,180}
+local Goat_Red_Corruption_Deck_rot = {0,90,180}
+local Goat_Green_Corruption_Deck_rot = {0,90,180}
 local Goat_Monster_Bag_rot = {0,90,0}
 
 
@@ -160,6 +190,17 @@ local Pharaoh_Exhibit_Item_Deck_id = ''
 local Pharaoh_Exhibit_Encounter_Deck_Id = '' 
 local Pharaoh_Patrol_Marker_Id = ''
 local Pharaoh_Ancient_Whispers_Token_Id = ''
+local Pharaoh_Exhibit_Encounter_Deck_pos = {34.93, 0.72, 17.11}
+local Pharaoh_Exhibit_Encounter_Deck_rot = {0.08, 90.00, 179.98}
+local Pharaoh_Exhibit_Item_Deck_pos = {34.97, 0.58, 13.18}
+local Pharaoh_Exhibit_Item_Deck_rot = {0.08, 90.00, 179.98}
+local Pharaoh_Detriments_Deck_pos = {30.11, 0.59, 17.15}
+local Pharaoh_Benefits_Deck_pos = {30.12, 0.59, 13.30}
+local Pharaoh_Detriments_Deck_rot = {0.08, 90.00, 179.98}
+local Pharaoh_Benefits_Deck_rot = {0.08, 90.00, 179.98}
+local Pharaoh_Patrol_Marker_pos = {26.93, 0.67, 20.18}
+local Pharaoh_Ancient_Whispers_Token_pos = {12.07, 2, -14.47}
+
 
 -- The Lurker at the Threshold
 local Lurker_Bag_id = 'fca9fb'
@@ -256,29 +297,7 @@ local Board_Miskatonic_Scale = {1.25, 1.00, 1.25}
 local Board_French_Scale = {1.25, 1.00, 1.25}
 local Board_Uptown_Scale = {1.25, 1.00, 1.25}
 local Board_Southside_Scale = {1.25, 1.00, 1.25}
-local Dunwich_Gate_Marker_Bag_id = {17.56, 1.01, 33.48}
-local Dunwich_Board_rot = {0, 90, 0}
-local Dunwich_Board_sca = {6.85, 1.00, 6.85}
 
-local Dunwich_Horror_Deck_pos = {46.70, 0.63, -15.95}
-local Dunwich_Horror_Deck_rot = {0, 270, 180}
-local Dunwich_Village_Commons_Deck_id = ''
-local Dunwich_Village_Commons_Deck_pos = {5.27, 0.73, -32.25}
-local Dunwich_Village_Commons_Deck_rot = {0,90,180}
-local Dunwich_Backwoods_Deck_id = ''
-local Dunwich_Backwoods_Deck_pos = {5.27, 0.72, -36.20}
-local Dunwich_Backwoods_Deck_rot = {0,90,180}
-local Dunwich_Blasted_Heath_Deck_id = ''
-local Dunwich_Blasted_Heath_Deck_pos = {5.35, 0.73, -28.20}
-local Dunwich_Blasted_Heath_Deck_rot = {0,90,180}
-local Dunwich_Rail_Pass_Deck_pos = {24.96, 0.60, 21.18}
-local Dunwich_Rail_Pass_Deck_rot = {0,90,180}
-local Dunwich_Sheldon_Gang_Deck_pos = {24.94, 1.01, 18.30}
-local Dunwich_Sheldon_Gang_Deck_rot = {0,90,180}
-local Dunwich_Condition_Deck_pos = {24.96, 1.01, 24.34}
-local Dunwich_Condition_Deck_rot = {0,90,180}
-local Dunwich_Horror_Token_rot = {0, 90, 0}
-local Dunwich_Horror_Monster_rot = {0, 90, 0}
 
 
 local Board_First_Player_Marker = '0714fc'

@@ -436,8 +436,8 @@ function SetNewGoatComponentsOnTable()
         
         if foundTag == false then
             log('Goat not found ' .. objGUID)
-            log('Tag ' .. tag)
-           -- log('Name ' .. getObjectFromGUID(objGUID).getName())
+--            log('Tag ' .. tag)
+            log('Name ' .. getObjectFromGUID(objGUID).getName())
             --log('Name ' .. getObjectFromGUID(objGUID).getDescription())
         end
     end
