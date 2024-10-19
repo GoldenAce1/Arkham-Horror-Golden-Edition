@@ -76,6 +76,7 @@ function SetNewInnsmouthSmallCardsOnTable()
                 local BoardAlliesDeck = getObjectFromGUID(BoardAlliesDeckId)
                 BoardAlliesDeck.putObject(item)  
             end
+        end
     end
 end
 
@@ -336,8 +337,9 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 foundTag = true 
 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
-
-                local pos = SetupVariablesNew.call('getInnsmouthMonsterbagpos',{objGUID})
+                SetupVariablesNew.call('setInnsmouthMonsterbagid',{objGUID})
+                
+                local pos = SetupVariablesNew.call('getInnsmouthMonsterbagpos')
                 
                 -- look up the position based on the guid
                 item.setPosition(pos)                

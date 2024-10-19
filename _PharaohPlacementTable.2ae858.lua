@@ -2,7 +2,7 @@ function SetNewPharaohComponentsOnTable()
     
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
-    local PharaohBagId = PharaohVariables.call('getPharaohBagId')
+    local PharaohBagId = SetupVariablesNew.call('getPharaohBagId')
     
     --Get the bag
     local PharaohBag = getObjectFromGUID(PharaohBagId)
@@ -227,7 +227,7 @@ function SetNewPharaohComponentsOnTable()
                 
                 local item = PharaohBag.takeObject({guid = objGUID})
                 
-                SetupVariablesNew.call('setPharaohExhibitItemDeck_id',{objGUID})
+                SetupVariablesNew.call('setPharaohExhibitItemDeckid',{objGUID})
                 local PharaohExhibitItemDeckpos = SetupVariablesNew.call('getPharaohExhibitItemDeckpos')
                 local PharaohExhibitItemDeckrot = SetupVariablesNew.call('getPharaohExhibitItemDeckrot')
                 
@@ -321,6 +321,88 @@ function SetNewPharaohComponentsOnTable()
             log('Tag ' .. tag)
             -- log('Name ' .. getObjectFromGUID(objGUID).getName())
             --log('Name ' .. getObjectFromGUID(objGUID).getDescription())
+        end
+    end
+end
+
+function SetNewPharaohSmallCardsOnTable()
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    --Get the bag ID
+    local PharaohBagId = PharaohVariables.call('getPharaohBagId')
+    
+    --Get the bag
+    local PharaohBag = getObjectFromGUID(PharaohBagId)
+    
+    for _, obj in pairs(PharaohBag.getObjects()) do
+        
+        local objGUID = obj.guid
+        
+        local objTags = obj.tags   
+        --      Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
+        local foundTag = false
+        
+        for _,tag in pairs(objTags) do
+            
+            if tag == 'Common Item' then
+                foundTag = true
+                
+                local item = PharaohBag.takeObject({guid = objGUID})
+                
+                --Get the expansion's deck ID
+                local BoardCommonDeckId = SetupVariablesNew.call('getBoardCommondeckId')
+                local BoardCommonDeck = getObjectFromGUID(BoardCommonDeckId)
+                BoardCommonDeck.putObject(item)                
+            end
+            
+            if tag == 'Unique Item' then
+                foundTag = true
+                
+                local item = PharaohBag.takeObject({guid = objGUID})
+                
+                --Get the expansion's deck ID
+                local BoardUniqueDeckId = SetupVariablesNew.call('getBoardUniquedeckId')
+                local BoardUniqueDeck = getObjectFromGUID(BoardUniqueDeckId)
+                BoardUniqueDeck.putObject(item)            
+            end
+            
+            if tag == 'Skill' then
+                foundTag = true
+                
+                local item = PharaohBag.takeObject({guid = objGUID})
+                
+                local BoardSkillsDeckId = SetupVariablesNew.call('getBoardSkillsdeckId')
+                -- To be sure it, puts on the object so it retains its GUID
+                local BoardSkillsDeck = getObjectFromGUID(BoardSkillsDeckId)
+                BoardSkillsDeck.putObject(item)
+                
+            end
+            
+            if tag == 'Spell' then
+                foundTag = true
+                
+                local item = PharaohBag.takeObject({guid = objGUID})
+                
+                --Get the expansion's deck ID
+                local BoardSpellsDeckId = SetupVariablesNew.call('getBoardSpellsdeckId')
+                local BoardSpellsDeck = getObjectFromGUID(BoardSpellsDeckId)
+                BoardSpellsDeck.putObject(item)      
+            end
+            
+            if tag == 'Ally' then
+                foundTag = true
+                
+                local item = PharaohBag.takeObject({guid = objGUID})
+                
+                --Get the expansion's deck ID
+                local BoardAlliesDeckId = SetupVariablesNew.call('getBoardAlliesdeckId')
+                local BoardAlliesDeck = getObjectFromGUID(BoardAlliesDeckId)
+                BoardAlliesDeck.putObject(item)  
+            end             
+            
+            if foundTag == true then
+                break
+            end
         end
     end
 end

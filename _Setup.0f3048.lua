@@ -140,11 +140,7 @@ function performSetup()
 
     if DunwichSet == false and DunwichSmallCardsOnly == true then
         function coinsideDunwichSmallCards()
-            DunwichPlacementTable.call('placeSkills')
-            DunwichPlacementTable.call('placeAllies')
-            DunwichPlacementTable.call('placeCommon')
-            DunwichPlacementTable.call('placeUnique')
-            DunwichPlacementTable.call('placeSpells')
+            DunwichPlacementTable.call('SetNewDunwichSmallCardsOnTable')
             DunwichReady = true
             waitFrames(30)
             setDunwichReady(DunwichReady)
@@ -184,7 +180,7 @@ function performSetup()
     if KingsportSet == false and KingsportMonsterOnly == true then
         function coinsideKingsportMonsters()
             waitFrames(count)
-            KingsportPlacementTable.call('SetKingsportMonstersOnTable')
+            KingsportPlacementTable.call('SetNewKingsportMonstersOnTable')
             -- KingsportPlacement.call('SetKingsportMonstersOnTable')
             KingsportReady = true
             setKingsportReady(KingsportReady)
@@ -195,11 +191,7 @@ function performSetup()
 
     if KingsportSet == false and KingsportSmallCardsOnly == true then
     function coinsideKingsportSmallCards()
-        KingsportPlacementTable.call('placeSkills')
-        KingsportPlacementTable.call('placeAllies')
-        KingsportPlacementTable.call('placeCommon')
-        KingsportPlacementTable.call('placeUnique')
-        KingsportPlacementTable.call('placeSpells')
+        KingsportPlacementTable.call('SetNewKingsportSmallCardsOnTable')
         KingsportReady = true
         setKingsportReady(KingsportReady)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -233,7 +225,7 @@ function performSetup()
 
     if InnsmouthSet == false and InnsmouthMonsterOnly == true then
         function coinsideInnsmouthMonsters()
-            InnsmouthPlacementTable.call('SetInnsmouthMonstersOnTable')
+            InnsmouthPlacementTable.call('SetNewInnsmouthMonstersOnTable')
             InnsmouthReady = true
             setInnsmouthReady(InnsmouthReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -261,7 +253,7 @@ function performSetup()
                 yieldWhileFalse(InnsmouthReady, "InnsmouthReady")
             end
 
-            LurkerPlacementTable.call('SetLurkerComponentsOnTable')
+            LurkerPlacementTable.call('SetNewLurkerComponentsOnTable')
 
             local LurkerScriptZoneId = LurkerVariables.call('getLurkerScriptingZone')
             local LurkerScriptZone = getObjectFromGUID(LurkerScriptZoneId)
@@ -326,11 +318,7 @@ function performSetup()
 
     if PharaohSet == false and PharaohSmallCardsOnly == true then
     function coinsidePharaohSmallCards()
-        PharaohPlacementTable.call('placeSkills')
-        PharaohPlacementTable.call('placeAllies')
-        PharaohPlacementTable.call('placeCommon')
-        PharaohPlacementTable.call('placeUnique')
-        PharaohPlacementTable.call('placeSpells')
+        PharaohPlacementTable.call('SetNewPharaohSmallCardsOnTable')
 
         PharaohReady = true
         setPharaohReady(PharaohReady)
@@ -431,10 +419,7 @@ function performSetup()
 
     if YellowSet == false and YellowSmallCardsOnly == true then
         function coinsideYellowSmallCards()
-            YellowPlacementTable.call('placeSkills')
-            YellowPlacementTable.call('placeCommon')
-            YellowPlacementTable.call('placeUnique')
-            YellowPlacementTable.call('placeSpells')
+            YellowPlacementTable.call('SetNewYellowSmallCardsOnTable')
             YellowReady = true
             setYellowReady(YellowReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error

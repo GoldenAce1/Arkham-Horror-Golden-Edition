@@ -112,10 +112,17 @@ function SetNewKingsportMonstersOnTable()
             -- Expansion-specific
             if tag == 'Kingsport Monsters' then
                 foundTag = true 
-                --They're always setup in the same place, no matter the board position
-                local KingsportMonsterPosition = SetupVariablesNew.call('getBoardPositionsKingsportSoloById',{objGUID})
-                obj.setPosition(KingsportMonsterPosition)
-            end
+                
+                local item = KingsportBag.takeObject({guid = objGUID})
+
+                SetupVariablesNew.call('setKingsportMonsterBagid')
+                
+                local pos = SetupVariablesNew.call('getKingsportMonsterbagpos')
+                
+                -- look up the position based on the guid
+                item.setPosition(pos)                
+                
+            end  
             
             if foundTag == true then
                 break
@@ -360,6 +367,8 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 foundTag = true 
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
+
+                SetupVariablesNew.call('setKingsportMonsterBagid')
                 
                 local pos = SetupVariablesNew.call('getKingsportMonsterbagpos')
                 

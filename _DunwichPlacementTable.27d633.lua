@@ -347,7 +347,10 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
                 foundTag = true 
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
-                local objGUID = item.getGUID()                
+                local objGUID = item.getGUID() 
+                
+                SetupVariablesNew.call('setDunwichHorrorMonsterid',{objGUID})
+
                 local DunwichMonsterPosition
                 if DunwichSolo == true then
                     DunwichMonsterPosition = SetupVariablesNew.call('getBoardPositionsDunwichSoloById',{objGUID})
