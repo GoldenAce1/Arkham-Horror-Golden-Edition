@@ -798,8 +798,3 @@ end
 function setPharaohPatrolMarkerId(id)
     Pharaoh_Patrol_Marker_Id = id
 end
-
-
-
-
-

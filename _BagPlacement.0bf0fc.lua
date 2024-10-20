@@ -1,70 +1,60 @@
---setup
--- local SetupVariables = getObjectFromGUID('2a8dee')
-
--- local Board_Monster_Bag_Id = 'f9fe2d'
--- local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
--- local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
-
--- local Board_Gate_Bag_Id = '8c026b'
--- local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
--- local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-
--- local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
--- local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
+--setup Places contents from the bags inside the playable bags
 
 function placeLurkerBags()
-
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    
     local LurkerVariables = getObjectFromGUID('edd1ef')
     local ControlPanelVariables = getObjectFromGUID('bf1ea5')
-    local SetupVariables = getObjectFromGUID('2a8dee')
-    local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
+
+    local Board_Gate_Bag_id = SetupVariablesNew.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-
-    local Board_Gate_Bag_Position = SetupVariables.call('getBoardGateBagPosition')
-    local Board_Unused_Gates_Position = SetupVariables.call('getBoardUnusedGatesPosition')
-
+    
+    local Board_Gate_Bag_Position = SetupVariablesNew.call('getBoardGateBagPosition')
+    local Board_Unused_Gates_Position = SetupVariablesNew.call('getBoardUnusedGatesPosition')
+    
     KingsportSet = ControlPanelVariables.call('isKingsportSet')
     DunwichSet = ControlPanelVariables.call('isDunwichSet')
-
+    
     -- The base gate bags will be replaced with the lurker ones
     Board_Gate_Bag.setPosition(Board_Unused_Gates_Position)
-
-    local LurkerGateMarkerBagId = LurkerVariables.call('getLurkerGateMarkerBagId')
+    
+    local LurkerGateMarkerBagId = SetupVariablesNew.call('getLurkerGateMarkerBagId')
     local LurkerGateMarkerBag = getObjectFromGUID(LurkerGateMarkerBagId)
-
+    
     LurkerGateMarkerBag.setPosition(Board_Gate_Bag_Position)
-
+    
     if KingsportSet == true then
-        local Lurker_King_Gate_Marker_Bag_id = LurkerVariables.call("getLurkerKingGateMarkerBagId")
+        local Lurker_King_Gate_Marker_Bag_id = SetupVariablesNew.call("getLurkerKingGateMarkerBagId")
         local Lurker_King_Gate_Marker_Bag = getObjectFromGUID(Lurker_King_Gate_Marker_Bag_id)
-
+        
         -- Move from One Bag to the other
         for _ = 1, #Lurker_King_Gate_Marker_Bag.getObjects() do
             LurkerGateMarkerBag.putObject(Lurker_King_Gate_Marker_Bag.takeObject({}))
         end
     end
-
+    
     if DunwichSet == true then
-        local Lurker_Dunw_Gate_Marker_Bag_id = LurkerVariables.call("getLurkerDunwGateMarkerBagId")
+        local Lurker_Dunw_Gate_Marker_Bag_id = SetupVariablesNew.call("getLurkerDunwGateMarkerBagId")
         local Lurker_Dunw_Gate_Marker_Bag = getObjectFromGUID(Lurker_Dunw_Gate_Marker_Bag_id)
-
+        
         for _ = 1, #Lurker_Dunw_Gate_Marker_Bag.getObjects() do
             LurkerGateMarkerBag.putObject(Lurker_Dunw_Gate_Marker_Bag.takeObject({}))
         end
     end
-
+    
 end
 
 function placeKingsportGateBags()
-
-    local KingsportVariables = getObjectFromGUID('00ac75')
-
-    local KingsportGateMarkerBagId = KingsportVariables.call('getKingsportGateMarkerBagId')
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    
+    local KingsportGateMarkerBagId = SetupVariablesNew.call('getKingsportGateMarkerBagId')
     local KingsportGateMarkerBag = getObjectFromGUID(KingsportGateMarkerBagId)
-    local SetupVariables = getObjectFromGUID('2a8dee')
-    local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
+    
+    local Board_Gate_Bag_id = SetupVariablesNew.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-
+    
     -- Move from One Bag to the other
     for _ = 1, #KingsportGateMarkerBag.getObjects() do
         Board_Gate_Bag.putObject(KingsportGateMarkerBag.takeObject({}))
@@ -72,15 +62,15 @@ function placeKingsportGateBags()
 end
 
 function placeDunwichGateBags()
-
-    local DunwichVariables = getObjectFromGUID('5932f9')
-
-    local DunwichGateMarkerBagId = DunwichVariables.call('getDunwichGateMarkerBagId')
-    local DunwichGateMarkerBag = getObjectFromGUID(DunwichGateMarkerBagId)
-    local SetupVariables = getObjectFromGUID('2a8dee')
-    local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    
+    local DunwichGateMarkerBagId = SetupVariablesNew.call('getDunwichGateMarkerBagid')
+    local DunwichGateMarkerBag = getObjectFromGUID(DunwichGateMarkerBagId[1])
+    
+    local Board_Gate_Bag_id = SetupVariablesNew.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-
+    
     -- Move from One Bag to the other
     for _ = 1, #DunwichGateMarkerBag.getObjects() do
         Board_Gate_Bag.putObject(DunwichGateMarkerBag.takeObject({}))
@@ -88,23 +78,22 @@ function placeDunwichGateBags()
 end
 
 function placeInnsmouthMonsterBags()
-
-    local SetupVariables = getObjectFromGUID('2a8dee')
-    local InnsmouthVariables = getObjectFromGUID('5c39a4')
-
-    local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    
+    local Board_Monster_Bag_Id = SetupVariablesNew.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
-
-    local InnsmouthMonsterBagId = InnsmouthVariables.call('getInnsmouthMonsterBagId')
-    local InnsmouthMonsterBag = getObjectFromGUID(InnsmouthMonsterBagId)
-
-    local InnsmouthMaskMonsterBagId = InnsmouthVariables.call('getInnsmouthMaskMonsterBagId')
-
+    
+    local InnsmouthMonsterBagId = SetupVariablesNew.call('getInnsmouthMonsterBagId')
+    local InnsmouthMonsterBag = getObjectFromGUID(InnsmouthMonsterBagId[1])
+    
+    local InnsmouthMaskMonsterBagId = SetupVariablesNew.call('getInnsmouthMaskMonsterBagId')
+    
     -- Move from One Bag to the other
     for _ = 1, #InnsmouthMonsterBag.getObjects() do
         local obj = InnsmouthMonsterBag.takeObject({})
         local objGUID = obj.getGUID()
-
+        
         if objGUID == InnsmouthMaskMonsterBagId then
             takeInnsmouthMaskMonsters(obj)
         else
@@ -114,36 +103,35 @@ function placeInnsmouthMonsterBags()
 end
 
 function takeInnsmouthMaskMonsters(obj)
-    local SetupVariables = getObjectFromGUID('2a8dee')
-    local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    local Board_Mask_Monster_Bag_Id =  SetupVariablesNew.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
-
+    
     for _ = 1, #obj.getObjects() do
         Board_Mask_Monster_Bag.putObject(obj.takeObject({}))
     end
 end
 
 function placeDunwichMonsterBags()
-
-    local SetupVariables = getObjectFromGUID('2a8dee')
-
-    local DunwichVariables = getObjectFromGUID('5932f9')
-    local DunwichMonsterBagId = DunwichVariables.call('getDunwichMonsterBagId')
-    local DunwichMonsterBag = getObjectFromGUID(DunwichMonsterBagId)
-
-    local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    
+    local DunwichMonsterBagId = SetupVariablesNew.call('getDunwichMonsterbagid')
+    local DunwichMonsterBag = getObjectFromGUID(DunwichMonsterBagId[1])
+    
+    local Board_Monster_Bag_Id = SetupVariablesNew.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
-
-    local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
+    
+    local Board_Mask_Monster_Bag_Id =  SetupVariablesNew.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
-
-    local DunwichMaskMonsterBagId = DunwichVariables.call('getDunwichMaskMonsterBagId')
-
+    
+    local DunwichMaskMonsterBagId = SetupVariablesNew.call('getDunwichMaskMonsterBagId')
+    
     -- Move from One Bag to the other
     for _ = 1, #DunwichMonsterBag.getObjects() do
         local obj = DunwichMonsterBag.takeObject({})
         local objGUID = obj.getGUID()
-
+        
         if objGUID == DunwichMaskMonsterBagId then
             takeDunwichMaskMonsters(obj)
         else
@@ -153,36 +141,35 @@ function placeDunwichMonsterBags()
 end
 
 function takeDunwichMaskMonsters(obj)
-    local SetupVariables = getObjectFromGUID('2a8dee')
-    local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    local Board_Mask_Monster_Bag_Id =  SetupVariablesNew.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
-
+    
     for _ = 1, #obj.getObjects() do
         Board_Mask_Monster_Bag.putObject(obj.takeObject({}))
     end
 end
 
 function placeKingsportMonsterBags()
-
-    local SetupVariables = getObjectFromGUID('2a8dee')
-
-    local KingsportVariables = getObjectFromGUID('00ac75')
-    local KingsportMonsterBagId = KingsportVariables.call('getKingsportMonsterBagId')
-    local KingsportMonsterBag = getObjectFromGUID(KingsportMonsterBagId)
-
-    local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    
+    local KingsportMonsterBagId = SetupVariablesNew.call('getKingsportMonsterBagid')
+    local KingsportMonsterBag = getObjectFromGUID(KingsportMonsterBagId[1])
+    
+    local Board_Monster_Bag_Id = SetupVariablesNew.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
-
-    local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
+    
+    local Board_Mask_Monster_Bag_Id =  SetupVariablesNew.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
-
-    local KingsportMaskMonsterBagId = KingsportVariables.call('getKingsportMaskMonsterBagId')
-
+    
+    local KingsportMaskMonsterBagId = SetupVariablesNew.call('getKingsportMaskMonsterBagId')
+    
     -- Move from One Bag to the other
     for _ = 1, #KingsportMonsterBag.getObjects() do
         local obj = KingsportMonsterBag.takeObject({})
         local objGUID = obj.getGUID()
-
+        
         if objGUID == KingsportMaskMonsterBagId then
             takeKingsportMaskMonsters(obj)
         else
@@ -192,27 +179,119 @@ function placeKingsportMonsterBags()
 end
 
 function takeKingsportMaskMonsters(obj)
-    local SetupVariables = getObjectFromGUID('2a8dee')
-    local Board_Mask_Monster_Bag_Id =  SetupVariables.call('getBoardMaskMonsterBagId')
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    local Board_Mask_Monster_Bag_Id =  SetupVariablesNew.call('getBoardMaskMonsterBagId')
     local Board_Mask_Monster_Bag =  getObjectFromGUID(Board_Mask_Monster_Bag_Id)
-
+    
     for _ = 1, #obj.getObjects() do
         Board_Mask_Monster_Bag.putObject(obj.takeObject({}))
     end
 end
 
 function placeGoatMonsterBags()
-
-    local SetupVariables = getObjectFromGUID('2a8dee')
-
-    local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    
+    local Board_Monster_Bag_Id = SetupVariablesNew.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
-
-    local GoatVariables = getObjectFromGUID('293f5a')
-    local GoatMonsterBagId = GoatVariables.call('getGoatMonsterBagId')
-    local GoatMonsterBag = getObjectFromGUID(GoatMonsterBagId)
-
+    
+    local GoatMonsterBagId = SetupVariablesNew.call('getGoatMonsterBagId')
+    local GoatMonsterBag = getObjectFromGUID(GoatMonsterBagId[1])
+    
     for _ = 1, #GoatMonsterBag.getObjects() do
         Board_Monster_Bag.putObject(GoatMonsterBag.takeObject({}))
     end
+end
+
+function placeKingsportRifts()
+    
+    GlobalVariables = getObjectFromGUID('7fc89f')
+    InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
+    KingsportSolo = GlobalVariables.call('getKingsportSolo')
+    DunwichSolo = GlobalVariables.call('getDunwichSolo')
+    KingsportDunwich = GlobalVariables.call('getKingsportDunwich')
+    InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
+    InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
+    AllThreeBoards = GlobalVariables.call('getAllThreeBoards')
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')    
+    
+    if KingsportSolo == true or KingsportDunwich == true then
+        local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
+        
+        local rift1 = SetupVariablesNew.call('getKingsportRift1')
+        local rift2 = SetupVariablesNew.call('getKingsportRift2')
+        local rift3 = SetupVariablesNew.call('getKingsportRift3')
+        local RiftPosition1 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift1})
+        local RiftPosition2 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift2})
+        local RiftPosition3 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift3})
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition2[1],RiftPosition2[2]+0.2,RiftPosition2[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition3[1],RiftPosition3[2]+0.2,RiftPosition3[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+    end
+    if InnsmouthKingsport == true then
+        local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
+        
+        local rift1 = SetupVariablesNew.call('getKingsportRift1')
+        local rift2 = SetupVariablesNew.call('getKingsportRift2')
+        local rift3 = SetupVariablesNew.call('getKingsportRift3')
+        local RiftPosition1 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift1})
+        local RiftPosition2 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift2})
+        local RiftPosition3 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift3})
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition2[1],RiftPosition2[2]+0.2,RiftPosition2[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition3[1],RiftPosition3[2]+0.2,RiftPosition3[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+    end
+    if AllThreeBoards == true then
+        local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
+        
+        local rift1 = SetupVariablesNew.call('getKingsportRift1')
+        local rift2 = SetupVariablesNew.call('getKingsportRift2')
+        local rift3 = SetupVariablesNew.call('getKingsportRift3')
+        local RiftPosition1 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift1})
+        local RiftPosition2 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift2})
+        local RiftPosition3 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift3})
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition2[1],RiftPosition2[2]+0.2,RiftPosition2[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+        
+        locationToSet = {}
+        locationToSet.position = {RiftPosition3[1],RiftPosition3[2]+0.2,RiftPosition3[3]}
+        locationToSet.rotation = {0, 90, 180}
+        KingsportRiftMarkerBag.takeObject(locationToSet)
+    end
+    
 end

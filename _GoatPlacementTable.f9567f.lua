@@ -31,12 +31,12 @@ function SetNewGoatMonstersOnTable()
                 foundTag = true 
 
                 local item = GoatBag.takeObject({guid = objGUID})
-
+                SetupVariablesNew.call('setGoatMonsterBagId',{objGUID})
                 local pos = SetupVariablesNew.call('getGoatMonsterBagPos')
                 
                 -- look up the position based on the guid
                 item.setPosition(pos)   
-            end 
+            end   
             
             if foundTag == true then
                 break
@@ -342,12 +342,12 @@ function SetNewGoatComponentsOnTable()
                 foundTag = true 
 
                 local item = GoatBag.takeObject({guid = objGUID})
-
+                SetupVariablesNew.call('setGoatMonsterBagId',{objGUID})
                 local pos = SetupVariablesNew.call('getGoatMonsterBagPos')
                 
                 -- look up the position based on the guid
                 item.setPosition(pos)   
-            end            
+            end       
             
             -- Expansion-specific
             

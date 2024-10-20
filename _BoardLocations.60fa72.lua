@@ -242,8 +242,8 @@ local Dunwich_Location_Lost_Carcosa_id = '69ed62'
  [Kingsport_Location_St_Erasmus_id] = {-64.22, 0.87, -23.16},
  [Kingsport_Location_Strange_High_House_id] = {-64.57, 0.87, 1.71},
  [Kingsport_Location_South_Shore_id] = {-56.05, 0.90, -10.86},
- [Kingsport_Location_The_Underworld_id] = {-55.19, 0.91, 7.44},
- [Kingsport_Location_Unknown_Kadath_id] = {-63.14, 0.88, 7.36}
+ [Kingsport_Location_The_Underworld_id] = {-55.19, 0.99, 7.44},
+ [Kingsport_Location_Unknown_Kadath_id] = {-63.14, 0.99, 7.36}
   }
 
   local BoardPositionsLocationsInnsmouthSolo = {

@@ -1,4 +1,4 @@
---setup
+--[[ --setup
 --Places the pieces in their playing position
 -- local SetupVariables = getObjectFromGUID('2a8dee')
 local SetupVariablesNew = getObjectFromGUID('2a8dee')
@@ -26,7 +26,7 @@ local KingsportDunwich = false
 local InnsmouthKingsport = false
 local InnsmouthDunwich = false
 -- The bravest man of all - All boards!
-local AllThreeBoards = false
+local AllThreeBoards = false --]]
 
 --[[ function PlaceInnsmouth()
     
@@ -1355,7 +1355,7 @@ end
             end
         end --]]
         
-        function PlacePharaoh()
+--[[         function PlacePharaoh()
             
             local Pharaoh_Northside_deck_id = PharaohVariables.call("getPharaohNorthsideDeckId")
             local Pharaoh_Downtown_deck_id = PharaohVariables.call("getPharaohDowntownDeckId")
@@ -1709,4 +1709,4 @@ end
                                 end
                             end
                         end
-                    end
+                    end --]]

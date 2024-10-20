@@ -366,7 +366,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
 
-                SetupVariablesNew.call('setKingsportMonsterBagid')
+                SetupVariablesNew.call('setKingsportMonsterBagid',{objGUID})
                 
                 local pos = SetupVariablesNew.call('getKingsportMonsterbagpos')
                 

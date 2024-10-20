@@ -49,10 +49,10 @@ local Dunwich_Bag_id = 'c6caab'
 local Dunwich_Board_Id = '354605'
 local Dunwich_Horror_Token_id = GlobalVariables.call('getDunwichHorrorTokenid')
 local Dunwich_Monster_bag_id = ''
-local Dunwich_Monster_bag_pos = {-106.94, 0.78, 2.60} 
+local Dunwich_Mask_Monster_Bag_id = '4a2ce0'
+local Dunwich_Monster_bag_pos = {-106.94, 0.57, -24.72} 
 local Dunwich_Gate_Marker_Bag_id = ''
-local Dunwich_Gate_Marker_Bag_pos = {-106.74, 0.78, 9.90}
-local Dunwich_Gate_Marker_Bag_id = {17.56, 1.01, 33.48}
+local Dunwich_Gate_Marker_Bag_pos = {-106.74, 0.57, -21.44}
 local Dunwich_Board_rot = {0, 90, 0}
 local Dunwich_Board_sca = {6.85, 1.00, 6.85}
 
@@ -97,16 +97,15 @@ local Innsmouth_Deep_one_Uprising_Token_rot = {0, 90, 0}
 local Innsmouth_Clue_Tokens_pos = {-20.01, 1.01, 11.71}
 -- local Innsmouth_Clue_Deck_id = InnsmouthVariables.call('getInnsmouthClueDeckId')
 local Innsmouth_Monster_bag_id = ''
-local Innsmouth_Monster_bag_pos = {-78.13, 1.5, 27.62}
+local Innsmouth_Mask_Monster_bag_id = '6fd3a4'
+local Innsmouth_Monster_bag_pos = {-77.75, 0.56, -25.95}
 
 -- Kingsport Specific Items
 --decks
 
-local Kingsport_Bag_id = 'b2b9e8'
 local Kingsport_Board_Id = '64ebaa'
 local Kingsport_Board_sca = {6.85, 1.00, 6.85}
 local Kingsport_Board_rot = {0, 90, 0}
-local Kingsport_Captain_Deck_id = ''
 local Kingsport_Captain_Deck_pos = {25.33, 0.62, 16.52}
 local Kingsport_Captain_Deck_rot = {0,90,180}
 
@@ -123,13 +122,15 @@ local Kingsport_Central_Hill_Deck_rot = {0,90,180}
 local Kingsport_South_Shore_Deck_pos = {-2.11, 0.74, -36.01}
 local Kingsport_South_Shore_Deck_rot = {0,90,180}
 
+--Bags
+local Kingsport_Bag_id = 'b2b9e8'
 local Kingsport_Rift_Progress_Marker_Bag_id = GlobalVariables.call('getKingsportRiftProgressMarkerBagid')
-local Kingsport_Monster_bag_id = '04872f'
+local Kingsport_Monster_bag_id = ''
 local Kingsport_Monster_bag_pos = {-72.34, 0.53, -18.20}
 local Kingsport_Gate_Marker_Bag_id = 'ce1db3'
 local Kingsport_Gate_Marker_Bag_pos = {-72.49, 0.62, -10.75}
---Bags
 local Kingsport_Rift_Marker_Bag_id = 'a24e13'
+local Kingsport_Masked_Monster_bag_id = '9b4db6'
 local Kingsport_Rift_Marker_Bag_pos = {-72.49, 0.72, -26.00}
 local Kingsport_Rift_Progress_Marker_Bag_pos = {-72.48, 0.53, -21.74}
 local Kingsport_Rift_1 = 'dummy1'
@@ -179,6 +180,7 @@ local Pharaoh_Benefits_Deck_rot = {0.08, 90.00, 179.98}
 local Pharaoh_Patrol_Marker_pos = {30.20, 0.62, 27.90}
 local Pharaoh_Patrol_Marker_rot = {0, 90.00, 0}
 local Pharaoh_Ancient_Whispers_Token_pos = {12.07, 2, -14.47}
+local Pharaoh_Ancient_Whispers_Token_rot = {0, 90.00, 0}
 
 -- The Lurker at the Threshold
 local Lurker_Bag_id = 'fca9fb'
@@ -993,6 +995,10 @@ function getInnsmouthDeeponeUprisingTokenrot()
     return Innsmouth_Church_Deck_rot
 end
 
+function getInnsmouthMonsterBagId()
+    return Innsmouth_Monster_bag_id
+end    
+
 function getInnsmouthMonsterbagpos()
     return Innsmouth_Monster_bag_pos
 end
@@ -1008,6 +1014,11 @@ end
 function getInnsmouthClueTokenPos()
     return Innsmouth_Clue_Tokens_pos
 end
+
+function getInnsmouthMaskMonsterBagId()
+    return Innsmouth_Mask_Monster_bag_id
+end  
+
 
 -- Dunwich Horror
 
@@ -1096,8 +1107,8 @@ function getDunwichMonsterbagid()
     return Dunwich_Monster_bag_id
 end
 
-function getDunwichGateMarkerBagid()
-    return Dunwich_Gate_Marker_Bag_id
+function getDunwichMaskMonsterBagId()
+    return Dunwich_Mask_Monster_Bag_id
 end
 
 function getDunwichMonsterbagpos()
@@ -1113,6 +1124,10 @@ end
 --returns the bag id to whoever calls it
 function getKingsportBagId()
     return Kingsport_Bag_id
+end
+
+function getKingsportCaptainDeckPosition()
+    return Kingsport_Captain_Deck_pos
 end
 
 function getKingsportCaptainDeckRotation()
@@ -1183,8 +1198,16 @@ function getKingsportMonsterBagid()
     return Kingsport_Monster_bag_id
 end
 
+function getKingsportMaskMonsterBagId()
+    return Kingsport_Masked_Monster_bag_id
+end
+
 function getKingsportMonsterbagpos()
     return Kingsport_Monster_bag_pos
+end
+
+function getKingsportGateMarkerBagId()
+    return Kingsport_Gate_Marker_Bag_id
 end
 
 function getKingsportGateMarkerBagpos()

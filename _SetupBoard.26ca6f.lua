@@ -51,12 +51,12 @@ local AllThreeBoards = false
 local CountExtraBoards = 0
 
 function onload()
-
+    
 end
 
 --Places All the sets on the board
 function mixItAllUp()
-
+    
     LurkerSet = ControlPanelVariables.call('isLurkerSet')
     PharaohSet = ControlPanelVariables.call('isPharaohSet')
     GoatSet = ControlPanelVariables.call('isGoatSet')
@@ -78,80 +78,19 @@ function mixItAllUp()
     InnsmouthSmallCardsOnly = ControlPanelVariables.call('isInnsmouthSmallCardsOnly')
     KingsportSmallCardsOnly = ControlPanelVariables.call('isKingsportSmallCardsOnly')
     DunwichSmallCardsOnly = ControlPanelVariables.call('isDunwichSmallCardsOnly')
+    local SetupVariablesNew = getObjectFromGUID('2a8dee') 
+    
+    
     Finisher = getObjectFromGUID(FinisherId)
-
-    --EvaluateBoardPlacement()
-
---[[     if InnsmouthSet == true or InnsmouthMonsterOnly == true or InnsmouthSmallCardsOnly == true then
-        BoardPlacement.call('PlaceInnsmouth')
-    end
-
-    if KingsportSet == true or KingsportMonsterOnly == true or KingsportSmallCardsOnly == true then
-        function coinsidePlaceKingsport()
-            waitFrames(20)
-            BoardPlacement.call('PlaceKingsport')
-            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-        end
-        startLuaCoroutine(self, "coinsidePlaceKingsport") --must use this way to make coroutine in order to wait frames
-    end
-
-    if DunwichSet == true or DunwichMonsterOnly == true or DunwichSmallCardsOnly == true then
-        function coinsidePlaceDunwich()
-            waitFrames(25)
-            BoardPlacement.call('PlaceDunwich')
-            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-        end
-        startLuaCoroutine(self, "coinsidePlaceDunwich") --must use this way to make coroutine in order to wait frames
-    end --]]
-
-    -- Now that the boards are set, let's set the Locations
-
---[[     function coinsideSetupLocations()
+     function coinsideSetupLocations()
         waitFrames(20)
         Finisher.call('SetupLocations')
         waitFrames(260)
         Finisher.call('PlaceLocks')
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
     end
-    startLuaCoroutine(self, "coinsideSetupLocations") --must use this way to make coroutine in order to wait frames
-
-    if YellowSet == true or YellowSmallCardsOnly == true then
-        function coinsidePlaceYellow()
-            waitFrames(20)
-            BoardPlacement.call('PlaceYellow')
-            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-        end
-        startLuaCoroutine(self, "coinsidePlaceYellow") --must use this way to make coroutine in order to wait frames
-
-    end
-
-    if GoatSet == true  or GoatMonsterOnly == true or GoatSmallCardsOnly == true then
-        function coinsidePlaceGoat()
-            waitFrames(20)
-            BoardPlacement.call('PlaceGoat')
-            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-        end
-        startLuaCoroutine(self, "coinsidePlaceGoat") --must use this way to make coroutine in order to wait frames
-    end
-
-    if PharaohSet == true or PharaohSmallCardsOnly == true then
-        function coinsidePlacePharaoh()
-            waitFrames(20)
-            BoardPlacement.call('PlacePharaoh')
-            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-        end
-        startLuaCoroutine(self, "coinsidePlacePharaoh") --must use this way to make coroutine in order to wait frames
-    end
-
-    if LurkerSet == true  or LurkerGateSet == true or LurkerSmallCardsOnly == true then
-        function coinsidePlaceLurker()
-            waitFrames(20)
-            BoardPlacement.call('PlaceLurker')
-            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
-        end
-        startLuaCoroutine(self, "coinsidePlaceLurker") --must use this way to make coroutine in order to wait frames
-    end --]]
-
+    startLuaCoroutine(self, "coinsideSetupLocations") --must use this way to make coroutine in order to wait frames    
+    
     if LurkerGateSet == true then
         BagPlacement.call('placeLurkerBags')
     else
@@ -162,26 +101,46 @@ function mixItAllUp()
             BagPlacement.call('placeDunwichGateBags')
         end
     end
-
+    
     broadcastToAll("Placing things inside other things and leaving trash for Conan to Destroy.", Table)
-
+    
     if InnsmouthSet == true or InnsmouthMonsterOnly == true then
         BagPlacement.call('placeInnsmouthMonsterBags')
     end
-
+    
     if DunwichSet == true or DunwichMonsterOnly == true then
         BagPlacement.call('placeDunwichMonsterBags')
     end
-
+    
     if KingsportSet == true or KingsportMonsterOnly == true then
         BagPlacement.call('placeKingsportMonsterBags')
     end
-
+    
+    if KingsportSet == true then
+        BagPlacement.call('placeKingsportRifts')
+    end    
+    
     if GoatSet == true or GoatMonsterOnly == true then
         BagPlacement.call('placeGoatMonsterBags')
+        
+        -- Set GreenCorruption Deck on top of the Red Deck
+
+        local Goat_Red_Corruption_Deck_id = GlobalVariables.call('getGoatRedCorruptionDeckid')
+        local Goat_Red_Corruption_Deck = getObjectFromGUID(Goat_Red_Corruption_Deck_id[1])
+        Goat_Red_Corruption_Deck.setName("Corruption Deck")
+        Goat_Red_Corruption_Deck.randomize()
+
+        local Goat_Green_Corruption_Deck_Id = GlobalVariables.call('getGoatGreenCorruptionDeckId')
+        local Goat_Green_Corruption_Deck = getObjectFromGUID(Goat_Green_Corruption_Deck_Id[1])
+        Goat_Green_Corruption_Deck.setName("Corruption Deck")
+        Goat_Green_Corruption_Deck.randomize()
+
+        local position = SetupVariablesNew.call('getGoatRedCorruptionDeckPos')
+        Goat_Green_Corruption_Deck.setPosition({position[1], position[2]+0.5, position[3]})
+        
     end
-
-
+    
+    
     if MiskatonicSet == true then
         local MiskatonicMythosDeckID = MiskatonicVariables.call('getMiskatonicMythosDeckId')
         local MiskatonicMythosDeck = getObjectFromGUID(MiskatonicMythosDeckID)
@@ -189,15 +148,15 @@ function mixItAllUp()
         local BoardMythosDeck = getObjectFromGUID(BoardMythosDeckId)
         BoardMythosDeck.putObject(MiskatonicMythosDeck)
     end
-
-    Wait.time(function() Finisher.call('boardDeckRandomizer') end,4)
-
+    
+    --[[ Wait.time(function() Finisher.call('boardDeckRandomizer') end,4) --]]
+    
     Wait.time(function() Conan.call('ConanDestroys') end,6)
-
+    
     Finisher.call('boardBagsRandomizer')
-
+    
     Wait.time(function() Finisher.call('Finisher') end,10)
-
+    
 end
 --Counts number of extra boards. If none, skips this step
 -- These board flags are important to know the setup ( check _SetupVariables for the board positions
@@ -212,9 +171,9 @@ end
     InnsmouthKingsport = false
     InnsmouthDunwich = false
     AllThreeBoards = false
-
+    
     GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-
+    
     GlobalVariables.call('setInnsmouthSolo', {InnsmouthSolo})
     GlobalVariables.call('setKingsportSolo', {KingsportSolo})
     GlobalVariables.call('setDunwichSolo', {DunwichSolo})
@@ -222,19 +181,19 @@ end
     GlobalVariables.call('setInnsmouthKingsport', {InnsmouthKingsport})
     GlobalVariables.call('setKingsportDunwich', {KingsportDunwich})
     GlobalVariables.call('setAllThreeBoards', {AllThreeBoards})
-
+    
     if InnsmouthSet == true then
         CountExtraBoards = CountExtraBoards + 1
     end
-
+    
     if KingsportSet == true then
         CountExtraBoards = CountExtraBoards + 1
     end
-
+    
     if DunwichSet == true then
         CountExtraBoards = CountExtraBoards + 1
     end
-
+    
     if CountExtraBoards > 0 then
         -- one board
         if CountExtraBoards == 1 then
@@ -266,9 +225,9 @@ end
                 KingsportDunwich = true
                 GlobalVariables.call('setKingsportDunwich', {KingsportDunwich})
             end
-
+            
         end
-
+        
         if CountExtraBoards == 3 then
             -- Iron man!
             AllThreeBoards = true

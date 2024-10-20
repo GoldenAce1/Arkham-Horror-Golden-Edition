@@ -1,4 +1,5 @@
 local GlobalVariables = getObjectFromGUID('7fc89f')
+local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 
 function SetNewLurkerSmallCardsOnTable()
     
@@ -84,13 +85,9 @@ end
 
 function SetNewLurkerComponentsOnTable()
     
-    InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
-    KingsportSolo = GlobalVariables.call('getKingsportSolo')
-    DunwichSolo = GlobalVariables.call('getDunwichSolo')
-    KingsportDunwich = GlobalVariables.call('getKingsportDunwich')
-    InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
-    InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
-    AllThreeBoards = GlobalVariables.call('getAllThreeBoards')
+    local LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
+    local KingsportSet = ControlPanelVariables.call('isKingsportSet')
+    local DunwichSet = ControlPanelVariables.call('isDunwichSet')    
     
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
@@ -298,7 +295,8 @@ function SetNewLurkerComponentsOnTable()
             -- Expansion-specific
             
             if tag == 'Lurker Arkham Gate' then
-                foundTag = true
+                foundTag = true                
+                if LurkerGateSet == true then
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
@@ -309,11 +307,13 @@ function SetNewLurkerComponentsOnTable()
 
                 item.setName('Lurker Arkham Gate Markers')
                 item.setDescription('The Lurker at the Threshold')                 
-                item.randomize() 
+                item.randomize()
+                end
             end
             
             if tag == 'Lurker Kingsport Gate' then
                 foundTag = true
+                if LurkerGateSet == true  and KingsportSet == true then
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
@@ -324,11 +324,13 @@ function SetNewLurkerComponentsOnTable()
 
                 item.setName('Lurker Kingsport Gate Markers')
                 item.setDescription('The Lurker at the Threshold')                 
-                item.randomize()  
+                item.randomize()
+                end
             end             
             
             if tag == 'Lurker Dunwich Gate' then
-                foundTag = true
+                foundTag = true                
+                if LurkerGateSet == true  and DunwichSet == true then
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
@@ -339,7 +341,8 @@ function SetNewLurkerComponentsOnTable()
 
                 item.setName('Lurker Dunwich Gate Markers')
                 item.setDescription('The Lurker at the Threshold')                 
-                item.randomize()                    
+                item.randomize()
+                end
             end   
             
             if foundTag == true then

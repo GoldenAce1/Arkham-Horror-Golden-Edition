@@ -1,5 +1,5 @@
 --setup
-local SetupVariables = getObjectFromGUID('2a8dee')
+local SetupVariablesNew = getObjectFromGUID('2a8dee')
 local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 
 local ExpansionDeckShuffler1Id = 'f92f33'
@@ -246,9 +246,9 @@ end
 -- shuffles All the board's Decks -
 function boardDeckRandomizer()
 
-    local SetupVariables = getObjectFromGUID('2a8dee')
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
 
-    local decks = SetupVariables.call('getBoardDecksShuffle')
+    local decks = SetupVariablesNew.call('getBoardDecksShuffle')
 
     for _, obj in pairs(decks) do
         ShuffleDeck = getObjectFromGUID(obj)
@@ -266,7 +266,7 @@ function boardBagsRandomizer()
     local KingsportVariables = getObjectFromGUID('00ac75')
 
     if LurkerGateSet == false then
-        local Board_Gate_Bag_id = SetupVariables.call('getBoardGateBagId')
+        local Board_Gate_Bag_id = SetupVariablesNew.call('getBoardGateBagId')
         local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
         Board_Gate_Bag.randomize()
     else
@@ -275,7 +275,7 @@ function boardBagsRandomizer()
         Board_Gate_Bag.randomize()
     end
 
-    local Board_Monster_Bag_Id = SetupVariables.call('getBoardMonsterBagId')
+    local Board_Monster_Bag_Id = SetupVariablesNew.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
     Board_Monster_Bag.randomize()
 
@@ -303,120 +303,6 @@ function Finisher()
     GoatVariables = getObjectFromGUID('293f5a')
 
     GlobalVariables = getObjectFromGUID('7fc89f')
-    InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
-    KingsportSolo = GlobalVariables.call('getKingsportSolo')
-    DunwichSolo = GlobalVariables.call('getDunwichSolo')
-    KingsportDunwich = GlobalVariables.call('getKingsportDunwich')
-    InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
-    InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
-    AllThreeBoards = GlobalVariables.call('getAllThreeBoards')
-
---[[     local Board_Green_Epic_Battle_deck_id = SetupVariables.call('getBoardGreenEpicBattledeckid')
-    local Board_Green_Epic_Battle_deck = getObjectFromGUID(Board_Green_Epic_Battle_deck_id)
-    Board_Green_Epic_Battle_deck.setPosition({-16.01, 5, 14.1})
-
-    local Board_Red_Epic_Battle_deck_id = SetupVariables.call('getBoardRedEpicBattledeckid')
-    local Board_Red_Epic_Battle_deck = getObjectFromGUID(Board_Red_Epic_Battle_deck_id)
-    Board_Red_Epic_Battle_deck.setName("Epic Battle Deck") --]]
-
-    if GoatSet == true then
-
-        -- Set GreenCorruption Deck on top of the Red Deck
-        local Goat_Green_Corruption_Deck_Id = SetupVariablesNew.call('getGoatGreenCorruptionDeckId')
-        local Goat_Green_Corruption_Deck = getObjectFromGUID(Goat_Green_Corruption_Deck_Id[1])
-        Goat_Green_Corruption_Deck.setName("Corruption Deck")
-        local position = SetupVariablesNew.call('getGoatRedCorruptionDeckPos')
-        Goat_Green_Corruption_Deck.setPosition({position[1], position[2]+0.5, position[3]})
-
-
-        local Goat_Red_Corruption_Deck_id = SetupVariablesNew.call('getGoatRedCorruptionDeckid')
-        local Goat_Red_Corruption_Deck = getObjectFromGUID(Goat_Red_Corruption_Deck_id[1])
-        Goat_Red_Corruption_Deck.setName("Corruption Deck")
-    end
-
-    if KingsportSet == true then
-
-        local KingsportVariables = getObjectFromGUID('00ac75')
-
-        if KingsportSolo == true or KingsportDunwich == true then
-            local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagid')
-            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
-
-            local rift1 = SetupVariablesNew.call('getKingsportRift1')
-            local rift2 = SetupVariablesNew.call('getKingsportRift2')
-            local rift3 = SetupVariablesNew.call('getKingsportRift3')
-            local RiftPosition1 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift1})
-            local RiftPosition2 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift2})
-            local RiftPosition3 = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {rift3})
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition2[1],RiftPosition2[2]+0.2,RiftPosition2[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition3[1],RiftPosition3[2]+0.2,RiftPosition3[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-        end
-        if InnsmouthKingsport == true then
-            local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
-
-            local rift1 = SetupVariablesNew.call('getKingsportRift1')
-            local rift2 = SetupVariablesNew.call('getKingsportRift2')
-            local rift3 = SetupVariablesNew.call('getKingsportRift3')
-            local RiftPosition1 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift1})
-            local RiftPosition2 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift2})
-            local RiftPosition3 = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {rift3})
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition2[1],RiftPosition2[2]+0.2,RiftPosition2[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition3[1],RiftPosition3[2]+0.2,RiftPosition3[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-        end
-        if AllThreeBoards == true then
-            local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-            local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
-
-            local rift1 = SetupVariablesNew.call('getKingsportRift1')
-            local rift2 = SetupVariablesNew.call('getKingsportRift2')
-            local rift3 = SetupVariablesNew.call('getKingsportRift3')
-            local RiftPosition1 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift1})
-            local RiftPosition2 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift2})
-            local RiftPosition3 = SetupVariablesNew.call('getBoardPositions3BoardsById', {rift3})
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition1[1],RiftPosition1[2]+0.2,RiftPosition1[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition2[1],RiftPosition2[2]+0.2,RiftPosition2[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-
-            locationToSet = {}
-            locationToSet.position = {RiftPosition3[1],RiftPosition3[2]+0.2,RiftPosition3[3]}
-            locationToSet.rotation = {0, 90, 180}
-            KingsportRiftMarkerBag.takeObject(locationToSet)
-        end
-    end
 
     function coinsideUnstableLocations()
         waitFrames(100)
