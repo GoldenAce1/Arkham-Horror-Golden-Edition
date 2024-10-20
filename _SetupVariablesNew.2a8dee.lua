@@ -33,27 +33,21 @@
 -- Pharaoh_Patrol_Marker_Id
 -- Pharaoh_Ancient_Whispers_Token_Id
 
-local PharaohVariables = getObjectFromGUID('43e2a0')
+--[[ local PharaohVariables = getObjectFromGUID('43e2a0')
 local YellowVariables = getObjectFromGUID('2be879')
 local LurkerVariables = getObjectFromGUID('edd1ef')
 local KingsportVariables = getObjectFromGUID('00ac75')
 local InnsmouthVariables = getObjectFromGUID('5c39a4')
 local GoatVariables = getObjectFromGUID('293f5a')
-local DunwichVariables = getObjectFromGUID('5932f9')
+local DunwichVariables = getObjectFromGUID('5932f9') --]]
+
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 -- Dunwich Specific Items
+local Dunwich_Bag_id = 'c6caab'
 local Dunwich_Board_Id = '354605'
-local Dunwich_Condition_Deck_id = ''
-local Dunwich_Sheldon_Gang_Deck_id = ''
-local Dunwich_Rail_Pass_Deck_id = ''
-local Dunwich_Blasted_Heath_Deck_id = ''
-local Dunwich_Backwoods_Deck_id = ''
-local Dunwich_Village_Commons_Deck_id = ''
---check
-local Dunwich_Horror_Deck_id = ''
-local Dunwich_Horror_Token_id = '9637e5'
-local Dunwich_Horror_Monster_id = '2afa8a'
--- local Dunwich_Clue_Deck_id = DunwichVariables.call('getDunwichClueDeckId')
+local Dunwich_Horror_Token_id = GlobalVariables.call('getDunwichHorrorTokenid')
 local Dunwich_Monster_bag_id = ''
 local Dunwich_Monster_bag_pos = {-106.94, 0.78, 2.60} 
 local Dunwich_Gate_Marker_Bag_id = ''
@@ -64,13 +58,11 @@ local Dunwich_Board_sca = {6.85, 1.00, 6.85}
 
 local Dunwich_Horror_Deck_pos = {45.92, 0.64, 16.98}
 local Dunwich_Horror_Deck_rot = {0, 270, 180}
-local Dunwich_Village_Commons_Deck_id = ''
 local Dunwich_Village_Commons_Deck_pos = {5.27, 0.73, -32.25}
 local Dunwich_Village_Commons_Deck_rot = {0,90,180}
-local Dunwich_Backwoods_Deck_id = ''
 local Dunwich_Backwoods_Deck_pos = {5.27, 0.72, -36.20}
 local Dunwich_Backwoods_Deck_rot = {0,90,180}
-local Dunwich_Blasted_Heath_Deck_id = ''
+
 local Dunwich_Blasted_Heath_Deck_pos = {5.35, 0.73, -28.20}
 local Dunwich_Blasted_Heath_Deck_rot = {0,90,180}
 local Dunwich_Rail_Pass_Deck_pos = {25.27, 0.67, 27.90}
@@ -81,17 +73,16 @@ local Dunwich_Condition_Deck_pos = {24.96, 1.01, 24.34}
 local Dunwich_Condition_Deck_rot = {0,90,180}
 local Dunwich_Horror_Token_rot = {0, 90, 0}
 local Dunwich_Horror_Monster_rot = {0, 90, 0}
+local Dunwich_Horror_Monster_id = GlobalVariables.call('getDunwichHorrorMonsterid')
 
 
 -- Innsmouth Specific Items
-local Innsmouth_Board_Id = InnsmouthVariables.call('getInnsmouthBoardId')
+local Innsmouth_Bag_id = 'ec313d'
+local Innsmouth_Board_Id = 'ec313d'
+local Innsmouth_Board_pos = {-22.26, 0.69, -7.28}
 local Innsmouth_Board_rot = {0, 90, 0}
 local Innsmouth_Board_sca = {6.85, 1.00, 6.85}
-local Innsmouth_Look_Deck_id = ''
-local Innsmouth_Factory_Deck_id = ''
-local Innsmouth_Shore_Deck_id = ''
-local Innsmouth_Church_Deck_id = ''
-local Innsmouth_Deep_one_Uprising_Token_id = ''
+
 local Innsmouth_Look_Deck_pos = {39.94, 0.66, 16.99}
 local Innsmouth_Factory_Deck_pos = {12.51, 0.71, -36.42}
 local Innsmouth_Shore_Deck_pos = {12.49, 0.72, -28.21}
@@ -102,7 +93,7 @@ local Innsmouth_Shore_Deck_rot = {0,90,180}
 local Innsmouth_Church_Deck_rot = {0,90,180}
 local Innsmouth_Deep_one_Uprising_Token_pos = {-22.14, 1.01, 11.5}
 local Innsmouth_Deep_one_Uprising_Token_rot = {0, 90, 0}
-local Innsmouth_Clue_Tokens_id = ''
+
 local Innsmouth_Clue_Tokens_pos = {-20.01, 1.01, 11.71}
 -- local Innsmouth_Clue_Deck_id = InnsmouthVariables.call('getInnsmouthClueDeckId')
 local Innsmouth_Monster_bag_id = ''
@@ -111,19 +102,17 @@ local Innsmouth_Monster_bag_pos = {-78.13, 1.5, 27.62}
 -- Kingsport Specific Items
 --decks
 
-local Kingsport_Board_Id = KingsportVariables.call('getKingsportBoardId')
+local Kingsport_Bag_id = 'b2b9e8'
+local Kingsport_Board_Id = '64ebaa'
 local Kingsport_Board_sca = {6.85, 1.00, 6.85}
 local Kingsport_Board_rot = {0, 90, 0}
 local Kingsport_Captain_Deck_id = ''
 local Kingsport_Captain_Deck_pos = {25.33, 0.62, 16.52}
 local Kingsport_Captain_Deck_rot = {0,90,180}
-local Kingsport_Changed_Deck_id = ''
+
 local Kingsport_Changed_Deck_pos = {25.28, 0.61, 12.75}
 local Kingsport_Changed_Deck_rot = {0,90,180}
-local Kingsport_Head_Deck_id = ''
-local Kingsport_Harborside_Deck_id = ''
-local Kingsport_Central_Hill_Deck_id = ''
-local Kingsport_South_Shore_Deck_id = ''
+
 
 local Kingsport_Head_Deck_pos = {-2.21, 0.74, -28.04}
 local Kingsport_Head_Deck_rot = {0,90,180}
@@ -134,14 +123,14 @@ local Kingsport_Central_Hill_Deck_rot = {0,90,180}
 local Kingsport_South_Shore_Deck_pos = {-2.11, 0.74, -36.01}
 local Kingsport_South_Shore_Deck_rot = {0,90,180}
 
+local Kingsport_Rift_Progress_Marker_Bag_id = GlobalVariables.call('getKingsportRiftProgressMarkerBagid')
 local Kingsport_Monster_bag_id = '04872f'
 local Kingsport_Monster_bag_pos = {-72.34, 0.53, -18.20}
 local Kingsport_Gate_Marker_Bag_id = 'ce1db3'
-local Kingsport_Gate_Marker_Bag_pos = {-72.48, 0.53, -18.12}
+local Kingsport_Gate_Marker_Bag_pos = {-72.49, 0.62, -10.75}
 --Bags
 local Kingsport_Rift_Marker_Bag_id = 'a24e13'
-local Kingsport_Rift_Marker_Bag_pos = {-72.48, 0.52, -24.87}
-local Kingsport_Rift_Progress_Marker_Bag_id = '3151a5'
+local Kingsport_Rift_Marker_Bag_pos = {-72.49, 0.72, -26.00}
 local Kingsport_Rift_Progress_Marker_Bag_pos = {-72.48, 0.53, -21.74}
 local Kingsport_Rift_1 = 'dummy1'
 local Kingsport_Rift_2 = 'dummy2'
@@ -149,27 +138,24 @@ local Kingsport_Rift_3 = 'dummy3'
 local Kingsport_Rift_Progress_Marker_Bag_rot = {0,90,0}
 
 -- The King in Yellow
-local Yellow_Acts_Deck_id = ''
-local Yellow_Original_Acts_Deck_id = ''
-local Yellow_Magical_Effect_Deck_id= ''
+local Yellow_Bag_id = '54a84b'
+local Yellow_Placemat_Id = '76b211'
+local Yellow_Placemat_Position = {5.57, 0.61, 22.05}
+local Yellow_Placemat_Rotation = {0.00, 90.00, 0.00}
 local Yellow_Original_Acts_Deck_pos = {3.76, 0.9, 22.03}
 local Yellow_Original_Acts_Deck_rot = {0,90,180}
 local Yellow_Acts_Deck_pos = {3.60, 0.9, 22.02}
 local Yellow_Acts_Deck_rot = {0,90,180}
 local Yellow_Magical_Effect_Deck_pos = {25.37, 0.64, 28.46}
 local Yellow_Magical_Effect_Deck_rot = {0,90,0}
-local Yellow_Placemat_Id = '76b211'
-local Yellow_Placemat_Position = {5.57, 0.61, 22.05}
-local Yellow_Placemat_Rotation = {0.00, 90.00, 0.00}
 
 local Yellow_Extras_Bag_Id = 'f280ed'
 
+
 -- The Black Goat of the woods
-local Goat_Encounters_Deck_id = ''
-local Goat_Membership_Deck_id = ''
-local Goat_Red_Corruption_Deck_id = ''
-local Goat_Green_Corruption_Deck_Id = ''
+local Goat_Bag_id = '8dcaec'
 local Goat_Monster_Bag_Id = ''
+local Goat_Monster_Bag_rot = {0,90,0}
 local Goat_Encounters_Deck_pos = {34.86, 0.83, 21.15}
 local Goat_Membership_Deck_pos = {25.34, 0.65, 24.10}
 local Goat_Red_Corruption_Deck_pos = {30.06, 0.75, 20.61}
@@ -179,17 +165,9 @@ local Goat_Encounters_Deck_rot = {0,90,180}
 local Goat_Membership_Deck_rot = {0,90,180}
 local Goat_Red_Corruption_Deck_rot = {0,90,180}
 local Goat_Green_Corruption_Deck_rot = {0,90,180}
-local Goat_Monster_Bag_rot = {0,90,0}
-
 
 -- The Curse of the Dark Pharaoh
 local Pharaoh_Bag_id = '84d18a'
-local Pharaoh_Benefits_Deck_id = ''
-local Pharaoh_Detriments_Deck_id = ''
-local Pharaoh_Exhibit_Item_Deck_id = ''
-local Pharaoh_Exhibit_Encounter_Deck_Id = '' 
-local Pharaoh_Patrol_Marker_Id = ''
-local Pharaoh_Ancient_Whispers_Token_Id = ''
 local Pharaoh_Exhibit_Encounter_Deck_pos = {34.93, 0.72, 17.11}
 local Pharaoh_Exhibit_Encounter_Deck_rot = {0.08, 90.00, 179.98}
 local Pharaoh_Exhibit_Item_Deck_pos = {34.97, 0.58, 13.18}
@@ -198,9 +176,9 @@ local Pharaoh_Detriments_Deck_pos = {30.11, 0.59, 17.15}
 local Pharaoh_Benefits_Deck_pos = {30.12, 0.59, 13.30}
 local Pharaoh_Detriments_Deck_rot = {0.08, 90.00, 179.98}
 local Pharaoh_Benefits_Deck_rot = {0.08, 90.00, 179.98}
-local Pharaoh_Patrol_Marker_pos = {26.93, 0.67, 20.18}
+local Pharaoh_Patrol_Marker_pos = {30.20, 0.62, 27.90}
+local Pharaoh_Patrol_Marker_rot = {0, 90.00, 0}
 local Pharaoh_Ancient_Whispers_Token_pos = {12.07, 2, -14.47}
-
 
 -- The Lurker at the Threshold
 local Lurker_Bag_id = 'fca9fb'
@@ -212,7 +190,7 @@ local Lurker_Gate_Marker_Bag_pos = {-97.62, 0.76, -25.17}
 local Lurker_Dunw_Gate_Marker_Bag_pos = {-97.56, 0.76, -20.96}
 local Lurker_King_Gate_Marker_Bag_pos = {-97.51, 0.76, -16.41}
 
--- Board Variables
+-------------------------------------Board Variables
 local Board_Northside_deck_id = '5b4e01'
 local Board_Downtown_deck_id = 'ff194f'
 local Board_Easttown_deck_id = 'a2f1a3'
@@ -331,10 +309,10 @@ local BoardPositionsDecks = {
     [Board_Allies_deck_id] = {32.33, 2.5, 8.12},
     [Board_Mythos_deck_id] = {15.72, 1.04, 16.34},
     [Board_Gate_deck_id] = {3.63, 0.87, 12.90},
-    [Yellow_Acts_Deck_id] = {3.60, 0.9, 22.02},
+   --[[  [Yellow_Acts_Deck_id] = {3.60, 0.9, 22.02}, --]]
     --[[   [Yellow_Original_Acts_Deck_id] = {3.60, 0.9, 22.02},
     [Yellow_Magical_Effect_Deck_id] = {20.60, 1, 26.70}, --]]
-    
+    --[[ 
     [Goat_Encounters_Deck_id] = {37.99, 0.97, 24.26},
     [Goat_Membership_Deck_id] = {38.26, 1.21, 19.40},
     [Goat_Red_Corruption_Deck_id] = {47.90, 0.80, 19.33},
@@ -346,7 +324,7 @@ local BoardPositionsDecks = {
     [Pharaoh_Exhibit_Item_Deck_id] = {37.96, 1.11, 11.07},
     [Pharaoh_Exhibit_Encounter_Deck_Id] = {37.95, 0.97, 7.96},
     [Pharaoh_Patrol_Marker_Id] = {37.93, 0.97, 4.96},
-    [Pharaoh_Ancient_Whispers_Token_Id] = {8.44, 1.5, -8.93},
+    [Pharaoh_Ancient_Whispers_Token_Id] = {8.44, 1.5, -8.93}, --]]
     [Lurker_Gate_Marker_Bag_id] = {20.41, 1.01, 34.83},
     [Lurker_Dunw_Gate_Marker_Bag_id] = {12.09, 1.01, 35.32},
     [Lurker_King_Gate_Marker_Bag_id] = {8.21, 1.01, 34.59}
@@ -387,13 +365,12 @@ local BoardPositions3Boards = {
     [Kingsport_Rift_Progress_Marker_Bag_id] = {-43.78, 1.01, 14.63}
 } 
 
-
-local BoardPositionsInnsmouthSolo = {
+--local BoardPositionsInnsmouthSolo = {
     -- x, y, z for each die.
     -- y is the height over the table and setting it to
     -- a number higher than zero will make it fall down
     -- to the board
-    [Innsmouth_Board_Id] = {-22.26, 0.69, -7.28},
+--    [Innsmouth_Board_Id] = {-22.26, 0.69, -7.28}
     --[[   [Innsmouth_Factory_Deck_id] = {47.11, 1.01, -1.09},
     [Innsmouth_Shore_Deck_id] = {47.18, 1.01, 4.85},
     [Innsmouth_Church_Deck_id] = {47.14, 1.01, 2.08},
@@ -403,7 +380,8 @@ local BoardPositionsInnsmouthSolo = {
     -- [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03}
     -- [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
     -- [Innsmouth_Clue_Deck_id] = {12.22, 5, 21.1}
-}
+--}
+
 local BoardPositionsDunwichSolo = {
     -- x, y, z for each die.
     -- y is the height over the table and setting it to
@@ -421,12 +399,12 @@ local BoardPositionsKingsportSolo = {
     -- a number higher than zero will make it fall down
     -- to the board
     [Kingsport_Board_Id] = {-22.30, 0.69, -7.32},
-    [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
+--[[     [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
     [Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
     [Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
     [Kingsport_South_Shore_Deck_id] = {46.96, 1.01, -9.85},
     [Kingsport_Captain_Deck_id] = {24.92, 1.01, 15.58},
-    [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91},
+    [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91}, --]]
     [Kingsport_Rift_Marker_Bag_id] = {-23.64, 1.01, 13.28},
     -- [Kingsport_Clue_Deck_id] = {12.22, 7.5, 21.1},
     [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
@@ -442,12 +420,12 @@ local BoardPositionsKingsportDunwich = {
     -- a number higher than zero will make it fall down
     -- to the board
     [Kingsport_Board_Id] = {-22.30, 0.69, -7.32},
-    [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
+--[[     [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
     [Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
     [Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
     [Kingsport_South_Shore_Deck_id] = {46.96, 1.01, -9.85},
     [Kingsport_Captain_Deck_id] = {24.92, 1.01, 15.58},
-    [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91},
+    [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91}, --]]
     [Kingsport_Rift_Marker_Bag_id] = {-23.64, 1.01, 13.28},
     [Kingsport_Rift_Progress_Marker_Bag_id] = {-24.90, 0.47, 14.53},
     [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
@@ -475,12 +453,12 @@ local BoardPositionsInnsmouthKingsport = {
     -- [Innsmouth_Clue_Deck_id] = {12.22, 5, 21.1},
     -- [Innsmouth_Monster_bag_id] = {9.53, 1.01, 30.03},
     [Kingsport_Board_Id] = {-40.41, 0.72, -7.20},
-    [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
+--[[     [Kingsport_Head_Deck_id] = {47.06, 1.01, -3.87},
     [Kingsport_Harborside_Deck_id] = {47.03, 1.01, -6.85},
     [Kingsport_Central_Hill_Deck_id] = {46.97, 1.01, -13.03},
     [Kingsport_South_Shore_Deck_id] = {46.96, 1.01, -9.85},
     [Kingsport_Captain_Deck_id] = {24.92, 1.01, 15.58},
-    [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91},
+    [Kingsport_Changed_Deck_id] = {24.89, 1.01, 12.91}, --]]
     [Kingsport_Rift_Marker_Bag_id] = {-35.74, 1.01, 12.41},
     [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
     [Kingsport_Gate_Marker_Bag_id] = {14.8, 1.01, 32.58},
@@ -900,10 +878,10 @@ end
 function getBoardPositionsDecksById(id)
     return BoardPositionsDecks[id[1]]
 end
---Returns a vector with the placing positions for the object id given
+--[[ --Returns a vector with the placing positions for the object id given
 function getBoardPositionsInnsmouthSoloById(id)
     return BoardPositionsInnsmouthSolo[id[1]]
-end
+--end --]]
 --Returns a vector with the placing positions for the object id given
 function getBoardPositionsDunwichSoloById(id)
     return BoardPositionsDunwichSolo[id[1]]
@@ -947,6 +925,16 @@ end
 
 function getInnsmouthUnstable()
     return Innsmouth_Unstable_Solo
+end
+
+-- Innsmouth Horror
+
+function getInnsmouthBagId()
+    return Innsmouth_Bag_id
+end
+
+function getInnsmouthBoardpos()
+    return Innsmouth_Board_pos
 end
 
 function getInnsmouthLookDeckid()
@@ -1021,12 +1009,15 @@ function getInnsmouthClueTokenPos()
     return Innsmouth_Clue_Tokens_pos
 end
 
-function getDunwichGateMarkerBagid()
-    return Dunwich_Gate_Marker_Bag_id
+-- Dunwich Horror
+
+--returns the bag id to whoever calls it
+function getDunwichBagId()
+    return Dunwich_Bag_id
 end
 
-function getDunwichHorrorDeckid()
-    return Dunwich_Horror_Deck_id
+function getDunwichGateMarkerBagid()
+    return Dunwich_Gate_Marker_Bag_id
 end
 
 function getDunwichHorrorDeckPos()
@@ -1037,20 +1028,12 @@ function getDunwichHorrorDeckDeckRot()
     return Dunwich_Horror_Deck_rot
 end
 
-function getDunwichVillageCommonsDeckId()
-    return Dunwich_Village_Commons_Deck_id
-end
-
 function getDunwichVillageCommonsDeckPos()
     return Dunwich_Village_Commons_Deck_pos
 end
 
 function getDunwichVillageCommonsDeckRot()
     return Dunwich_Village_Commons_Deck_rot
-end
-
-function getDunwichBackwoodsDeckId()
-    return Dunwich_Backwoods_Deck_id 
 end
 
 function getDunwichBackwoodsDeckPos()
@@ -1061,20 +1044,12 @@ function getDunwichBackwoodsDeckRot()
     return Dunwich_Backwoods_Deck_rot
 end
 
-function getDunwichBlastedHeathDeckId()
-    return Dunwich_Blasted_Heath_Deck_id
-end
-
 function getDunwichBlastedHeathDeckPos()
     return Dunwich_Blasted_Heath_Deck_pos
 end
 
 function getDunwichBlastedHeathDeckRot()
     return Dunwich_Blasted_Heath_Deck_rot
-end
-
-function getDunwichRailPassDeckId()
-    return Dunwich_Rail_Pass_Deck_id
 end
 
 function getDunwichRailPassDeckPos()
@@ -1085,20 +1060,12 @@ function getDunwichRailPassDeckRot()
     return Dunwich_Rail_Pass_Deck_rot
 end
 
-function getDunwichSheldonGangDeckId()
-    return Dunwich_Sheldon_Gang_Deck_id
-end
-
 function getDunwichSheldonGangDeckPos()
     return Dunwich_Sheldon_Gang_Deck_pos
 end
 
 function getDunwichSheldonGangDeckRot()
     return Dunwich_Sheldon_Gang_Deck_rot
-end
-
-function getDunwichConditionDeckId()
-    return Dunwich_Condition_Deck_id
 end
 
 function getDunwichConditionDeckPos()
@@ -1141,14 +1108,11 @@ function getDunwichGateMarkerBagpos()
     return Dunwich_Gate_Marker_Bag_pos
 end
 
-function getDunwichHorrorMonsterid()
-    return Dunwich_Horror_Monster_id
-end
+-- Kingsport Horror
 
--- Kingsport
-
-function getKingsportCaptainDeckPosition()
-    return Kingsport_Captain_Deck_pos
+--returns the bag id to whoever calls it
+function getKingsportBagId()
+    return Kingsport_Bag_id
 end
 
 function getKingsportCaptainDeckRotation()
@@ -1242,12 +1206,14 @@ function getKingsportRift3()
 end
 
 -- Yellow
-function getYellowMagicalEffectDeckpos()
-    return Yellow_Magical_Effect_Deck_pos
+
+--returns the bag id to whoever calls it
+function getYellowBagId()
+    return Yellow_Bag_id
 end
 
-function getYellowMagicalEffectDeckid()
-    return Yellow_Magical_Effect_Deck_id
+function getYellowMagicalEffectDeckpos()
+    return Yellow_Magical_Effect_Deck_pos
 end
 
 function getYellowMagicalEffectDeckrot()
@@ -1258,20 +1224,12 @@ function getYellowMagicalEffectDeckpos()
     return Yellow_Magical_Effect_Deck_pos
 end
 
-function getYellowActsDeckid()
-    return Yellow_Acts_Deck_id
-end
-
 function getYellowActsDeckrot()
     return Yellow_Acts_Deck_rot
 end
 
 function getYellowActsDeckpos()
     return Yellow_Magical_Effect_Deck_pos
-end
-
-function getYellowOriginalActsDeckid()
-    return Yellow_Original_Acts_Deck_id
 end
 
 function getYellowOriginalActsDeckrot()
@@ -1283,6 +1241,11 @@ function getYellowOriginalActsDeckpos()
 end
 
 -- Goat
+--returns the bag id to whoever calls it
+function getGoatBagId()
+    return Goat_Bag_id
+end
+
 function getGoatEncountersDeckPos()
     return Goat_Encounters_Deck_pos
 end
@@ -1323,12 +1286,10 @@ function getGoatMonsterBagRot()
     return Goat_Monster_Bag_rot
 end
 
+-- Pharaoh
+
 function getPharaohBagId()
     return Pharaoh_Bag_id
-end
-
-function getPharaohExhibitEncounterDeckId()
-    return Pharaoh_Exhibit_Encounter_Deck_Id
 end
 
 function getPharaohExhibitEncounterDeckpos()
@@ -1339,13 +1300,6 @@ function getPharaohExhibitEncounterDeckrot()
     return Pharaoh_Exhibit_Encounter_Deck_rot
 end
 
-function getPharaohExhibitItemDeckid()
-    return Pharaoh_Exhibit_Item_Deck_id
-end
-
-function getPharaohExhibitItemDeckid()
-    return Pharaoh_Exhibit_Item_Deck_id
-end
 
 function getPharaohExhibitItemDeckpos()
     return Pharaoh_Exhibit_Item_Deck_pos
@@ -1353,10 +1307,6 @@ end
 
 function getPharaohExhibitItemDeckrot()
     return Pharaoh_Exhibit_Item_Deck_rot
-end
-
-function getPharaohBenefitsDeckid()
-    return Pharaoh_Benefits_Deck_id
 end
 
 function getPharaohBenefitsDeckpos()
@@ -1367,10 +1317,6 @@ function getPharaohBenefitsDeckrot()
     return Pharaoh_Benefits_Deck_rot
 end
 
-function getPharaohDetrimentsDeckid()
-    return Pharaoh_Detriments_Deck_id
-end
-
 function getPharaohDetrimentsDeckpos()
     return Pharaoh_Detriments_Deck_pos
 end
@@ -1379,20 +1325,12 @@ function getPharaohDetrimentsDeckrot()
     return Pharaoh_Detriments_Deck_rot
 end
 
-function getPharaohAncientWhispersTokenId()
-    return Pharaoh_Ancient_Whispers_Token_Id
-end
-
 function getPharaohAncientWhispersTokenpos()
     return Pharaoh_Ancient_Whispers_Token_pos
 end
 
 function getPharaohAncientWhispersTokenrot()
     return Pharaoh_Ancient_Whispers_Token_rot
-end
-
-function getPharaohPatrolMarkerId()
-    return Pharaoh_Patrol_Marker_Id
 end
 
 function getPharaohPatrolMarkerpos()
@@ -1440,161 +1378,38 @@ function getLurkerKingGateMarkerBagpos()
 end
 
 ------------------------------ Setters ------------------------------------
-
-function setInnsmouthLookDeckid(id)
-    Innsmouth_Look_Deck_id = id
-end
-
-function setInnsmouthFactoryDeckid(id)
-    Innsmouth_Factory_Deck_id = id
-end
-
-function setInnsmouthShoreDeckid(id)
-    Innsmouth_Shore_Deck_id = id
-end
-
-function setInnsmouthChurchDeckid(id)
-    Innsmouth_Church_Deck_id = id
-end
-
 function setInnsmouthMonsterbagid(id)
     Innsmouth_Monster_bag_id = id
 end
 
-function setDunwichMonsterbagid(id)
-    Dunwich_Monster_bag_id = id
-end
-
+-- Dunwich
 function setDunwichGateMarkerBagid(id)
     Dunwich_Gate_Marker_Bag_id = id
-end
-
-function setDunwichBlastedHeathDeckId(id)
-    Dunwich_Blasted_Heath_Deck_id = id
-end
-
-function setDunwichVillageCommonsDeckId(id)
-    Dunwich_Blasted_Heath_Deck_id = id
-end
-
-function setDunwichBackwoodsDeckId(id)
-    Dunwich_Blasted_Heath_Deck_id = id
 end
 
 function setDunwichHorrorDeckId(id)
     Dunwich_Horror_Deck_id = id
 end
 
-function setDunwichConditionDeckId(id)
-    Dunwich_Condition_Deck_id = id
+function setDunwichMonsterbagid(id)
+    Dunwich_Monster_bag_id = id
 end
 
-function setDunwichRailPassDeckId(id)
-    Dunwich_Rail_Pass_Deck_id = id
-end
-
-function setDunwichHorrorMonsterid(id)
-    Dunwich_Horror_Monster_id = id
-end
-
-function setKingsportCaptainDeckId(id)
-    Kingsport_Captain_Deck_id = id
-end
-
-function setKingsportChangedDeckId(id)
-    Kingsport_Changed_Deck_id = id
-end
-
-function setKingsportHeadDeckId(id)
-    Kingsport_Head_Deck_id = id
-end
-
-function setKingsportHarborsideDeckId(id)
-    Kingsport_Harborside_Deck_id = id
-end
-
-function setKingsportCentralHillDeckId(id)
-    Kingsport_Central_Hill_Deck_id = id
-end
-
-function setKingsportSouthShoreDeckId(id)
-    Kingsport_South_Shore_Deck_id = id
+-- Kingsport
+function setKingsportMonsterBagid(id)
+    Kingsport_Monster_bag_id = id
 end
 
 function setKingsportRiftMarkerBagid(id)
     Kingsport_Rift_Marker_Bag_id = id
 end
 
-function setKingsportMonsterBagid(id)
-    Kingsport_Monster_bag_id = id
-end
-
-function setKingsportRiftProgressMarkerBagid(id)
-    Kingsport_Rift_Progress_Marker_Bag_id = id
-end
-
--- Yellow
-
-function setYellowActsDeckid(id)
-    Yellow_Acts_Deck_id = id
-end
-
-function setYellowOriginalActsDeckid(id)
-    Yellow_Original_Acts_Deck_id = id
-end
-
-function setYellowMagicalEffectDeckid(id)
-    Yellow_Magical_Effect_Deck_id = id
-end
-
 -- Goat
-
-function setGoatEncountersDeckid(id)
-    Goat_Encounters_Deck_id = id
-end
-
-function setGoatMembershipDeckid(id)
-    Goat_Membership_Deck_id = id
-end
-
-function setGoatRedCorruptionDeckid(id)
-    Goat_Red_Corruption_Deck_id = id
-end
-
-function setGoatGreenCorruptionDeckId(id)
-    Goat_Green_Corruption_Deck_Id = id
-end
-
 function setGoatMonsterBagId(id)
     Goat_Monster_Bag_Id = id
 end
 
--- Pharaoh
-
-function setPharaohExhibitEncounterDeckId(id)
-    Pharaoh_Exhibit_Encounter_Deck_Id = id
-end
-
-function setPharaohExhibitItemDeckid(id)
-    Pharaoh_Exhibit_Item_Deck_id = id
-end
-
-function setPharaohBenefitsDeckid(id)
-    Pharaoh_Benefits_Deck_id = id
-end
-
-function setPharaohDetrimentsDeckid(id)
-    Pharaoh_Detriments_Deck_id = id
-end
-
-function setPharaohAncientWhispersTokenId(id)
-    Pharaoh_Ancient_Whispers_Token_Id = id
-end
-
-function setPharaohPatrolMarkerId(id)
-    Pharaoh_Patrol_Marker_Id = id
-end
-
+-- Lurker
 --sets the id as given object
 function setLurkerGateMarkerBagId(id)
     Lurker_Gate_Marker_Bag_id = id
