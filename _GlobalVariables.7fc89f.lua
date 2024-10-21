@@ -1,5 +1,106 @@
+-- Call me by:
+--local GlobalVariablesId = '7fc89f'
+--GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+
 --Stores the variables, tables and all the variables. Keeps Global clean of this visual trash
 
+-------------------------------------Board Variables
+local Board_Northside_deck_id = '5b4e01'
+local Board_Downtown_deck_id = 'ff194f'
+local Board_Easttown_deck_id = 'a2f1a3'
+local Board_Merchant_deck_id = '7cef3a'
+local Board_Rivertown_deck_id = '296cbf'
+local Board_Miskatonic_deck_id = '6498d4'
+local Board_French_deck_id = '8e5ce3'
+local Board_Uptown_deck_id = '90385e'
+local Board_Southside_deck_id = '8a77a4'
+
+local Board_Common_deck_id = '1b56d4'
+local Board_Unique_deck_id = '3ff256'
+local Board_Spells_deck_id = '0a0fff'
+local Board_Skills_deck_id = '9e3c21'
+local Board_Allies_deck_id = '5a68e6'
+-- local Board_Relationship_deck_id = '631c18'
+local Board_Relationship_deck_id = '054a22'
+local Board_Injury_deck_id = '7f41df'
+local Board_Madness_deck_id = '57ea24'
+local Board_Bank_Loan_deck_id = 'd01ce3'
+local Board_Red_Epic_Battle_deck_id = '19d83a'
+local Board_Green_Epic_Battle_deck_id = 'e78b6c'
+local Board_Retainer_Deck_Id = '99985f'
+local Board_Blessing_Curse_Deck_Id = '9dab84'
+local Silver_Twilight_Lodge_Deck_Id = 'c211ef'
+
+local Board_Gate_Bag_id = '8c026b'
+local Board_Monster_Bag_id ='f9fe2d'
+local Board_Mask_Monster_Bag_Id = '390884'
+
+local Board_Mythos_deck_id = 'c93c23'
+
+local Board_Gate_deck_id = '85633d'
+local Board_Gate_deck_Position = {3.63, 0.89, 12.90}
+local Board_Gate_Deck_Scripting_Zone_Id = '576baf'
+
+local Board_Gate_Discard_Scripting_zone_Id = '9f59c5'
+local Board_Gate_Discard_Position = {3.57, 0.65, 16.43}
+
+local Board_Unused_Gates_Position = {-98.9, 3.49, 59.83}
+local Board_Gate_Bag_Position = {8.29, 1.04, 16.06}
+
+local Board_Monster_Bag_Position = {8.30, 1.02, 12.48}
+
+local Board_Common_Item_Discard = {32.23, 0.68, -12.95}
+local Board_Unique_Item_Discard = {32.18, 0.68, -6.85}
+local Board_Spell_Discard = {32.18, 0.68, -1.02}
+local Board_Skill_Discard = {32.18, 0.69, 5.00}
+local Board_Ally_Discard = {32.18, 0.69, 10.64}
+local Board_Injury_Discard = {32.18, 0.69, 16.32}
+local Board_Madness_Discard = {32.18, 0.69, 22.10}
+
+local Board_Bless_Curse_Discard = {20.36, 1.01, 15.50}
+local Board_Deputy_Discard = {20.44, 1.01, 18.29}
+local Board_Bank_Loan_Discard = {20.45, 1.01, 21.11}
+local Board_Changed_Discard = {24.89, 1.01, 12.91}
+local Board_Captain_Discard = {24.92, 1.01, 15.58}
+local Board_Sheldon_Discard = {24.94, 1.01, 18.30}
+local Board_Rail_Pass_Discard = {24.96, 0.60, 21.18}
+local Board_Magical_Effect_Discard = {20.60, 1.01, 26.70}
+local Board_Silver_Twilight_Lodge_Discard = {20.56, 1.01, 23.91}
+local Board_Retainer_Discard = {20.29, 1.01, 12.83}
+local Board_Relationship_Discard = {47.86, 1.01, 16.49}
+local Pharaoh_Detriments_Discard = {43.77, 1.01, 10.74}
+local Pharaoh_Benefits_Discard = {43.80, 1.01, 7.83}
+local Goat_Corruption_Discard = {47.97, 0.59, 22.33}
+local Pharaoh_Exhibit_Items_Discard = {47.32, 0.67, 10.93}
+local Goat_Membership_Discard = {38.26, 1.21, 19.40}
+local Board_Mythos_Scale = {1.25, 1.00, 1.25}
+local Board_Gate_Scale = {1.25, 1.00, 1.25}
+local Board_Common_Scale = {1.25, 1.00, 1.25}
+local Board_Unique_Scale = {1.25, 1.00, 1.25}
+local Board_Spells_Scale = {1.25, 1.00, 1.25}
+local Board_Skills_Scale = {1.25, 1.00, 1.25}
+local Board_Allies_Scale = {1.25, 1.00, 1.25}
+local Board_Northside_Scale = {1.25, 1.00, 1.25}
+local Board_Downtown_Scale = {1.25, 1.00, 1.25}
+local Board_Easttown_Scale = {1.25, 1.00, 1.25}
+local Board_Merchant_Scale = {1.25, 1.00, 1.25}
+local Board_Rivertown_Scale = {1.25, 1.00, 1.25}
+local Board_Miskatonic_Scale = {1.25, 1.00, 1.25}
+local Board_French_Scale = {1.25, 1.00, 1.25}
+local Board_Uptown_Scale = {1.25, 1.00, 1.25}
+local Board_Southside_Scale = {1.25, 1.00, 1.25}
+
+local Board_First_Player_Marker = '0714fc'
+local Board_Phase_Controller = '5db38d'
+
+-- Board Variables
+local Board_Decks_Shuffle = {'5b4e01','ff194f','a2f1a3','7cef3a','296cbf',
+'6498d4','8e5ce3','90385e','8a77a4','1b56d4',
+'3ff256','0a0fff','9e3c21','5a68e6','054a22',
+'7f41df','57ea24','d01ce3','19d83a','e78b6c',
+'c93c23','85633d'}
+
+--------------------------- Expansion-Specific
 local Dunwich_Condition_Deck_id = ''
 local Dunwich_Sheldon_Gang_Deck_id = ''
 local Dunwich_Rail_Pass_Deck_id = ''
@@ -46,8 +147,6 @@ local Pharaoh_Exhibit_Encounter_Deck_Id = ''
 local Pharaoh_Patrol_Marker_Id = ''
 local Pharaoh_Ancient_Whispers_Token_Id = ''
 
-
-
 -- board types - If big expansion apply, only one will be lit
 local InnsmouthSolo = false
 local KingsportSolo = false
@@ -58,29 +157,121 @@ local InnsmouthDunwich = false
 -- The bravest man of all - All boards!
 local AllThreeBoards = false
 
+--Flags
+local LurkerSet = false
+local LurkerGateSet = false
+local PharaohSet = false
+local GoatSet = false
+local YellowSet = false
+local InnsmouthSet = false
+local KingsportSet = false
+local DunwichSet = false
+local MiskatonicSet = false
+local DunwichMonsterOnly = false
+local InnsmouthMonsterOnly = false
+local KingsportMonsterOnly = false
+local GoatMonsterOnly = false
+local YellowOriginalActs = false
+local LurkerSmallCardsOnly = false
+local PharaohSmallCardsOnly = false
+local GoatSmallCardsOnly = false
+local YellowSmallCardsOnly = false
+local InnsmouthSmallCardsOnly = false
+local KingsportSmallCardsOnly = false
+local DunwichSmallCardsOnly = false
+
 local OutskirtsScriptingZoneId = 'cb6df9'
 
 function onSave()
-  local state = {}
-
-  state.InnsmouthSolo = InnsmouthSolo
-  state.KingsportSolo = KingsportSolo
-  state.DunwichSolo = DunwichSolo
-  state.KingsportDunwich = KingsportDunwich
-  state.InnsmouthKingsport = InnsmouthKingsport
-  state.InnsmouthDunwich = InnsmouthDunwich
-  state.AllThreeBoards = AllThreeBoards
-
-  return JSON.encode_pretty(state)
+    local state = {}
+    
+    state.InnsmouthSolo = InnsmouthSolo
+    state.KingsportSolo = KingsportSolo
+    state.DunwichSolo = DunwichSolo
+    state.KingsportDunwich = KingsportDunwich
+    state.InnsmouthKingsport = InnsmouthKingsport
+    state.InnsmouthDunwich = InnsmouthDunwich
+    state.AllThreeBoards = AllThreeBoards
+    state.Dunwich_Condition_Deck_id = Dunwich_Condition_Deck_id
+    state.Dunwich_Sheldon_Gang_Deck_id = Dunwich_Sheldon_Gang_Deck_id
+    state.Dunwich_Rail_Pass_Deck_id = Dunwich_Rail_Pass_Deck_id
+    state.Dunwich_Horror_Deck_id = Dunwich_Horror_Deck_id
+    state.Dunwich_Horror_Token_id = Dunwich_Horror_Token_id
+    state.Dunwich_Horror_Monster_id = Dunwich_Horror_Monster_id
+    state.Dunwich_Village_Commons_Deck_id = Dunwich_Village_Commons_Deck_id
+    state.Dunwich_Backwoods_Deck_id = Dunwich_Backwoods_Deck_id
+    state.Dunwich_Blasted_Heath_Deck_id = Dunwich_Blasted_Heath_Deck_id
+    state.Innsmouth_Look_Deck_id = Innsmouth_Look_Deck_id
+    state.Innsmouth_Factory_Deck_id = Innsmouth_Factory_Deck_id
+    state.Innsmouth_Shore_Deck_id = Innsmouth_Shore_Deck_id
+    state.Innsmouth_Church_Deck_id = Innsmouth_Church_Deck_id
+    state.Innsmouth_Deep_one_Uprising_Token_id = Innsmouth_Deep_one_Uprising_Token_id
+    state.Innsmouth_Clue_Tokens_id = Innsmouth_Clue_Tokens_id
+    state.Kingsport_Captain_Deck_id = Kingsport_Captain_Deck_id
+    state.Kingsport_Changed_Deck_id = Kingsport_Changed_Deck_id
+    state.Kingsport_Head_Deck_id = Kingsport_Head_Deck_id
+    state.Kingsport_Harborside_Deck_id = Kingsport_Harborside_Deck_id
+    state.Kingsport_Central_Hill_Deck_id = Kingsport_Central_Hill_Deck_id
+    state.Kingsport_South_Shore_Deck_id = Kingsport_South_Shore_Deck_id
+    state.Kingsport_Rift_Progress_Marker_Bag_id = Kingsport_Rift_Progress_Marker_Bag_id
+    state.Yellow_Acts_Deck_id = Yellow_Acts_Deck_id
+    state.Yellow_Original_Acts_Deck_id = Yellow_Original_Acts_Deck_id
+    state.Yellow_Magical_Effect_Deck_id = Yellow_Magical_Effect_Deck_id
+    state.Goat_Encounters_Deck_id = Goat_Encounters_Deck_id
+    state.Goat_Membership_Deck_id = Goat_Membership_Deck_id
+    state.Goat_Red_Corruption_Deck_id = Goat_Red_Corruption_Deck_id
+    state.Goat_Green_Corruption_Deck_Id = Goat_Green_Corruption_Deck_Id
+    state.Pharaoh_Benefits_Deck_id = Pharaoh_Benefits_Deck_id
+    state.Pharaoh_Detriments_Deck_id = Pharaoh_Detriments_Deck_id
+    state.Pharaoh_Exhibit_Item_Deck_id = Pharaoh_Exhibit_Item_Deck_id
+    state.Pharaoh_Exhibit_Encounter_Deck_Id  = Pharaoh_Exhibit_Encounter_Deck_Id 
+    state.Pharaoh_Patrol_Marker_Id = Pharaoh_Patrol_Marker_Id
+    state.Pharaoh_Ancient_Whispers_Token_Id = Pharaoh_Ancient_Whispers_Token_Id
+    
+    -- From ControlPanelVariables
+    state.LurkerSet = LurkerSet
+    state.LurkerGateSet = LurkerGateSet
+    state.PharaohSet = PharaohSet
+    state.GoatSet = GoatSet
+    state.YellowSet = YellowSet
+    state.InnsmouthSet = InnsmouthSet
+    state.KingsportSet = KingsportSet
+    state.DunwichSet = DunwichSet
+    state.MiskatonicSet = MiskatonicSet
+    state.DunwichMonsterOnly = DunwichMonsterOnly
+    state.InnsmouthMonsterOnly = InnsmouthMonsterOnly
+    state.KingsportMonsterOnly = KingsportMonsterOnly
+    state.GoatMonsterOnly = GoatMonsterOnly
+    state.YellowOriginalActs = YellowOriginalActs
+    state.LurkerSmallCardsOnly = LurkerSmallCardsOnly
+    state.PharaohSmallCardsOnly = PharaohSmallCardsOnly
+    state.GoatSmallCardsOnly = GoatSmallCardsOnly
+    state.YellowSmallCardsOnly = YellowSmallCardsOnly
+    state.InnsmouthSmallCardsOnly = InnsmouthSmallCardsOnly
+    state.KingsportSmallCardsOnly = KingsportSmallCardsOnly
+    state.DunwichSmallCardsOnly = DunwichSmallCardsOnly
+    
+    --TO RESET THE VALUES
+    --[[      state.LurkerSet = false
+    state.LurkerGateSet = false
+    state.PharaohSet = false
+    state.GoatSet = false
+    state.YellowSet = false
+    state.InnsmouthSet = false
+    state.KingsportSet = false
+    state.DunwichSet = false
+    state.MiskatonicSet = false --]]    
+    
+    return JSON.encode_pretty(state)
 end
 
 --[[ The onLoad event is called after the game save finishes loading. --]]
 function onLoad(saveState)
-
+    
     if saveState ~= "" then
-
+        
         local data = JSON.decode(saveState)
-
+        
         InnsmouthSolo = data.InnsmouthSolo
         KingsportSolo = data.KingsportSolo
         DunwichSolo = data.DunwichSolo
@@ -88,12 +279,91 @@ function onLoad(saveState)
         InnsmouthKingsport = data.InnsmouthKingsport
         InnsmouthDunwich = data.InnsmouthDunwich
         AllThreeBoards = data.AllThreeBoards
-
-        -- -- TEST
-        -- for i, player in ipairs(players) do
-        --     print("Player ", players[i])
-        -- end
+        Dunwich_Condition_Deck_id = data.Dunwich_Condition_Deck_id
+        Dunwich_Sheldon_Gang_Deck_id = data.Dunwich_Sheldon_Gang_Deck_id
+        Dunwich_Rail_Pass_Deck_id = data.Dunwich_Rail_Pass_Deck_id
+        Dunwich_Horror_Deck_id = data.Dunwich_Horror_Deck_id
+        Dunwich_Horror_Token_id = data.Dunwich_Horror_Token_id
+        Dunwich_Horror_Monster_id = data.Dunwich_Horror_Monster_id
+        Dunwich_Village_Commons_Deck_id = data.Dunwich_Village_Commons_Deck_id
+        Dunwich_Backwoods_Deck_id = data.Dunwich_Backwoods_Deck_id
+        Dunwich_Blasted_Heath_Deck_id = data.Dunwich_Blasted_Heath_Deck_id
+        Innsmouth_Look_Deck_id = data.Innsmouth_Look_Deck_id
+        Innsmouth_Factory_Deck_id = data.Innsmouth_Factory_Deck_id
+        Innsmouth_Shore_Deck_id = data.Innsmouth_Shore_Deck_id
+        Innsmouth_Church_Deck_id = data.Innsmouth_Church_Deck_id
+        Innsmouth_Deep_one_Uprising_Token_id = data.Innsmouth_Deep_one_Uprising_Token_id
+        Innsmouth_Clue_Tokens_id = data.Innsmouth_Clue_Tokens_id
+        Kingsport_Captain_Deck_id = data.Kingsport_Captain_Deck_id
+        Kingsport_Changed_Deck_id = data.Kingsport_Changed_Deck_id
+        Kingsport_Head_Deck_id = data.Kingsport_Head_Deck_id
+        Kingsport_Harborside_Deck_id = data.Kingsport_Harborside_Deck_id
+        Kingsport_Central_Hill_Deck_id = data.Kingsport_Central_Hill_Deck_id
+        Kingsport_South_Shore_Deck_id = data.Kingsport_South_Shore_Deck_id
+        Kingsport_Rift_Progress_Marker_Bag_id = data.Kingsport_Rift_Progress_Marker_Bag_id
+        Yellow_Acts_Deck_id = data.Yellow_Acts_Deck_id
+        Yellow_Original_Acts_Deck_id = data.Yellow_Original_Acts_Deck_id
+        Yellow_Magical_Effect_Deck_id = data.Yellow_Magical_Effect_Deck_id
+        Goat_Encounters_Deck_id = data.Goat_Encounters_Deck_id
+        Goat_Membership_Deck_id = data.Goat_Membership_Deck_id
+        Goat_Red_Corruption_Deck_id = data.Goat_Red_Corruption_Deck_id
+        Goat_Green_Corruption_Deck_Id = data.Goat_Green_Corruption_Deck_Id
+        Pharaoh_Benefits_Deck_id = data.Pharaoh_Benefits_Deck_id
+        Pharaoh_Detriments_Deck_id = data.Pharaoh_Detriments_Deck_id
+        Pharaoh_Exhibit_Item_Deck_id = data.Pharaoh_Exhibit_Item_Deck_id
+        Pharaoh_Exhibit_Encounter_Deck_Id  = data.Pharaoh_Exhibit_Encounter_Deck_Id 
+        Pharaoh_Patrol_Marker_Id = data.Pharaoh_Patrol_Marker_Id
+        Pharaoh_Ancient_Whispers_Token_Id = data.Pharaoh_Ancient_Whispers_Token_Id
+        
+        -- From ControlPanelVariables
+        LurkerSet = data.LurkerSet
+        LurkerGateSet = data.LurkerGateSet
+        PharaohSet = data.PharaohSet
+        GoatSet = data.GoatSet
+        YellowSet = data.YellowSet
+        InnsmouthSet = data.InnsmouthSet
+        KingsportSet = data.KingsportSet
+        DunwichSet = data.DunwichSet
+        MiskatonicSet = data.MiskatonicSet
+        DunwichMonsterOnly = data.DunwichMonsterOnly
+        InnsmouthMonsterOnly = data.InnsmouthMonsterOnly
+        KingsportMonsterOnly = data.KingsportMonsterOnly
+        GoatMonsterOnly = data.GoatMonsterOnly
+        YellowOriginalActs = data.YellowOriginalActs
+        LurkerSmallCardsOnly = data.LurkerSmallCardsOnly
+        PharaohSmallCardsOnly = data.PharaohSmallCardsOnly
+        GoatSmallCardsOnly = data.GoatSmallCardsOnly
+        YellowSmallCardsOnly = data.YellowSmallCardsOnly
+        InnsmouthSmallCardsOnly = data.InnsmouthSmallCardsOnly
+        KingsportSmallCardsOnly = data.KingsportSmallCardsOnly
+        DunwichSmallCardsOnly = data.DunwichSmallCardsOnly
+    else
+        LurkerSet = false
+        LurkerGateSet = false
+        PharaohSet = false
+        GoatSet = false
+        YellowSet = false
+        InnsmouthSet = false
+        KingsportSet = false
+        DunwichSet = false
+        MiskatonicSet = false
+        DunwichMonsterOnly = false
+        InnsmouthMonsterOnly = false
+        KingsportMonsterOnly = false
+        GoatMonsterOnly = false
+        YellowOriginalActs = false
+        LurkerSmallCardsOnly = false
+        PharaohSmallCardsOnly = false
+        GoatSmallCardsOnly = false
+        YellowSmallCardsOnly = false
+        InnsmouthSmallCardsOnly = false
+        KingsportSmallCardsOnly = false
+        DunwichSmallCardsOnly = false         
     end
+    --TEST
+    --[[     for i, player in ipairs(players) do
+        print("Player ", players[i])
+    end   --]]      
 end
 
 --used to return the location color for the XML
@@ -386,20 +656,78 @@ local Arkham_Neighborhoods = {
     ["Arkham Asylum"] = "Downtown Streets",
     ["Independence Square"] = "Downtown Streets"
 }
-
+local switch_locations = {
+    ["Ye Olde Magick Shoppe"] = function (x) local location = getBoardUptowndeckId() return location end,
+    ["Woods"] = function (x) local location = getBoardUptowndeckId() return location end,
+    ["Historical Society"] = function (x) local location = getBoardSouthsidedeckId() return location end,
+    ["South Church"] = function (x) local location = getBoardSouthsidedeckId() return location end,
+    ["Ma's Boarding House"] = function (x) local location = getBoardSouthsidedeckId() return location end,
+    ["St. Mary's Hospital"] = function (x) local location = getBoardUptowndeckId() return location end,
+    ["Administration"] = function (x) local location = getBoardMiskatonicdeckId() return location end,
+    ["Library"] = function (x) local location = getBoardMiskatonicdeckId() return location end,
+    ["Science Building"] = function (x) local location = getBoardMiskatonicdeckId() return location end,
+    ["Silver Twilight Lodge"] = function (x) local location = getBoardFrenchdeckId() return location end,
+    ["The Witch House"] = function (x) local location = getBoardFrenchdeckId() return location end,
+    ["River Docks"] = function (x) local location = getBoardMerchantdeckId() return location end,
+    ["The Unnamable"] = function (x) local location = getBoardMerchantdeckId() return location end,
+    ["General Store"] = function (x) local location = getBoardRivertowndeckId() return location end,
+    ["Black Cave"] = function (x) local location = getBoardRivertowndeckId() return location end,
+    ["Graveyard"] = function (x) local location = getBoardRivertowndeckId() return location end,
+    ["Unvisited Isle"] = function (x) local location = getBoardMerchantdeckId() return location end,
+    ["Curiositie Shoppe"] = function (x) local location = getBoardNorthsidedeckId() return location end,
+    ["Police Station"] = function (x) local location = getBoardEasttowndeckId() return location end,
+    ["Velma's Diner"] = function (x) local location = getBoardEasttowndeckId() return location end,
+    ["Hibb's Roadhouse"] = function (x) local location = getBoardEasttowndeckId() return location end,
+    ["Newspaper"] = function (x) local location = getBoardNorthsidedeckId() return location end,
+    ["Train Station"] = function (x) local location = getBoardNorthsidedeckId() return location end,
+    ["Bank of Arkham"] = function (x) local location = getBoardDowntowndeckId() return location end,
+    ["Arkham Asylum"] = function (x) local location = getBoardDowntowndeckId() return location end,
+    ["Independence Square"] = function (x) local location = getBoardDowntowndeckId() return location end,
+    ["Falcon Point"] = function (x) return Innsmouth_Shore_Deck_id end,
+    ["Marsh Refinery"] = function (x) return Innsmouth_Factory_Deck_id end,
+    ["Gilman House Hotel"] = function (x) return Innsmouth_Factory_Deck_id end,
+    ["First National Grocery"] = function (x) return Innsmouth_Factory_Deck_id end,
+    ["Y'ha-Nthlei"] = function (x) return Innsmouth_Shore_Deck_id end,
+    ["Devil Reef"] = function (x) return Innsmouth_Shore_Deck_id end,
+    ["Esoteric Order of Dagon"] = function (x) return Innsmouth_Church_Deck_id end,
+    ["Sawbone Alley"] = function (x) return Innsmouth_Church_Deck_id end,
+    ["Innsmouth Jail"] = function (x) return Innsmouth_Church_Deck_id end,
+    ["Darke's Carnival"] = function (x) return Dunwich_Village_Commons_Deck_id end,
+    ["Bishop's Brook Bridge"] = function (x) return Dunwich_Village_Commons_Deck_id end,
+    ["Dunwich Village"] = function (x) return Dunwich_Village_Commons_Deck_id end,
+    ["Harney Jones' Shack"] = function (x) return Dunwich_Blasted_Heath_Deck_id end,
+    ["Cold Spring Glen"] = function (x) return Dunwich_Backwoods_Deck_id end,
+    ["Devil's Hopyard"] = function (x) return Dunwich_Blasted_Heath_Deck_id end,
+    ["Wizard's Hill"] = function (x) return Dunwich_Backwoods_Deck_id end,
+    ["Whateley Farm"] = function (x) return Dunwich_Backwoods_Deck_id end,
+    ["Gardners' Place"] = function (x) return Dunwich_Blasted_Heath_Deck_id end,
+    ["Neil's Curiosity Shop"] = function (x) return Kingsport_South_Shore_Deck_id end,
+    ["The Hall School"] = function (x) return Kingsport_South_Shore_Deck_id end,
+    ["Artists' Colony"] = function (x) return Kingsport_South_Shore_Deck_id end,
+    ["7th House on the left"] = function (x) return Kingsport_Central_Hill_Deck_id end,
+    ["Congregational Hospital"] = function (x) return Kingsport_Central_Hill_Deck_id end,
+    ["The Causeway"] = function (x) return Kingsport_Head_Deck_id end,
+    ["St. Erasmus's Home"] = function (x) return Kingsport_Central_Hill_Deck_id end,
+    ["607 Water St"] = function (x) return Kingsport_Harborside_Deck_id end,
+    ["The Rope and Anchor"] = function (x) return Kingsport_Harborside_Deck_id end,
+    ["North Point Lighthouse"] = function (x) return Kingsport_Harborside_Deck_id end,
+    ["Wireless Station"] = function (x) return Kingsport_Head_Deck_id end,
+    ["Strange High House in The Mist"] = function (x) return Kingsport_Head_Deck_id end,
+    ["default"] = function (x) return '' end
+}
 
 -- Scripting zones - Used to count # monsters in Arkham
 local Arkham_Scripting_Zones = {'15cbb3', '282bef', '4abaa8', '08e727',
-                              '530923', '64c832', 'cfdf67', '2cb42f',
-                              '2e89d5', '9af418', '46c132', '98b894',
-                              '9bb07f', 'bafc99', '6165e2', '995dd3',
-                              '90dfea', '75df91', '6f7fd8', 'dfbd5a',
-                              '5f02d6', '776e39', 'ad4f9d', 'ae8009',
-                              '5fbc32', '7a5923', '23fe18',
-                              '4b9b7d', 'c7bb37', 'bef8bb', 'db38b7',
-                              'c8adf2', '2761b1', 'edff3f', 'b1c9e9',
-                              --Sky
-                              '694ca9'
+'530923', '64c832', 'cfdf67', '2cb42f',
+'2e89d5', '9af418', '46c132', '98b894',
+'9bb07f', 'bafc99', '6165e2', '995dd3',
+'90dfea', '75df91', '6f7fd8', 'dfbd5a',
+'5f02d6', '776e39', 'ad4f9d', 'ae8009',
+'5fbc32', '7a5923', '23fe18',
+'4b9b7d', 'c7bb37', 'bef8bb', 'db38b7',
+'c8adf2', '2761b1', 'edff3f', 'b1c9e9',
+--Sky
+'694ca9'
 }
 
 function getSwitchLocations()
@@ -408,6 +736,312 @@ end
 
 function getLocationsColorXML(location)
     return locations_ColorXML[location]
+end
+
+
+------------------------ get board decks ---------------------------------------
+-- Board Variables
+
+--returns the id to whoever calls it
+function getBoardNorthsidedeckId()
+    return Board_Northside_deck_id
+end
+
+function getBoardDowntowndeckId()
+    return Board_Downtown_deck_id
+end
+
+function getBoardEasttowndeckId()
+    return Board_Easttown_deck_id
+end
+
+function getBoardMerchantdeckId()
+    return Board_Merchant_deck_id
+end
+
+function getBoardRivertowndeckId()
+    return Board_Rivertown_deck_id
+end
+
+function getBoardMiskatonicdeckId()
+    return Board_Miskatonic_deck_id
+end
+
+function getBoardFrenchdeckId()
+    return Board_French_deck_id
+end
+
+function getBoardUptowndeckId()
+    return Board_Uptown_deck_id
+end
+
+function getBoardSouthsidedeckId()
+    return Board_Southside_deck_id
+end
+
+function getBoardCommondeckId()
+    return Board_Common_deck_id
+end
+
+function getBoardUniquedeckId()
+    return Board_Unique_deck_id
+end
+
+function getBoardSpellsdeckId()
+    return Board_Spells_deck_id
+end
+
+function getBoardSkillsdeckId()
+    return Board_Skills_deck_id
+end
+
+function getBoardAlliesdeckId()
+    return Board_Allies_deck_id
+end
+
+function getBoardGateBagId()
+    return Board_Gate_Bag_id
+end
+
+function getBoardMonsterBagId()
+    return Board_Monster_Bag_id
+end
+
+function getBoardMaskMonsterBagId()
+    return Board_Mask_Monster_Bag_Id
+end
+
+function getBoardMythosdeckId()
+    return Board_Mythos_deck_id
+end
+
+function getBoardGatedeckId()
+    return Board_Gate_deck_id
+end
+
+function getBoardGatedeckPosition()
+    return Board_Gate_deck_Position
+end
+
+
+function getBoardGateDiscardScriptingId()
+    return Board_Gate_Discard_Scripting_zone_Id
+end
+
+function getBoardGateDeckScriptingZoneId()
+    return Board_Gate_Deck_Scripting_Zone_Id
+end
+
+function getBoardGateDiscardPosition()
+    return Board_Gate_Discard_Position
+end
+
+function getBoardUnusedGatesPosition()
+    return Board_Unused_Gates_Position
+end
+
+function getBoardGateBagPosition()
+    return Board_Gate_Bag_Position
+end
+
+function getBoardMonsterBagPosition()
+    return Board_Monster_Bag_Position
+end
+
+function getBoardGreenEpicBattledeckid()
+    return Board_Green_Epic_Battle_deck_id
+end
+
+function getBoardRedEpicBattledeckid()
+    return Board_Red_Epic_Battle_deck_id
+end
+
+function getBoardMythosScaledeckid()
+    return  Board_Mythos_Scale
+end
+
+function getBoardGateScaledeckid()
+    return Board_Gate_Scale
+end
+
+function getBoardCommonScaledeckid()
+    return Board_Common_Scale
+end
+
+function getBoardUniqueScaledeckid()
+    return Board_Unique_Scale
+end
+
+function getBoardSpellsScaledeckid()
+    return Board_Spells_Scale
+end
+
+function getBoardSkillsScaledeckid()
+    return Board_Skills_Scale
+end
+
+function getBoardAlliesScaledeckid()
+    return Board_Allies_Scale
+end
+
+function getBoardNorthsideScaledeckid()
+    return Board_Northside_Scale
+end
+
+function getBoardDowntownScaledeckid()
+    return Board_Downtown_Scale
+end
+
+function getBoardEasttownScaledeckid()
+    return Board_Easttown_Scale
+end
+
+function getBoardMerchantScaledeckid()
+    return Board_Merchant_Scale
+end
+
+function getBoardRivertownScaledeckid()
+    return Board_Rivertown_Scale
+end
+
+function getBoardMiskatonicScaledeckid()
+    return Board_Miskatonic_Scale
+end
+
+function getBoardFrenchScaledeckid()
+    return Board_French_Scale
+end
+
+function getBoardUptownScaledeckid()
+    return Board_Uptown_Scale
+end
+
+function getBoardSouthsideScaledeckid()
+    return Board_Southside_Scale
+end 
+
+function getFirstPlayerMarker()
+    return Board_First_Player_Marker
+end
+
+function getPhaseController()
+    return Board_Phase_Controller
+end
+
+------------------------------ Player Setup ------------------------------------
+
+function getBankLoanId()
+    return Board_Bank_Loan_deck_id
+end
+
+function getBoardRetainerDeckId()
+    return Board_Retainer_Deck_Id
+end
+
+function getBoardBlessingCurseDeckId()
+    return Board_Blessing_Curse_Deck_Id
+end
+
+function getSilverTwilightLodgeDeckId()
+    return Silver_Twilight_Lodge_Deck_Id
+end
+
+--------------------- Elements to put in discard pile -------------------------
+function getBoardCommonItemDiscard()
+    return Board_Common_Item_Discard
+end
+
+function getBoardUniqueItemDiscard()
+    return Board_Unique_Item_Discard
+end
+
+function getBoardSpellDiscard()
+    return Board_Spell_Discard
+end
+
+function getBoardSkillDiscard()
+    return Board_Skill_Discard
+end
+
+function getBoardAllyDiscard()
+    return Board_Ally_Discard
+end
+
+function getBoardInjuryDiscard()
+    return Board_Injury_Discard
+end
+
+function getBoardMadnessDiscard()
+    return Board_Madness_Discard
+end
+
+function getBoardBlessCurseDiscard()
+    return Board_Bless_Curse_Discard
+end
+
+function getBoardDeputyDiscard()
+    return Board_Deputy_Discard
+end
+
+function getBoardBankLoanDiscard()
+    return Board_Bank_Loan_Discard
+end
+
+function getBoardChangedDiscard()
+    return Board_Changed_Discard
+end
+
+function getBoardCaptainDiscard()
+    return Board_Captain_Discard
+end
+
+function getBoardSheldonDiscard()
+    return Board_Sheldon_Discard
+end
+
+function getBoardSheldonDiscard()
+    return Board_Sheldon_Discard
+end
+
+function getBoardMagicalEffectDiscard()
+    return Board_Magical_Effect_Discard
+end
+
+function getBoardRailPassDiscard()
+    return Board_Rail_Pass_Discard
+end
+
+function getBoardSilverTwilightLodgeDiscard()
+    return Board_Silver_Twilight_Lodge_Discard
+end
+
+function getBoardRetainerDiscard()
+    return Board_Retainer_Discard
+end
+
+function getBoardRelationshipDiscard()
+    return Board_Relationship_Discard
+end
+
+function getBoardDetrimentsDiscard()
+    return Pharaoh_Detriments_Discard
+end
+
+function getBoardBenefitsDiscard()
+    return Pharaoh_Benefits_Discard
+end
+
+function getBoardCorruptionDiscard()
+    return Goat_Corruption_Discard
+end
+
+function getBoardExhibitItemsDiscard()
+    return Pharaoh_Exhibit_Items_Discard
+end
+
+
+function getGoatMembershipDiscard()
+    return Goat_Membership_Discard
 end
 
 -- As redundant as it may seem, locating by location, it returns the place the
@@ -797,4 +1431,247 @@ end
 
 function setPharaohPatrolMarkerId(id)
     Pharaoh_Patrol_Marker_Id = id
+end
+
+------------ Getters and Setters from Controle Panel
+
+-- For external purposes returns true or false depending on Lurker being set
+function isLurkerSet()
+    return LurkerSet
+end
+
+-- For external purposes returns true or false depending on Lurker gate variant being set
+function isLurkerGateSet()
+    return LurkerGateSet
+end
+-- For external purposes returns true or false depending on Pharaoh being set
+function isPharaohSet()
+    return PharaohSet
+end
+
+-- For external purposes returns true or false depending on Goat being set
+function isGoatSet()
+    return GoatSet
+end
+
+-- For external purposes returns true or false depending on Yellow being set
+function isYellowSet()
+    return YellowSet
+end
+
+-- For external purposes returns true or false depending on Innsmouth being set
+function isInnsmouthSet()
+    return InnsmouthSet
+end
+
+-- For external purposes returns true or false depending on Kingsport being set
+function isKingsportSet()
+    return KingsportSet
+end
+
+-- For external purposes returns true or false depending on Dunwich being set
+function isDunwichSet()
+    return DunwichSet
+end
+
+-- For external purposes returns true or false depending on Miskatonic being set
+function isMiskatonicSet()
+    return MiskatonicSet
+end
+
+-- For external purposes returns true or false depending on DunwichMonsterOnly being set
+function isDunwichMonsterOnly()
+    return DunwichMonsterOnly
+end
+
+-- For external purposes returns true or false depending on InnsmouthMonsterOnly being set
+function isInnsmouthMonsterOnly()
+    return InnsmouthMonsterOnly
+end
+
+-- For external purposes returns true or false depending on KingsportMonsterOnly being set
+function isKingsportMonsterOnly()
+    return KingsportMonsterOnly
+end
+
+-- For external purposes returns true or false depending on GoatMonsterOnly being set
+function isGoatMonsterOnly()
+    return GoatMonsterOnly
+end
+
+-- For external purposes returns true or false depending on YellowOriginalActs being set
+function isYellowOriginalActs()
+    return YellowOriginalActs
+end
+
+-- For external purposes returns true or false depending on LurkerSmallCardsOnly being set
+function isLurkerSmallCardsOnly()
+    return LurkerSmallCardsOnly
+end
+
+-- For external purposes returns true or false depending on PharaohSmallCardsOnly being set
+function isPharaohSmallCardsOnly()
+    return PharaohSmallCardsOnly
+end
+
+-- For external purposes returns true or false depending on GoatSmallCardsOnly being set
+function isGoatSmallCardsOnly()
+    return GoatSmallCardsOnly
+end
+
+-- For external purposes returns true or false depending on YellowSmallCardsOnly being set
+function isYellowSmallCardsOnly()
+    return YellowSmallCardsOnly
+end
+
+-- For external purposes returns true or false depending on InnsmouthSmallCardsOnly being set
+function isInnsmouthSmallCardsOnly()
+    return InnsmouthSmallCardsOnly
+end
+
+-- For external purposes returns true or false depending on KingsportSmallCardsOnly being set
+function isKingsportSmallCardsOnly()
+    return KingsportSmallCardsOnly
+end
+
+-- For external purposes returns true or false depending on DunwichSmallCardsOnly being set
+function isDunwichSmallCardsOnly()
+    return DunwichSmallCardsOnly
+end
+--setters
+
+-- For external purposes sets to true or false for Lurker gate variant
+function setLurker(toSet)
+    LurkerSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Lurker gate Variant
+function setLurkerGate(toSet)
+    LurkerGateSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Pharaoh
+function setPharaoh(toSet)
+    PharaohSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Goat
+function setGoat(toSet)
+    GoatSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Yellow
+function setYellow(toSet)
+    YellowSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Innsmouth
+function setInnsmouth(toSet)
+    InnsmouthSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Kingsport
+function setKingsport(toSet)
+    KingsportSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Dunwich
+function setDunwich(toSet)
+    DunwichSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false for Miskatonic
+function setMiskatonic(toSet)
+    MiskatonicSet = toSet[1]
+    onSave()
+end
+
+-- For external purposes returns true or false depending on DunwichMonsterOnly being set
+function setDunwichMonsterOnly(toSet)
+    DunwichMonsterOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes returns true or false depending on InnsmouthMonsterOnly being set
+function setInnsmouthMonsterOnly(toSet)
+    InnsmouthMonsterOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes returns true or false depending on KingsportMonsterOnly being set
+function setKingsportMonsterOnly(toSet)
+    KingsportMonsterOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes returns true or false depending on GoatMonsterOnly being set
+function setGoatMonsterOnly(toSet)
+    GoatMonsterOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes returns true or false depending on YellowOriginalActs being set
+function setYellowOriginalActs(toSet)
+    YellowOriginalActs = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false
+function setLurkerSmallCardsOnly(toSet)
+    LurkerSmallCardsOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false
+function setPharaohSmallCardsOnly(toSet)
+    PharaohSmallCardsOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false
+function setGoatSmallCardsOnly(toSet)
+    GoatSmallCardsOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false
+function setYellowSmallCardsOnly(toSet)
+    YellowSmallCardsOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false
+function setInnsmouthSmallCardsOnly(toSet)
+    InnsmouthSmallCardsOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false
+function setKingsportSmallCardsOnly(toSet)
+    KingsportSmallCardsOnly = toSet[1]
+    onSave()
+end
+
+-- For external purposes sets to true or false
+function setDunwichSmallCardsOnly(toSet)
+    DunwichSmallCardsOnly = toSet[1]
+    onSave()
+end
+
+function Switch_All_Locations(input)
+    
+    if switch_locations[input[1]] ~= nil then
+        local deckId = switch_locations[input[1]]()
+        return deckId
+    else
+        switch_locations.default()
+    end
 end

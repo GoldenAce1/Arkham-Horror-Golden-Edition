@@ -1,4 +1,5 @@
-local Board_Easttown_Deck_Id = 'a2f1a3'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 ShuffleEasttownButton = {
 click_function = 'ShuffleEasttownButtonClicked',
@@ -18,6 +19,8 @@ function onload()
 end
 
 function ShuffleEasttownButtonClicked()
+
+    local Board_Easttown_Deck_Id = GlobalVariables.call('getBoardEasttowndeckId')     
     local Board_Easttown_Deck = getObjectFromGUID(Board_Easttown_Deck_Id)
     Board_Easttown_Deck.randomize()
 end

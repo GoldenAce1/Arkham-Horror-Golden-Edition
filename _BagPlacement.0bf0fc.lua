@@ -4,8 +4,8 @@ function placeLurkerBags()
     
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
     
-    local LurkerVariables = getObjectFromGUID('edd1ef')
-    local ControlPanelVariables = getObjectFromGUID('bf1ea5')
+  local GlobalVariablesId = '7fc89f'
+  GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
     local Board_Gate_Bag_id = SetupVariablesNew.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
@@ -13,8 +13,8 @@ function placeLurkerBags()
     local Board_Gate_Bag_Position = SetupVariablesNew.call('getBoardGateBagPosition')
     local Board_Unused_Gates_Position = SetupVariablesNew.call('getBoardUnusedGatesPosition')
     
-    KingsportSet = ControlPanelVariables.call('isKingsportSet')
-    DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    KingsportSet = GlobalVariables.call('isKingsportSet')
+    DunwichSet = GlobalVariables.call('isDunwichSet')
     
     -- The base gate bags will be replaced with the lurker ones
     Board_Gate_Bag.setPosition(Board_Unused_Gates_Position)

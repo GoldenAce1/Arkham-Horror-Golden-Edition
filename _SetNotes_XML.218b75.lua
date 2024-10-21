@@ -1,5 +1,8 @@
+--local GlobalVariablesId = '7fc89f'
+--local ControlPanelVariablesId = 'bf1ea5'
+
 local GlobalVariablesId = '7fc89f'
-local ControlPanelVariablesId = 'bf1ea5'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 local PhaseControllerId = '5db38d'
 local AHBoardId = '1d5b69'
 local GreatOOScriptingZoneId = '9af796'
@@ -144,14 +147,14 @@ function getPlacements(variableTable)
         notebook = notebook.. " ".."\n"
     end
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local PharaohSet = ControlPanelVariables.call('isPharaohSet')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local PharaohSet = GlobalVariables.call('isPharaohSet')
     -- Innsmouth Horror (if Innsmouth Horror is on Board)
-    local InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
     -- Dunwich Horror (if Dunwich Horror is on Board)
-    local DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
     -- Kingsport Horror (if Kingsport Horror is on Board)
-    local KingsportSet = ControlPanelVariables.call('isKingsportSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
 
     -- # Doom Tokens
     if CurrentPhase == 'Mythos' and NumberFramesMythosCount == 2 then
@@ -616,9 +619,9 @@ function formatNotebookGates()
         end
     end
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
-    local DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
 
     local ScriptingZonesExpansions = getObjectFromGUID('70a568')
 
@@ -908,28 +911,28 @@ function createXML(notes, nrPlayers)
 
     local count = 0
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local PharaohSet = ControlPanelVariables.call('isPharaohSet')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local PharaohSet = GlobalVariables.call('isPharaohSet')
 
     if PharaohSet == true then
         count = count + 1
     end
 
     -- Innsmouth Horror (if Innsmouth Horror is on Board)
-    local InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
     if InnsmouthSet == true then
         count = count + 1
     end
 
     -- Dunwich Horror (if Dunwich Horror is on Board)
-    local DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
 
     if DunwichSet == true then
         count = count + 1
     end
 
     -- Dunwich Horror (if Dunwich Horror is on Board)
-    local KingsportSet = ControlPanelVariables.call('isKingsportSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
 
     if KingsportSet == true then
         count = count + 1

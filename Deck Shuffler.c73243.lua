@@ -1,5 +1,5 @@
-local KingsportVariablesId = '00ac75'
-local ControlPanelVariablesId = 'bf1ea5'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 function declareButton()
     ShuffleHarborsideButton = {
@@ -22,8 +22,7 @@ end
 function onload()
     declareButton()
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local isKingsportSet = ControlPanelVariables.call('isKingsportSet')
+    local isKingsportSet = GlobalVariables.call('isKingsportSet')
     if isKingsportSet == true then
         self.createButton(ShuffleHarborsideButton)
     end
@@ -31,8 +30,8 @@ function onload()
 end
 
 function ShuffleHarborsideButtonClicked()
-    local KingsportVariables = getObjectFromGUID(KingsportVariablesId)
-    local Board_Harborside_Deck_Id = KingsportVariables.call('getKingsportHarborsideDeckId')
+    
+    local Board_Harborside_Deck_Id = GlobalVariables.call('getKingsportHarborsideDeckId')
 
     local Board_Harborside_Deck = getObjectFromGUID(Board_Harborside_Deck_Id)
     Board_Harborside_Deck.randomize()

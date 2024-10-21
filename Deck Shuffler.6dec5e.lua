@@ -1,5 +1,5 @@
-local PharaohVariablesId = '43e2a0'
-local ControlPanelVariablesId = 'bf1ea5'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 function declareButton()
     ShuffleExhibitEncounterButton = {
@@ -22,8 +22,7 @@ end
 function onload()
     declareButton()
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local isPharaohSet = ControlPanelVariables.call('isPharaohSet')
+    local isPharaohSet = GlobalVariables.call('isPharaohSet')
 
     if isPharaohSet == true then
         createButton()
@@ -31,8 +30,8 @@ function onload()
 end
 
 function ShuffleExhibitEncounterButtonClicked()
-    local PharaohVariables = getObjectFromGUID(PharaohVariablesId)
-    local Board_Exhibit_Encounter_Deck_Id = PharaohVariables.call('getPharaohExhibitEncounterDeckId')
+
+    local Board_Exhibit_Encounter_Deck_Id = GlobalVariables.call('getPharaohExhibitEncounterDeckId')
 
     local Board_Exhibit_Encounter_Deck = getObjectFromGUID(Board_Exhibit_Encounter_Deck_Id)
     Board_Exhibit_Encounter_Deck.randomize()

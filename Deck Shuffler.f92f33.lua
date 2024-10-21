@@ -1,5 +1,5 @@
-local DunwichVariablesId = '5932f9'
-local ControlPanelVariablesId = 'bf1ea5'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 function declareButton()
     ShuffleBackwoodsCountryButton = {
@@ -22,8 +22,7 @@ end
 function onload()
     declareButton()
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local isDunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local isDunwichSet = GlobalVariables.call('isDunwichSet')
     if isDunwichSet == true then
         self.createButton(ShuffleBackwoodsCountryButton)
     end
@@ -31,8 +30,8 @@ function onload()
 end
 
 function ShuffleBackwoodsCountryButtonClicked()
-    local DunwichVariables = getObjectFromGUID(DunwichVariablesId)
-    local Board_Backwoods_Country_Deck_Id = DunwichVariables.call('getDunwichBackwoodsDeckId')
+
+    local Board_Backwoods_Country_Deck_Id = GlobalVariables.call('getDunwichBackwoodsDeckId')
 
     local Board_Backwoods_Country_Deck = getObjectFromGUID(Board_Backwoods_Country_Deck_Id)
     Board_Backwoods_Country_Deck.randomize()

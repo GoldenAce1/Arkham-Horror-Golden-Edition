@@ -1,5 +1,9 @@
-local InnsmouthVariablesId = '5c39a4'
-local ControlPanelVariablesId = 'bf1ea5'
+--local InnsmouthVariablesId = '5c39a4'
+-- Shuffles Innsmouth Look Deck
+
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+
 
 function declareButton()
     ShuffleInnsmouthLookButton = {
@@ -22,8 +26,7 @@ end
 function onload()
     declareButton()
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local isInnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
+    local isInnsmouthSet = GlobalVariables.call('isInnsmouthSet')
 
     if isInnsmouthSet == true then
         createButton()
@@ -31,8 +34,8 @@ function onload()
 end
 
 function ShuffleInnsmouthLookButtonClicked()
-    local InnsmouthVariables = getObjectFromGUID(InnsmouthVariablesId)
-    local Board_Innsmouth_Look_Deck_Id = InnsmouthVariables.call('getInnsmouthLookDeckId')
+    
+    local Board_Innsmouth_Look_Deck_Id = GlobalVariables.call('getInnsmouthLookDeckId')
 
     local Board_Innsmouth_Look_Deck = getObjectFromGUID(Board_Innsmouth_Look_Deck_Id)
     Board_Innsmouth_Look_Deck.randomize()

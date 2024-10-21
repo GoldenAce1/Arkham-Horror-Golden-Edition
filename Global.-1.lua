@@ -13,7 +13,7 @@ local onLoadGetMythos = false
 function onSave()
     local state = {}
 
-    state.players = players
+    state.players = playerswa
     state.nrPlayers = nrPlayers
 
 

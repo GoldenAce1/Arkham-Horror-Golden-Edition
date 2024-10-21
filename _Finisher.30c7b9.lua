@@ -1,6 +1,7 @@
 --setup
 local SetupVariablesNew = getObjectFromGUID('2a8dee')
-local ControlPanelVariables = getObjectFromGUID('bf1ea5')
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 local ExpansionDeckShuffler1Id = 'f92f33'
 local ExpansionDeckShuffler2Id = '6987b9'
@@ -21,9 +22,9 @@ local ScrZoneExpansionsPlacement = getObjectFromGUID('abb672')
 function SetupLocations()
 
     local BoardLocationPlacement = getObjectFromGUID('a22e16')
-    InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
-    KingsportSet = ControlPanelVariables.call('isKingsportSet')
-    DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    KingsportSet = GlobalVariables.call('isKingsportSet')
+    DunwichSet = GlobalVariables.call('isDunwichSet')
 
     if InnsmouthSet == true then
         BoardLocationPlacement.call('PlaceInnsmouthLocations')
@@ -49,9 +50,9 @@ end
 function PlaceLocks()
 
     BoardLocations = getObjectFromGUID('60fa72')
-    InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
-    KingsportSet = ControlPanelVariables.call('isKingsportSet')
-    DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    KingsportSet = GlobalVariables.call('isKingsportSet')
+    DunwichSet = GlobalVariables.call('isDunwichSet')
 
     if InnsmouthSet == true then
         local InnsmouthLocationDevilReefid = BoardLocations.call('getInnsmouthLocationDevilReefid')
@@ -260,17 +261,15 @@ end
 
 function boardBagsRandomizer()
 
-    local LurkerVariables = getObjectFromGUID('edd1ef')
-    LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
-    KingsportMonsterOnly = ControlPanelVariables.call('isKingsportMonsterOnly')
-    local KingsportVariables = getObjectFromGUID('00ac75')
+    LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
+    KingsportMonsterOnly = GlobalVariables.call('isKingsportMonsterOnly')
 
     if LurkerGateSet == false then
         local Board_Gate_Bag_id = SetupVariablesNew.call('getBoardGateBagId')
         local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
         Board_Gate_Bag.randomize()
     else
-        local Board_Gate_Bag_id = LurkerVariables.call('getLurkerGateMarkerBagId')
+        local Board_Gate_Bag_id = SetupVariablesNew.call('getLurkerGateMarkerBagId')
         local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
         Board_Gate_Bag.randomize()
     end
@@ -280,11 +279,11 @@ function boardBagsRandomizer()
     Board_Monster_Bag.randomize()
 
     if KingsportSet == true then
-        local KingsportRiftProgressBagId = KingsportVariables.call('getKingsportRiftProgressBagId')
+        local KingsportRiftProgressBagId = SetupVariablesNew.call('getKingsportRiftProgressBagId')
         local KingsportRiftProgressBag = getObjectFromGUID(KingsportRiftProgressBagId)
         KingsportRiftProgressBag.randomize()
 
-        local KingsportRiftMarkerBagId = KingsportVariables.call('getKingsportRiftMarkerBagid')
+        local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
         local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
         KingsportRiftMarkerBag.randomize()
     end
@@ -293,12 +292,12 @@ end
 
 function Finisher()
 
-    InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
-    KingsportSet = ControlPanelVariables.call('isKingsportSet')
-    DunwichSet = ControlPanelVariables.call('isDunwichSet')
-    GoatSet = ControlPanelVariables.call('isGoatSet')
-    PharaohSet = ControlPanelVariables.call('isPharaohSet')
-    YellowSet = ControlPanelVariables.call('isYellowSet')    
+    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    KingsportSet = GlobalVariables.call('isKingsportSet')
+    DunwichSet = GlobalVariables.call('isDunwichSet')
+    GoatSet = GlobalVariables.call('isGoatSet')
+    PharaohSet = GlobalVariables.call('isPharaohSet')
+    YellowSet = GlobalVariables.call('isYellowSet')    
     SetupVariablesNew = getObjectFromGUID('2a8dee')
     GoatVariables = getObjectFromGUID('293f5a')
 

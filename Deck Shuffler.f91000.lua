@@ -1,4 +1,5 @@
-local Board_Merchant_Deck_Id = '7cef3a'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 ShuffleMerchantButton = {
 click_function = 'ShuffleMerchantButtonClicked',
@@ -18,6 +19,8 @@ function onload()
 end
 
 function ShuffleMerchantButtonClicked()
+
+    local Board_Merchant_Deck_Id = GlobalVariables.call('getBoardMerchantdeckId')
     local Board_Merchant_Deck = getObjectFromGUID(Board_Merchant_Deck_Id)
     Board_Merchant_Deck.randomize()
 end

@@ -1,4 +1,5 @@
-local Board_Southside_Deck_Id = '8a77a4'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 ShuffleSouthsideButton = {
 click_function = 'ShuffleSouthsideButtonClicked',
@@ -18,6 +19,8 @@ function onload()
 end
 
 function ShuffleSouthsideButtonClicked()
+
+    local Board_Southside_Deck_Id = GlobalVariables.call('getBoardSouthsidedeckId')    
     local Board_Southside_Deck = getObjectFromGUID(Board_Southside_Deck_Id)
     Board_Southside_Deck.randomize()
 end

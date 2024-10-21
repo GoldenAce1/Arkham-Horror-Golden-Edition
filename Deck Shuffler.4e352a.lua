@@ -1,4 +1,5 @@
-local Board_MiskatonicUniversity_Deck_Id = '6498d4'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 ShuffleMiskatonicUniversityButton = {
 click_function = 'ShuffleMiskatonicUniversityButtonClicked',
@@ -18,6 +19,9 @@ function onload()
 end
 
 function ShuffleMiskatonicUniversityButtonClicked()
+
+    local Board_MiskatonicUniversity_Deck_Id = GlobalVariables.call('getBoardMiskatonicdeckId')
+    
     local Board_MiskatonicUniversity_Deck = getObjectFromGUID(Board_MiskatonicUniversity_Deck_Id)
     Board_MiskatonicUniversity_Deck.randomize()
 end

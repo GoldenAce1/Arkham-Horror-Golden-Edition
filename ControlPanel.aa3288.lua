@@ -1,34 +1,34 @@
 --The Pannel Itself
 local ControlPanelItself = getObjectFromGUID('aa3288')
-local ControlPanelVariables = getObjectFromGUID('bf1ea5')
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 local CreateSetup = getObjectFromGUID('0f3048')
 
 -- The objects it knows
 
 function onload()
-    local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 
-    LurkerSet = ControlPanelVariables.call('isLurkerSet')
-    PharaohSet = ControlPanelVariables.call('isPharaohSet')
-    GoatSet = ControlPanelVariables.call('isGoatSet')
-    YellowSet = ControlPanelVariables.call('isYellowSet')
-    InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
-    KingsportSet = ControlPanelVariables.call('isKingsportSet')
-    DunwichSet = ControlPanelVariables.call('isDunwichSet')
-    MiskatonicSet = ControlPanelVariables.call('isMiskatonicSet')
-    LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
-    DunwichMonsterOnly = ControlPanelVariables.call('isDunwichMonsterOnly')
-    InnsmouthMonsterOnly = ControlPanelVariables.call('isDunwichMonsterOnly')
-    KingsportMonsterOnly = ControlPanelVariables.call('isDunwichMonsterOnly')
-    GoatMonsterOnly = ControlPanelVariables.call('isGoatMonsterOnly')
-    YellowOriginalActs = ControlPanelVariables.call('isYellowOriginalActs')
-    LurkerSmallCardsOnly = ControlPanelVariables.call('isLurkerSmallCardsOnly')
-    PharaohSmallCardsOnly = ControlPanelVariables.call('isPharaohSmallCardsOnly')
-    GoatSmallCardsOnly = ControlPanelVariables.call('isGoatSmallCardsOnly')
-    YellowSmallCardsOnly = ControlPanelVariables.call('isYellowSmallCardsOnly')
-    InnsmouthSmallCardsOnly = ControlPanelVariables.call('isInnsmouthSmallCardsOnly')
-    KingsportSmallCardsOnly = ControlPanelVariables.call('isKingsportSmallCardsOnly')
-    DunwichSmallCardsOnly = ControlPanelVariables.call('isDunwichSmallCardsOnly')
+    LurkerSet = GlobalVariables.call('isLurkerSet')
+    PharaohSet = GlobalVariables.call('isPharaohSet')
+    GoatSet = GlobalVariables.call('isGoatSet')
+    YellowSet = GlobalVariables.call('isYellowSet')
+    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    KingsportSet = GlobalVariables.call('isKingsportSet')
+    DunwichSet = GlobalVariables.call('isDunwichSet')
+    MiskatonicSet = GlobalVariables.call('isMiskatonicSet')
+    LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
+    DunwichMonsterOnly = GlobalVariables.call('isDunwichMonsterOnly')
+    InnsmouthMonsterOnly = GlobalVariables.call('isDunwichMonsterOnly')
+    KingsportMonsterOnly = GlobalVariables.call('isDunwichMonsterOnly')
+    GoatMonsterOnly = GlobalVariables.call('isGoatMonsterOnly')
+    YellowOriginalActs = GlobalVariables.call('isYellowOriginalActs')
+    LurkerSmallCardsOnly = GlobalVariables.call('isLurkerSmallCardsOnly')
+    PharaohSmallCardsOnly = GlobalVariables.call('isPharaohSmallCardsOnly')
+    GoatSmallCardsOnly = GlobalVariables.call('isGoatSmallCardsOnly')
+    YellowSmallCardsOnly = GlobalVariables.call('isYellowSmallCardsOnly')
+    InnsmouthSmallCardsOnly = GlobalVariables.call('isInnsmouthSmallCardsOnly')
+    KingsportSmallCardsOnly = GlobalVariables.call('isKingsportSmallCardsOnly')
+    DunwichSmallCardsOnly = GlobalVariables.call('isDunwichSmallCardsOnly')
 
     self.createButton(LurkeraddButton)
     self.createButton(LurkerRemoveButton)
@@ -77,11 +77,11 @@ end
 
 --Adds Lurker to the table
 function LurkerButtonAddClicked()
-    local LurkerSet = ControlPanelVariables.call('isLurkerSet')
+    local LurkerSet = GlobalVariables.call('isLurkerSet')
     if LurkerSet == false then
         -- LurkerPlacementTable.call('SetLurkerComponentsOnTable')
         LurkerSet = true
-        ControlPanelVariables.call('setLurker',{LurkerSet})
+        GlobalVariables.call('setLurker',{LurkerSet})
         broadcastToAll("Lurker at the Threshold Set will be added", Table)
     else
         broadcastToAll("Lurker at the Threshold is already selected", Table)
@@ -90,11 +90,11 @@ end
 
 -- Removes Lurker from the set Table
 function LurkerButtonRemoveClicked()
-    local LurkerSet = ControlPanelVariables.call('isLurkerSet')
+    local LurkerSet = GlobalVariables.call('isLurkerSet')
     if LurkerSet == true then
         -- LurkerRemove.call('LurkerRemove')
         LurkerSet = false
-        ControlPanelVariables.call('setLurker',{LurkerSet})
+        GlobalVariables.call('setLurker',{LurkerSet})
         broadcastToAll("Lurker at the Threshold Set will NOT be added", Table)
     else
         broadcastToAll("Lurker at the Threshold Gate Variant is not selected", Table)
@@ -104,11 +104,11 @@ end
 -- Adds the Lurker Gate Variant - Removes the original gates and does not add
 -- gates for the big box expansions
 function LurkerButtonAddVariantClicked()
-    local LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
+    local LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
     if LurkerGateSet == false then
         -- LurkerPlacementTable.call('SetLurkerComponentsOnTable')
         LurkerGateSet = true
-        ControlPanelVariables.call('setLurkerGate',{LurkerGateSet})
+        GlobalVariables.call('setLurkerGate',{LurkerGateSet})
         broadcastToAll("Lurker at the Threshold Gate Variant will be added", Table)
     else
         broadcastToAll("Lurker at the Threshold Gate Variant is already selected", Table)
@@ -117,11 +117,11 @@ end
 
 -- Removes Lurker from the set Table
 function LurkerButtonRemoveVariantClicked()
-    local LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
+    local LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
     if LurkerGateSet == true then
         -- LurkerRemove.call('LurkerRemove')
         LurkerGateSet = false
-        ControlPanelVariables.call('setLurkerGate',{LurkerGateSet})
+        GlobalVariables.call('setLurkerGate',{LurkerGateSet})
         broadcastToAll("Lurker at the Threshold Gate Variant will NOT be added", Table)
     else
         broadcastToAll("Lurker at the Threshold Gate Variant is not selected", Table)
@@ -133,7 +133,7 @@ function LurkerButtonAddSmallCardsClicked()
 
     if LurkerSmallCardsOnly == false then
         LurkerSmallCardsOnly = true
-        ControlPanelVariables.call('setLurkerSmallCardsOnly',{LurkerSmallCardsOnly})
+        GlobalVariables.call('setLurkerSmallCardsOnly',{LurkerSmallCardsOnly})
         broadcastToAll("The Lurker Small Cards only will be added", Table)
     else
         broadcastToAll("Lurker Small Cards already selected", Table)
@@ -145,7 +145,7 @@ function LurkerButtonRemoveSmallCardsClicked()
 
     if LurkerSmallCardsOnly == true then
         LurkerSmallCardsOnly = false
-        ControlPanelVariables.call('setLurkerSmallCardsOnly',{LurkerSmallCardsOnly})
+        GlobalVariables.call('setLurkerSmallCardsOnly',{LurkerSmallCardsOnly})
         broadcastToAll("The Lurker Small Cards will NOT will be added", Table)
     else
         broadcastToAll("Lurker Small Cards is not selected", Table)
@@ -154,11 +154,11 @@ end
 
 --Adds Pharaoh to the table
 function PharaohButtonAddClicked()
-    local PharaohSet = ControlPanelVariables.call('isPharaohSet')
+    local PharaohSet = GlobalVariables.call('isPharaohSet')
     if PharaohSet == false then
         -- PharaohPlacement.call('SetPharaohComponentsOnTable')
         PharaohSet = true
-        ControlPanelVariables.call('setPharaoh',{PharaohSet})
+        GlobalVariables.call('setPharaoh',{PharaohSet})
         broadcastToAll("The Curse of the Dark Pharaoh Revised Set will be added", Table)
     else
         broadcastToAll("The Curse of the Dark Pharaoh Revised is already selected", Table)
@@ -167,11 +167,11 @@ end
 
 -- Removes Pharaoh from the set Table
 function PharaohButtonRemoveClicked()
-    local PharaohSet = ControlPanelVariables.call('isPharaohSet')
+    local PharaohSet = GlobalVariables.call('isPharaohSet')
     if PharaohSet == true then
         -- PharaohRemove.call('PharaohRemove')
         PharaohSet = false
-        ControlPanelVariables.call('setPharaoh',{PharaohSet})
+        GlobalVariables.call('setPharaoh',{PharaohSet})
         broadcastToAll("The Curse of the Dark Pharaoh Revised Set will NOT be added", Table)
     else
         broadcastToAll("The Curse of the Dark Pharaoh Revised is not on table", Table)
@@ -183,7 +183,7 @@ function PharaohButtonAddSmallCardsClicked()
 
     if PharaohSmallCardsOnly == false then
         PharaohSmallCardsOnly = true
-        ControlPanelVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
+        GlobalVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
         broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards only will be added", Table)
     else
         broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards already selected", Table)
@@ -195,7 +195,7 @@ function PharaohButtonRemoveSmallCardsClicked()
 
     if PharaohSmallCardsOnly == true then
         PharaohSmallCardsOnly = false
-        ControlPanelVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
+        GlobalVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
         broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards will NOT will be added", Table)
     else
         broadcastToAll("The Curse of the Dark Pharaoh Revised Small Cards is not selected", Table)
@@ -204,11 +204,11 @@ end
 
 --Adds Goat to the table
 function GoatButtonAddClicked()
-    local GoatSet = ControlPanelVariables.call('isGoatSet')
+    local GoatSet = GlobalVariables.call('isGoatSet')
     if GoatSet == false then
         -- GoatPlacement.call('SetGoatComponentsOnTable')
         GoatSet = true
-        ControlPanelVariables.call('setGoat',{GoatSet})
+        GlobalVariables.call('setGoat',{GoatSet})
         broadcastToAll("The Black Goat of the Woods Set will be added", Table)
     else
         broadcastToAll("The Black Goat of the Woods is already selected", Table)
@@ -217,13 +217,13 @@ end
 
 -- Removes Goat from the set Table
 function GoatButtonRemoveClicked()
-    local GoatSet = ControlPanelVariables.call('isGoatSet')
+    local GoatSet = GlobalVariables.call('isGoatSet')
     if GoatSet == true then
         -- GoatRemove.call('GoatRemove')
         GoatSet = false
         GoatMonsterOnly = false
-        ControlPanelVariables.call('setGoat',{GoatSet})
-        ControlPanelVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
+        GlobalVariables.call('setGoat',{GoatSet})
+        GlobalVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
         broadcastToAll("The Black Goat of the Woods Set will NOT be added", Table)
     else
         broadcastToAll("The Black Goat of the Woods is not on table", Table)
@@ -234,7 +234,7 @@ function GoatButtonAddSmallCardsClicked()
 
     if GoatSmallCardsOnly == false then
         GoatSmallCardsOnly = true
-        ControlPanelVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
+        GlobalVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
         broadcastToAll("The Black Goat of the Woods Small Cards only will be added", Table)
     else
         broadcastToAll("The Black Goat of the Woods Small Cards already selected", Table)
@@ -246,7 +246,7 @@ function GoatButtonRemoveSmallCardsClicked()
 
     if GoatSmallCardsOnly == true then
         GoatSmallCardsOnly = false
-        ControlPanelVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
+        GlobalVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
         broadcastToAll("The Black Goat of the Woods Small Cards will NOT will be added", Table)
     else
         broadcastToAll("The Black Goat of the Woods Small Cards is not selected", Table)
@@ -255,13 +255,13 @@ end
 
 --Adds Yellow to the table
 function YellowButtonAddClicked()
-    local YellowSet = ControlPanelVariables.call('isYellowSet')
+    local YellowSet = GlobalVariables.call('isYellowSet')
     if YellowSet == false or YellowOriginalActs == true then
         -- YellowPlacement.call('SetYellowComponentsOnTable')
         YellowOriginalActs = false
-        ControlPanelVariables.call('setYellowOriginalActs',{YellowOriginalActs})
+        GlobalVariables.call('setYellowOriginalActs',{YellowOriginalActs})
         YellowSet = true
-        ControlPanelVariables.call('setYellow',{YellowSet})
+        GlobalVariables.call('setYellow',{YellowSet})
         broadcastToAll("The King in Yellow Set will be added (With Miskatonic Acts)", Table)
     else
         broadcastToAll("The King in Yellow is already selected", Table)
@@ -270,13 +270,13 @@ end
 
 -- Removes Yellow from the set Table
 function YellowButtonRemoveClicked()
-    local YellowSet = ControlPanelVariables.call('isYellowSet')
+    local YellowSet = GlobalVariables.call('isYellowSet')
     if YellowSet == true then
         -- YellowRemove.call('YellowRemove')
         YellowSet = false
-        ControlPanelVariables.call('setYellow',{YellowSet})
+        GlobalVariables.call('setYellow',{YellowSet})
         YellowOriginalActs = false
-        ControlPanelVariables.call('setYellowOriginalActs',{YellowOriginalActs})
+        GlobalVariables.call('setYellowOriginalActs',{YellowOriginalActs})
         broadcastToAll("The King in Yellow Set will NOT be added", Table)
     else
         broadcastToAll("The King in Yellow is not on table", Table)
@@ -287,7 +287,7 @@ function YellowButtonAddSmallCardsClicked()
 
     if YellowSmallCardsOnly == false then
         YellowSmallCardsOnly = true
-        ControlPanelVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
+        GlobalVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
         broadcastToAll("The King in Yellow Small Cards only will be added", Table)
     else
         broadcastToAll("The King in Yellow Small Cards already selected", Table)
@@ -299,7 +299,7 @@ function YellowButtonRemoveSmallCardsClicked()
 
     if YellowSmallCardsOnly == true then
         YellowSmallCardsOnly = false
-        ControlPanelVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
+        GlobalVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
         broadcastToAll("The King in Yellow Small Cards will NOT will be added", Table)
     else
         broadcastToAll("The King in Yellow Small Cards is not selected", Table)
@@ -307,13 +307,13 @@ function YellowButtonRemoveSmallCardsClicked()
 end
 --Adds Innsmouth to the table
 function InnsmouthButtonAddClicked()
-    local InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
     if InnsmouthSet == false then
         -- InnsmouthPlacement.call('SetInnsmouthComponentsOnTable')
         InnsmouthSet = true
         InnsmouthMonsterOnly = false
-        ControlPanelVariables.call('setInnsmouth',{InnsmouthSet})
-        ControlPanelVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
+        GlobalVariables.call('setInnsmouth',{InnsmouthSet})
+        GlobalVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
         broadcastToAll("The Innsmouth Horror Set will be added", Table)
     else
         broadcastToAll("The Innsmouth Horror is already selected", Table)
@@ -322,11 +322,11 @@ end
 
 -- Removes Innsmouth from the set Table
 function InnsmouthButtonRemoveClicked()
-    local InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
     if InnsmouthSet == true then
         -- InnsmouthRemove.call('InnsmouthRemove')
         InnsmouthSet = false
-        ControlPanelVariables.call('setInnsmouth',{InnsmouthSet})
+        GlobalVariables.call('setInnsmouth',{InnsmouthSet})
         broadcastToAll("The Innsmouth Horror Set will NOT be added", Table)
     else
         broadcastToAll("The Innsmouth Horror is not on table", Table)
@@ -337,7 +337,7 @@ function InnsmouthButtonAddSmallCardsClicked()
 
     if InnsmouthSmallCardsOnly == false then
         InnsmouthSmallCardsOnly = true
-        ControlPanelVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
+        GlobalVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
         broadcastToAll("The Innsmouth Horror Small Cards only will be added", Table)
     else
         broadcastToAll("The Innsmouth Horror Small Cards already selected", Table)
@@ -349,7 +349,7 @@ function InnsmouthButtonRemoveSmallCardsClicked()
 
     if InnsmouthSmallCardsOnly == true then
         InnsmouthSmallCardsOnly = false
-        ControlPanelVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
+        GlobalVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
         broadcastToAll("The Innsmouth Horror Small Cards will NOT will be added", Table)
     else
         broadcastToAll("The Innsmouth Horror Small Cards is not selected", Table)
@@ -358,13 +358,13 @@ end
 
 --Adds Kingsport to the table
 function KingsportButtonAddClicked()
-    local KingsportSet = ControlPanelVariables.call('isKingsportSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
     if KingsportSet == false then
         -- KingsportPlacement.call('SetKingsportComponentsOnTable')
         KingsportSet = true
         KingsportMonsterOnly = false
-        ControlPanelVariables.call('setKingsport',{KingsportSet})
-        ControlPanelVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
+        GlobalVariables.call('setKingsport',{KingsportSet})
+        GlobalVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
         broadcastToAll("The Kingsport Horror Set will be added", Table)
     else
         broadcastToAll("The Kingsport Horror is already selected", Table)
@@ -373,11 +373,11 @@ end
 
 -- Removes Kingsport from the set Table
 function KingsportButtonRemoveClicked()
-    local KingsportSet = ControlPanelVariables.call('isKingsportSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
     if KingsportSet == true then
         -- KingsportRemove.call('KingsportRemove')
         KingsportSet = false
-        ControlPanelVariables.call('setKingsport',{KingsportSet})
+        GlobalVariables.call('setKingsport',{KingsportSet})
         broadcastToAll("The Kingsport Horror Set will NOT be added", Table)
     else
         broadcastToAll("The Kingsport Horror is not on table", Table)
@@ -388,7 +388,7 @@ function KingsportButtonAddSmallCardsClicked()
 
     if KingsportSmallCardsOnly == false then
         KingsportSmallCardsOnly = true
-        ControlPanelVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
+        GlobalVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
         broadcastToAll("The Kingsport Small Cards only will be added", Table)
     else
         broadcastToAll("The Kingsport Horror Small Cards already selected", Table)
@@ -400,7 +400,7 @@ function KingsportButtonRemoveSmallCardsClicked()
 
     if KingsportSmallCardsOnly == true then
         KingsportSmallCardsOnly = false
-        ControlPanelVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
+        GlobalVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
         broadcastToAll("The Kingsport Horror Small Cards will NOT will be added", Table)
     else
         broadcastToAll("The Kingsport Horror Small Cards is not selected", Table)
@@ -409,13 +409,13 @@ end
 
 --Adds Dunwich to the table
 function DunwichButtonAddClicked()
-    local DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
     if DunwichSet == false then
         -- DunwichPlacement.call('SetDunwichComponentsOnTable')
         DunwichSet = true
         DunwichMonsterOnly = false
-        ControlPanelVariables.call('setDunwich',{DunwichSet})
-        ControlPanelVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
+        GlobalVariables.call('setDunwich',{DunwichSet})
+        GlobalVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
 
         broadcastToAll("The Dunwich Horror Set will be added", Table)
     else
@@ -425,11 +425,11 @@ end
 
 -- Removes Dunwich from the set Table
 function DunwichButtonRemoveClicked()
-    local DunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
     if DunwichSet == true then
         -- DunwichRemove.call('DunwichRemove')
         DunwichSet = false
-        ControlPanelVariables.call('setDunwich',{DunwichSet})
+        GlobalVariables.call('setDunwich',{DunwichSet})
         broadcastToAll("The Dunwich Horror Set will NOT will be added", Table)
     else
         broadcastToAll("The Dunwich Horror is not on table", Table)
@@ -440,7 +440,7 @@ function DunwichButtonAddSmallCardsClicked()
 
     if DunwichSmallCardsOnly == false then
         DunwichSmallCardsOnly = true
-        ControlPanelVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
+        GlobalVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
         broadcastToAll("The Dunwich Horror Small Cards only will be added", Table)
     else
         broadcastToAll("The Dunwich Horror Small Cards already selected", Table)
@@ -452,7 +452,7 @@ function DunwichButtonRemoveSmallCardsClicked()
 
     if DunwichSmallCardsOnly == true then
         DunwichSmallCardsOnly = false
-        ControlPanelVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
+        GlobalVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
         broadcastToAll("The Dunwich Horror Small Cards will NOT will be added", Table)
     else
         broadcastToAll("The Dunwich Horror Small Cards is not selected", Table)
@@ -461,11 +461,11 @@ end
 
 --
 function MiskatonicButtonAddClicked(MiskatonicSet)
-    local MiskatonicSet = ControlPanelVariables.call('isMiskatonicSet')
+    local MiskatonicSet = GlobalVariables.call('isMiskatonicSet')
     if MiskatonicSet == false then
         -- DunwichPlacement.call('SetDunwichComponentsOnTable')
         MiskatonicSet = true
-        ControlPanelVariables.call('setMiskatonic',{MiskatonicSet})
+        GlobalVariables.call('setMiskatonic',{MiskatonicSet})
         broadcastToAll("The Miskatonic Horror Set will be added", Table)
     else
         broadcastToAll("The Miskatonic Horror already selected", Table)
@@ -474,11 +474,11 @@ end
 
 --
 function MiskatonicButtonRemoveClicked()
-    local MiskatonicSet = ControlPanelVariables.call('isMiskatonicSet')
+    local MiskatonicSet = GlobalVariables.call('isMiskatonicSet')
     if MiskatonicSet == true then
         -- MiskatonicRemove.call('MiskatonicRemove')
         MiskatonicSet = false
-        ControlPanelVariables.call('setMiskatonic',{MiskatonicSet})
+        GlobalVariables.call('setMiskatonic',{MiskatonicSet})
         broadcastToAll("The Miskatonic Horror Set will NOT be added", Table)
     else
         broadcastToAll("The Miskatonic Horror is not on table", Table)
@@ -489,107 +489,107 @@ function setupButtonClicked()
 
     if LurkerSet == nil then
         LurkerSet = false
-        ControlPanelVariables.call('setLurker',{LurkerSet})
+        GlobalVariables.call('setLurker',{LurkerSet})
     end
 
     if PharaohSet == nil then
         PharaohSet = false
-        ControlPanelVariables.call('setPharaoh',{PharaohSet})
+        GlobalVariables.call('setPharaoh',{PharaohSet})
     end
 
     if GoatSet == nil then
         GoatSet = false
-        ControlPanelVariables.call('setGoat',{GoatSet})
+        GlobalVariables.call('setGoat',{GoatSet})
     end
 
     if YellowSet == nil then
         YellowSet = false
-        ControlPanelVariables.call('setYellow',{YellowSet})
+        GlobalVariables.call('setYellow',{YellowSet})
     end
 
     if InnsmouthSet == nil then
         InnsmouthSet = false
-        ControlPanelVariables.call('setInnsmouth',{InnsmouthSet})
+        GlobalVariables.call('setInnsmouth',{InnsmouthSet})
     end
 
     if KingsportSet == nil then
         KingsportSet = false
-        ControlPanelVariables.call('setKingsport',{KingsportSet})
+        GlobalVariables.call('setKingsport',{KingsportSet})
     end
 
     if DunwichSet == nil then
         DunwichSet = false
-        ControlPanelVariables.call('setDunwich',{DunwichSet})
+        GlobalVariables.call('setDunwich',{DunwichSet})
     end
 
     if MiskatonicSet == nil then
         MiskatonicSet = false
-        ControlPanelVariables.call('setMiskatonic',{MiskatonicSet})
+        GlobalVariables.call('setMiskatonic',{MiskatonicSet})
     end
 
     if LurkerGateSet == nil then
         LurkerGateSet = false
-        ControlPanelVariables.call('setLurkerGateSet',{LurkerGateSet})
+        GlobalVariables.call('setLurkerGateSet',{LurkerGateSet})
     end
 
     if DunwichMonsterOnly == nil then
         DunwichMonsterOnly = false
-        ControlPanelVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
+        GlobalVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
     end
 
     if InnsmouthMonsterOnly == nil then
         InnsmouthMonsterOnly = false
-        ControlPanelVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
+        GlobalVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
     end
 
     if KingsportMonsterOnly == nil then
         KingsportMonsterOnly = false
-        ControlPanelVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
+        GlobalVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
     end
 
     if GoatMonsterOnly == nil then
         GoatMonsterOnly = false
-        ControlPanelVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
+        GlobalVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
     end
 
     if YellowOriginalActs == nil then
         YellowOriginalActs = false
-        ControlPanelVariables.call('setYellowOriginalActs',{YellowOriginalActs})
+        GlobalVariables.call('setYellowOriginalActs',{YellowOriginalActs})
     end
 
     if LurkerSmallCardsOnly == nil then
         LurkerSmallCardsOnly = false
-        ControlPanelVariables.call('setLurkerSmallCardsOnly',{LurkerSmallCardsOnly})
+        GlobalVariables.call('setLurkerSmallCardsOnly',{LurkerSmallCardsOnly})
     end
 
     if PharaohSmallCardsOnly == nil then
         PharaohSmallCardsOnly = false
-        ControlPanelVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
+        GlobalVariables.call('setPharaohSmallCardsOnly',{PharaohSmallCardsOnly})
     end
 
     if GoatSmallCardsOnly == nil then
         GoatSmallCardsOnly = false
-        ControlPanelVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
+        GlobalVariables.call('setGoatSmallCardsOnly',{GoatSmallCardsOnly})
     end
 
     if YellowSmallCardsOnly == nil then
         YellowSmallCardsOnly = false
-        ControlPanelVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
+        GlobalVariables.call('setYellowSmallCardsOnly',{YellowSmallCardsOnly})
     end
 
     if InnsmouthSmallCardsOnly == nil then
         InnsmouthSmallCardsOnly = false
-        ControlPanelVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
+        GlobalVariables.call('setInnsmouthSmallCardsOnly',{InnsmouthSmallCardsOnly})
     end
 
     if KingsportSmallCardsOnly == nil then
         KingsportSmallCardsOnly = false
-        ControlPanelVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
+        GlobalVariables.call('setKingsportSmallCardsOnly',{KingsportSmallCardsOnly})
     end
 
     if DunwichSmallCardsOnly == nil then
         DunwichSmallCardsOnly = false
-        ControlPanelVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
+        GlobalVariables.call('setDunwichSmallCardsOnly',{DunwichSmallCardsOnly})
     end
 
 
@@ -603,7 +603,7 @@ function GoataddMonsterButtonClicked()
 
     if GoatMonsterOnly == false then
         GoatMonsterOnly = true
-        ControlPanelVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
+        GlobalVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
         broadcastToAll("The Black Goat Monsters only will be added", Table)
     else
         broadcastToAll("Black Goat Monsters already selected", Table)
@@ -615,7 +615,7 @@ function GoatRemoveMonsterButtonClicked()
 
     if GoatMonsterOnly == true then
         GoatMonsterOnly = false
-        ControlPanelVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
+        GlobalVariables.call('setGoatMonsterOnly',{GoatMonsterOnly})
         broadcastToAll("The Black Goat Monsters will NOT will be added", Table)
     else
         broadcastToAll("Black Goat Monsters is not selected", Table)
@@ -624,13 +624,13 @@ end
 
 --Adds Yellow to the table
 function YellowActsButtonAddClicked()
-    local YellowSet = ControlPanelVariables.call('isYellowSet')
+    local YellowSet = GlobalVariables.call('isYellowSet')
     if YellowOriginalActs == false or YellowSet == false then
         -- YellowPlacement.call('SetYellowComponentsOnTable')
         YellowOriginalActs = true
-        ControlPanelVariables.call('setYellowOriginalActs',{YellowOriginalActs})
+        GlobalVariables.call('setYellowOriginalActs',{YellowOriginalActs})
         YellowSet = true
-        ControlPanelVariables.call('setYellow',{YellowSet})
+        GlobalVariables.call('setYellow',{YellowSet})
         broadcastToAll("The King in Yellow Set will be added (With The Original expansion acts)", Table)
     else
         broadcastToAll("The King in Yellow is already selected", Table)
@@ -639,13 +639,13 @@ end
 
 -- Removes Yellow from the set Table
 function YellowActsButtonRemoveClicked()
-    local YellowSet = ControlPanelVariables.call('isYellowSet')
+    local YellowSet = GlobalVariables.call('isYellowSet')
     if YellowSet == true then
         -- YellowRemove.call('YellowRemove')
         YellowOriginalActs = false
-        ControlPanelVariables.call('setYellowOriginalActs',{YellowOriginalActs})
+        GlobalVariables.call('setYellowOriginalActs',{YellowOriginalActs})
         YellowSet = false
-        ControlPanelVariables.call('setYellow',{YellowSet})
+        GlobalVariables.call('setYellow',{YellowSet})
         broadcastToAll("The King in Yellow Set will NOT be added", Table)
     else
         broadcastToAll("The King in Yellow is not on table", Table)
@@ -658,7 +658,7 @@ function InnsmouthaddMonsterButtonClicked()
 
     if InnsmouthMonsterOnly == false then
         InnsmouthMonsterOnly = true
-        ControlPanelVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
+        GlobalVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
         broadcastToAll("The Innsmouth Horror Monsters only will be added", Table)
     else
         broadcastToAll("Innsmouth Horror Monsters already selected", Table)
@@ -670,7 +670,7 @@ function InnsmouthRemoveMonsterButtonClicked()
 
     if InnsmouthMonsterOnly == true then
         InnsmouthMonsterOnly = false
-        ControlPanelVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
+        GlobalVariables.call('setInnsmouthMonsterOnly',{InnsmouthMonsterOnly})
         broadcastToAll("The Innsmouth Horror Monsters will NOT will be added", Table)
     else
         broadcastToAll("Innsmouth Horror Monsters is not selected", Table)
@@ -682,7 +682,7 @@ function DunwichaddMonsterButtonClicked()
 
     if DunwichMonsterOnly == false then
         DunwichMonsterOnly = true
-        ControlPanelVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
+        GlobalVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
         broadcastToAll("The Dunwich Horror Monsters only will be added", Table)
     else
         broadcastToAll("Dunwich Horror Monsters already selected", Table)
@@ -694,7 +694,7 @@ function DunwichRemoveMonsterButtonClicked()
 
     if DunwichMonsterOnly == true then
         DunwichMonsterOnly = false
-        ControlPanelVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
+        GlobalVariables.call('setDunwichMonsterOnly',{DunwichMonsterOnly})
         broadcastToAll("The Dunwich Horror Monsters will NOT will be added", Table)
     else
         broadcastToAll("Dunwich Horror Monsters is not selected", Table)
@@ -705,7 +705,7 @@ function KingsportaddMonsterButtonClicked()
 
     if KingsportMonsterOnly == false then
         KingsportMonsterOnly = true
-        ControlPanelVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
+        GlobalVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
         broadcastToAll("The Kingsport Horror Monsters only will be added", Table)
     else
         broadcastToAll("Kingsport Horror Monsters already selected", Table)
@@ -717,7 +717,7 @@ function KingsportRemoveMonsterButtonClicked()
 
     if KingsportMonsterOnly == true then
         KingsportMonsterOnly = false
-        ControlPanelVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
+        GlobalVariables.call('setKingsportMonsterOnly',{KingsportMonsterOnly})
         broadcastToAll("The Kingsport Horror Monsters will NOT will be added", Table)
     else
         broadcastToAll("Kingsport Horror Monsters is not selected", Table)

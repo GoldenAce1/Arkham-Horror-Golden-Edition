@@ -1,4 +1,5 @@
-local Board_French_Deck_Id = '8e5ce3'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 ShuffleFrenchButton = {
 click_function = 'ShuffleFrenchButtonClicked',
@@ -18,6 +19,8 @@ function onload()
 end
 
 function ShuffleFrenchButtonClicked()
+
+    local Board_French_Deck_Id = GlobalVariables.call('getBoardFrenchdeckId')    
     local Board_French_Deck = getObjectFromGUID(Board_French_Deck_Id)
     Board_French_Deck.randomize()
 end

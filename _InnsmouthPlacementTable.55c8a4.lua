@@ -26,7 +26,7 @@ function SetNewInnsmouthSmallCardsOnTable()
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardCommonDeckId = SetupVariablesNew.call('getBoardCommondeckId')
+                local BoardCommonDeckId = GlobalVariables.call('getBoardCommondeckId')
                 local BoardCommonDeck = getObjectFromGUID(BoardCommonDeckId)
                 BoardCommonDeck.putObject(item)                
             end
@@ -37,7 +37,7 @@ function SetNewInnsmouthSmallCardsOnTable()
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardUniqueDeckId = SetupVariablesNew.call('getBoardUniquedeckId')
+                local BoardUniqueDeckId = GlobalVariables.call('getBoardUniquedeckId')
                 local BoardUniqueDeck = getObjectFromGUID(BoardUniqueDeckId)
                 BoardUniqueDeck.putObject(item)            
             end
@@ -47,7 +47,7 @@ function SetNewInnsmouthSmallCardsOnTable()
                               
                 local item = InnsmouthBag.takeObject({guid = objGUID})
                 
-                local BoardSkillsDeckId = SetupVariablesNew.call('getBoardSkillsdeckId')
+                local BoardSkillsDeckId = GlobalVariables.call('getBoardSkillsdeckId')
                 -- To be sure it, puts on the object so it retains its GUID
                 local BoardSkillsDeck = getObjectFromGUID(BoardSkillsDeckId)
                 BoardSkillsDeck.putObject(item)
@@ -60,7 +60,7 @@ function SetNewInnsmouthSmallCardsOnTable()
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardSpellsDeckId = SetupVariablesNew.call('getBoardSpellsdeckId')
+                local BoardSpellsDeckId = GlobalVariables.call('getBoardSpellsdeckId')
                 local BoardSpellsDeck = getObjectFromGUID(BoardSpellsDeckId)
                 BoardSpellsDeck.putObject(item)      
             end
@@ -71,7 +71,7 @@ function SetNewInnsmouthSmallCardsOnTable()
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardAlliesDeckId = SetupVariablesNew.call('getBoardAlliesdeckId')
+                local BoardAlliesDeckId = GlobalVariables.call('getBoardAlliesdeckId')
                 local BoardAlliesDeck = getObjectFromGUID(BoardAlliesDeckId)
                 BoardAlliesDeck.putObject(item)  
             end
@@ -151,7 +151,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
                 
                 --Get the expansion's deck ID
-                local BoardNorthsideDeckId = SetupVariablesNew.call('getBoardNorthsidedeckId')
+                local BoardNorthsideDeckId = GlobalVariables.call('getBoardNorthsidedeckId')
                 local BoardNorthsideDeck = getObjectFromGUID(BoardNorthsideDeckId)
                 BoardNorthsideDeck.putObject(item)                
             end
@@ -162,7 +162,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
                 
                 --Get the expansion's deck ID
-                local BoardDowntownDeckId = SetupVariablesNew.call('getBoardDowntowndeckId')
+                local BoardDowntownDeckId = GlobalVariables.call('getBoardDowntowndeckId')
                 local BoardDowntownDeck = getObjectFromGUID(BoardDowntownDeckId)
                 BoardDowntownDeck.putObject(item)                
             end
@@ -173,7 +173,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardEasttownDeckId = SetupVariablesNew.call('getBoardEasttowndeckId')
+                local BoardEasttownDeckId = GlobalVariables.call('getBoardEasttowndeckId')
                 local BoardEasttownDeck = getObjectFromGUID(BoardEasttownDeckId)
                 BoardEasttownDeck.putObject(item)                                
             end
@@ -184,7 +184,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardMerchantDeckId = SetupVariablesNew.call('getBoardMerchantdeckId')
+                local BoardMerchantDeckId = GlobalVariables.call('getBoardMerchantdeckId')
                 local BoardMerchantDeck = getObjectFromGUID(BoardMerchantDeckId)
                 BoardMerchantDeck.putObject(item)                                
             end
@@ -195,7 +195,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardRivertownDeckId = SetupVariablesNew.call('getBoardRivertowndeckId')
+                local BoardRivertownDeckId = GlobalVariables.call('getBoardRivertowndeckId')
                 local BoardRivertownDeck = getObjectFromGUID(BoardRivertownDeckId)
                 BoardRivertownDeck.putObject(item)                                
             end
@@ -206,7 +206,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardMiskatonicDeckId = SetupVariablesNew.call('getBoardMiskatonicdeckId')
+                local BoardMiskatonicDeckId = GlobalVariables.call('getBoardMiskatonicdeckId')
                 local BoardMiskatonicDeck = getObjectFromGUID(BoardMiskatonicDeckId)
                 BoardMiskatonicDeck.putObject(item)                
             end
@@ -217,7 +217,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})            
 
                 --Get the expansion's deck ID
-                local BoardFrenchDeckId = SetupVariablesNew.call('getBoardFrenchdeckId')
+                local BoardFrenchDeckId = GlobalVariables.call('getBoardFrenchdeckId')
                 local BoardFrenchDeck = getObjectFromGUID(BoardFrenchDeckId)
                 BoardFrenchDeck.putObject(item)                
             end
@@ -228,7 +228,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardUptownDeckId = SetupVariablesNew.call('getBoardUptowndeckId')
+                local BoardUptownDeckId = GlobalVariables.call('getBoardUptowndeckId')
                 local BoardUptownDeck = getObjectFromGUID(BoardUptownDeckId)
                 BoardUptownDeck.putObject(item)                
             end
@@ -239,7 +239,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardSouthsideDeckId = SetupVariablesNew.call('getBoardSouthsidedeckId')
+                local BoardSouthsideDeckId = GlobalVariables.call('getBoardSouthsidedeckId')
                 local BoardSouthsideDeck = getObjectFromGUID(BoardSouthsideDeckId)
                 BoardSouthsideDeck.putObject(item)                
             end
@@ -250,7 +250,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardCommonDeckId = SetupVariablesNew.call('getBoardCommondeckId')
+                local BoardCommonDeckId = GlobalVariables.call('getBoardCommondeckId')
                 local BoardCommonDeck = getObjectFromGUID(BoardCommonDeckId)
                 BoardCommonDeck.putObject(item)                
             end
@@ -261,7 +261,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardUniqueDeckId = SetupVariablesNew.call('getBoardUniquedeckId')
+                local BoardUniqueDeckId = GlobalVariables.call('getBoardUniquedeckId')
                 local BoardUniqueDeck = getObjectFromGUID(BoardUniqueDeckId)
                 BoardUniqueDeck.putObject(item)            
             end
@@ -271,7 +271,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                               
                 local item = InnsmouthBag.takeObject({guid = objGUID})
                 
-                local BoardSkillsDeckId = SetupVariablesNew.call('getBoardSkillsdeckId')
+                local BoardSkillsDeckId = GlobalVariables.call('getBoardSkillsdeckId')
                 -- To be sure it, puts on the object so it retains its GUID
                 local BoardSkillsDeck = getObjectFromGUID(BoardSkillsDeckId)
                 BoardSkillsDeck.putObject(item)
@@ -284,7 +284,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardSpellsDeckId = SetupVariablesNew.call('getBoardSpellsdeckId')
+                local BoardSpellsDeckId = GlobalVariables.call('getBoardSpellsdeckId')
                 local BoardSpellsDeck = getObjectFromGUID(BoardSpellsDeckId)
                 BoardSpellsDeck.putObject(item)      
             end
@@ -295,7 +295,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardAlliesDeckId = SetupVariablesNew.call('getBoardAlliesdeckId')
+                local BoardAlliesDeckId = GlobalVariables.call('getBoardAlliesdeckId')
                 local BoardAlliesDeck = getObjectFromGUID(BoardAlliesDeckId)
                 BoardAlliesDeck.putObject(item)  
             end
@@ -305,15 +305,10 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
-                local scale = SetupVariablesNew.call('getBoardMythosScaledeckid')
+                local scale = GlobalVariables.call('getBoardMythosScaledeckid')
                 item.setScale({scale[1], scale[2], scale[3]})
                 
                 -- To be sure it, puts on the object so it retains its GUID
-                local BoardMythosDeckId = SetupVariablesNew.call('getBoardMythosdeckId')
-                local BoardMythosDeck = getObjectFromGUID(BoardMythosDeckId)
-                BoardMythosDeck.putObject(item)
-                
-                --Get the expansion's deck ID
                 local BoardMythosDeckId = SetupVariablesNew.call('getBoardMythosdeckId')
                 local BoardMythosDeck = getObjectFromGUID(BoardMythosDeckId)
                 BoardMythosDeck.putObject(item)
@@ -325,7 +320,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
                 --Get the expansion's deck ID
-                local BoardGateDeckId = SetupVariablesNew.call('getBoardGatedeckId')
+                local BoardGateDeckId = GlobalVariables.call('getBoardGatedeckId')
                 local BoardGateDeck = getObjectFromGUID(BoardGateDeckId)
                 BoardGateDeck.putObject(item)
             end    

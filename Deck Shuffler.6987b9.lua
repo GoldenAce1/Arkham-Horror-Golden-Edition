@@ -1,5 +1,5 @@
-local DunwichVariablesId = '5932f9'
-local ControlPanelVariablesId = 'bf1ea5'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 function declareButton()
     ShuffleVillageCommonsButton = {
@@ -22,8 +22,7 @@ end
 function onload()
     declareButton()
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local isDunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local isDunwichSet = GlobalVariables.call('isDunwichSet')
     if isDunwichSet == true then
         self.createButton(ShuffleVillageCommonsButton)
     end
@@ -31,8 +30,8 @@ function onload()
 end
 
 function ShuffleVillageCommonsButtonClicked()
-    local DunwichVariables = getObjectFromGUID(DunwichVariablesId)
-    local Board_Village_Commons_Deck_Id = DunwichVariables.call('getDunwichVillageCommonsDeckId')
+
+    local Board_Village_Commons_Deck_Id = GlobalVariables.call('getDunwichVillageCommonsDeckId')
 
     local Board_Village_Commons_Deck = getObjectFromGUID(Board_Village_Commons_Deck_Id)
     Board_Village_Commons_Deck.randomize()

@@ -1,5 +1,5 @@
-local DunwichVariablesId = '5932f9'
-local ControlPanelVariablesId = 'bf1ea5'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 function declareButton()
     ShuffleBlastedHeathButton = {
@@ -22,8 +22,7 @@ end
 function onload()
     declareButton()
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local isDunwichSet = ControlPanelVariables.call('isDunwichSet')
+    local isDunwichSet = GlobalVariables.call('isDunwichSet')
     if isDunwichSet == true then
         self.createButton(ShuffleBlastedHeathButton)
     end
@@ -31,8 +30,8 @@ function onload()
 end
 
 function ShuffleBlastedHeathButtonClicked()
-    local DunwichVariables = getObjectFromGUID(DunwichVariablesId)
-    local Board_Blasted_Heath_Deck_Id = DunwichVariables.call('getDunwichBlastedHeathDeckId')
+    
+    local Board_Blasted_Heath_Deck_Id = GlobalVariables.call('getDunwichBlastedHeathDeckId')
 
     local Board_Blasted_Heath_Deck = getObjectFromGUID(Board_Blasted_Heath_Deck_Id)
     Board_Blasted_Heath_Deck.randomize()

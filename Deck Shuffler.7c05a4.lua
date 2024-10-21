@@ -1,5 +1,5 @@
-local InnsmouthVariablesId = '5c39a4'
-local ControlPanelVariablesId = 'bf1ea5'
+local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 function declareButton()
     ShuffleInnsmouthShoreButton = {
@@ -22,8 +22,7 @@ end
 function onload()
     declareButton()
 
-    local ControlPanelVariables = getObjectFromGUID(ControlPanelVariablesId)
-    local isInnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
+    local isInnsmouthSet = GlobalVariables.call('isInnsmouthSet')
     if isInnsmouthSet == true then
         self.createButton(ShuffleInnsmouthShoreButton)
     end
@@ -31,8 +30,8 @@ function onload()
 end
 
 function ShuffleInnsmouthShoreButtonClicked()
-    local InnsmouthVariables = getObjectFromGUID(InnsmouthVariablesId)
-    local Board_Innsmouth_Shore_Deck_Id = InnsmouthVariables.call('getInnsmouthShoreDeckId')
+    
+    local Board_Innsmouth_Shore_Deck_Id = GlobalVariables.call('getInnsmouthShoreDeckId')
 
     local Board_Innsmouth_Shore_Deck = getObjectFromGUID(Board_Innsmouth_Shore_Deck_Id)
     Board_Innsmouth_Shore_Deck.randomize()
