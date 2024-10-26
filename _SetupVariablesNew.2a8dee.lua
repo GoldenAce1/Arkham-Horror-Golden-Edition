@@ -1,39 +1,3 @@
--- TODO ONSAVE and ONLOAD
---Dunwich_Blasted_Heath_Deck_id
---Dunwich_Horror_Deck_id
---Dunwich_Condition_Deck_id
---Dunwich_Rail_Pass_Deck_id
---Dunwich_Sheldon_Gang_Deck_id
---Dunwich_Backwoods_Deck_id
---Dunwich_Village_Commons_Deck_id
---Kingsport_Captain_Deck_id
---Kingsport_Changed_Deck_id
---Kingsport_Head_Deck_id
---Kingsport_Harborside_Deck_id
---Kingsport_Central_Hill_Deck_id
---Kingsport_South_Shore_Deck_id
--- Kingsport_Rift_Marker_Bag_id
---Innsmouth_Look_Deck_id
---Innsmouth_Factory_Deck_id
---Innsmouth_Shore_Deck_id
---Innsmouth_Church_Deck_id
---Yellow_Acts_Deck_id
---Yellow_Original_Acts_Deck_id
---Yellow_Magical_Effect_Deck_id
--- Goat_Encounters_Deck_id
--- Goat_Membership_Deck_id
--- Goat_Red_Corruption_Deck_id
--- Goat_Green_Corruption_Deck_Id
--- Goat_Monster_Bag_Id
-
--- Pharaoh_Benefits_Deck_id 
--- Pharaoh_Detriments_Deck_id
--- Pharaoh_Exhibit_Item_Deck_id
--- Pharaoh_Exhibit_Encounter_Deck_Id 
--- Pharaoh_Patrol_Marker_Id
--- Pharaoh_Ancient_Whispers_Token_Id
-
-
 local GlobalVariablesId = '7fc89f'
 GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
@@ -77,15 +41,16 @@ local Dunwich_Backwoods_Deck_rot = {0,90,180}
 
 local Dunwich_Blasted_Heath_Deck_pos = {5.35, 0.73, -28.20}
 local Dunwich_Blasted_Heath_Deck_rot = {0,90,180}
-local Dunwich_Rail_Pass_Deck_pos = {25.27, 0.67, 27.90}
+local Dunwich_Rail_Pass_Deck_pos = {25.30, 0.60, 28.55}
 local Dunwich_Rail_Pass_Deck_rot = {0,90,180}
 local Dunwich_Sheldon_Gang_Deck_pos = {25.32, 0.65, 20.21}
 local Dunwich_Sheldon_Gang_Deck_rot = {0,90,180}
-local Dunwich_Condition_Deck_pos = {24.96, 1.01, 24.34}
+local Dunwich_Condition_Deck_pos = {25.48, 0.63, 24.66}
 local Dunwich_Condition_Deck_rot = {0,90,180}
 local Dunwich_Horror_Token_rot = {0, 90, 0}
 local Dunwich_Horror_Monster_rot = {0, 90, 0}
 local Dunwich_Horror_Monster_id = GlobalVariables.call('getDunwichHorrorMonsterid')
+local Dunwich_Scripting_Zone = 'a7ec96'
 
 
 -- Innsmouth Specific Items
@@ -111,6 +76,7 @@ local Innsmouth_Clue_Tokens_pos = {-20.01, 1.01, 11.71}
 local Innsmouth_Monster_bag_id = ''
 local Innsmouth_Mask_Monster_bag_id = '6fd3a4'
 local Innsmouth_Monster_bag_pos = {-77.75, 0.56, -25.95}
+local Innsmouth_Scripting_Zone = 'ddd66e'
 
 -- Kingsport Specific Items
 --decks
@@ -123,7 +89,7 @@ local Kingsport_Captain_Deck_rot = {0,90,180}
 
 local Kingsport_Changed_Deck_pos = {25.28, 0.61, 12.75}
 local Kingsport_Changed_Deck_rot = {0,90,180}
-
+local Kingsport_Scripting_Zone = '0b7576'
 
 local Kingsport_Head_Deck_pos = {-2.21, 0.74, -28.04}
 local Kingsport_Head_Deck_rot = {0,90,180}
@@ -155,21 +121,26 @@ local Yellow_Bag_id = '54a84b'
 local Yellow_Placemat_Id = '76b211'
 local Yellow_Placemat_Position = {5.57, 0.61, 22.05}
 local Yellow_Placemat_Rotation = {0.00, 90.00, 0.00}
-local Yellow_Original_Acts_Deck_pos = {3.76, 0.9, 22.03}
-local Yellow_Original_Acts_Deck_rot = {0,90,180}
+local Yellow_Original_Acts_Deck_pos = {3.60, 0.9, 22.02}
+local Yellow_Original_Acts_Deck_rot = {0,0,180}
 local Yellow_Acts_Deck_pos = {3.60, 0.9, 22.02}
 local Yellow_Acts_Deck_rot = {0,90,180}
-local Yellow_Magical_Effect_Deck_pos = {25.37, 0.64, 28.46}
+local Yellow_Magical_Effect_Deck_pos = {34.79, 0.63, 28.99}
 local Yellow_Magical_Effect_Deck_rot = {0,90,0}
 
+local Yellow_Placemat_Id = '76b211'
+local Yellow_Placemat_Position = {5.57, 0.61, 22.05}
+local Yellow_Placemat_Rotation = {0.00, 90.00, 0.00}
+
 local Yellow_Extras_Bag_Id = 'f280ed'
+local Yellow_Scripting_Zone = '2cd25e'
 
 -- The Black Goat of the woods
 local Goat_Bag_id = '8dcaec'
 local Goat_Monster_Bag_Id = ''
 local Goat_Monster_Bag_rot = {0,90,0}
-local Goat_Encounters_Deck_pos = {34.86, 0.83, 21.15}
-local Goat_Membership_Deck_pos = {25.34, 0.65, 24.10}
+local Goat_Encounters_Deck_pos = {34.96, 0.59, 21.33}
+local Goat_Membership_Deck_pos = {35.02, 0.63, 25.30}
 local Goat_Red_Corruption_Deck_pos = {30.06, 0.75, 20.61}
 local Goat_Green_Corruption_Deck_pos = {30.10, 0.59, 24.23}
 local Goat_Monster_Bag_pos = {-88.12, 0.78, -24.50}	
@@ -177,6 +148,7 @@ local Goat_Encounters_Deck_rot = {0,90,180}
 local Goat_Membership_Deck_rot = {0,90,180}
 local Goat_Red_Corruption_Deck_rot = {0,90,180}
 local Goat_Green_Corruption_Deck_rot = {0,90,180}
+local Goat_Scripting_Zone = '9a90da'
 
 -- The Curse of the Dark Pharaoh
 local Pharaoh_Bag_id = '84d18a'
@@ -192,6 +164,7 @@ local Pharaoh_Patrol_Marker_pos = {30.20, 0.62, 27.90}
 local Pharaoh_Patrol_Marker_rot = {0, 90.00, 0}
 local Pharaoh_Ancient_Whispers_Token_pos = {12.07, 2, -14.47}
 local Pharaoh_Ancient_Whispers_Token_rot = {0, 90.00, 0}
+local Pharaoh_Scripting_Zone = 'fac27b'
 
 -- The Lurker at the Threshold
 local Lurker_Bag_id = 'fca9fb'
@@ -202,6 +175,23 @@ local Lurker_King_Gate_Marker_Bag_id = ''
 local Lurker_Gate_Marker_Bag_pos = {-97.62, 0.76, -25.17}
 local Lurker_Dunw_Gate_Marker_Bag_pos = {-97.56, 0.76, -20.96}
 local Lurker_King_Gate_Marker_Bag_pos = {-97.51, 0.76, -16.41}
+local Lurker_Scripting_Zone = '20a413'
+
+-- Miskatonic
+local Miskatonic_Bag_Id = '551071'
+local Miskatonic_Scripting_Zone = 'cd3018'
+local Miskatonic_Mythos_Deck_Id = 'e2a68a'
+--[[ local Miskatonic_Head_Deck_pos = {-101.94, 0.77, -19.35}
+local Miskatonic_Harborside_Deck_pos = {-101.97, 0.77, -15.83}
+local Miskatonic_Central_Hill_Deck_pos = {-101.92, 0.77, -12.11}
+local Miskatonic_South_Shore_Deck_pos = {-101.99, 0.77, -8.22}
+local Miskatonic_Factory_Deck_pos = {-101.98, 0.77, -4.53}
+local Miskatonic_Shore_Deck_pos = {-101.92, 0.77, -1.01}
+local Miskatonic_Church_Deck_pos = {-101.86, 0.77, 2.66}
+local Miskatonic_Village_Commons_Deck_pos = {-101.86, 0.77, 6.42}
+local Miskatonic_Backwoods_Deck_pos = {-101.82, 0.77, 10.01}
+local Miskatonic_Blasted_Heath_Deck_pos = {-101.76, 0.78, 13.68} --]]
+
 
 local BoardPositionsDecks = {
     -- x, y, z for each die.
@@ -414,6 +404,92 @@ local Player_Starting_Position = {
     ['The Dreamlands'] = {1.66, 1.34, 7.94}
 }
 
+
+local switch_Is_MH_locations = {
+    ['Harborside'] = function (x)  end,
+    ['Kingsport Head'] = function (x)  end,
+    ['Central Hill'] = function (x)  end,
+    ['South Shore'] = function (x)  end,
+    ['Church Green'] = function (x)  end,
+    ['Innsmouth Shore'] = function (x)  end,
+    ['Factory District'] = function (x)  end,
+    ['Backwoods Country'] = function (x)  end,
+    ['Village Commons'] = function (x)  end,
+    ['Blasted Heath'] = function (x)  end,
+    ['Gate_Deck'] = function (x)  end
+}
+
+local switch_MH_locations = {
+    ['Harborside'] =  'Kingsport',
+    ['Kingsport Head'] =  'Kingsport',
+    ['Central Hill'] =  'Kingsport',
+    ['South Shore'] = 'Kingsport',
+    ['Church Green'] = 'Innsmouth',
+    ['Innsmouth Shore'] = 'Innsmouth',
+    ['Factory District'] = 'Innsmouth',
+    ['Backwoods Country'] = 'Dunwich',
+    ['Village Commons'] = 'Dunwich',
+    ['Blasted Heath'] = 'Dunwich',
+    ['Gate_Deck'] = 'Gate'
+}
+
+local switch_MH_Dual_locations = {
+    ['Dun_Goa'] =  {'Dunwich','Goat'},
+    ['Dun_Inn'] =  {'Dunwich','Innsmouth'},
+    ['Dun_King'] =  {'Dunwich', 'Kingsport'},
+    ['Dun_KiY'] = {'Dunwich','KiY'},
+    ['Dun_Lur'] = {'Dunwich','Lurker'},
+    ['Dun_Pha'] = {'Dunwich','Pharaoh'},
+    ['Inn_Goa'] =  {'Innsmouth','Goat'},
+    ['Inn_KiY'] = {'Innsmouth','KiY'},
+    ['Inn_Lur'] = {'Innsmouth','Lurker'},
+    ['Inn_Pha'] = {'Innsmouth','Pharaoh'},
+    ['King_Goa'] =  {'Kingsport','Goat'},
+    ['King_Inn'] =  {'Kingsport','Innsmouth'},
+    ['King_KiY'] = {'Kingsport','KiY'},
+    ['King_Lur'] = {'Innsmouth','Lurker'},
+    ['King_Pha'] = {'Innsmouth','Pharaoh'},        
+    ['Gate_Deck'] = {'Gate'}
+}
+
+local switch_MH_Positions = {
+    ['Kingsport Head'] = {-101.94, 0.77, -19.35},
+    ['Harborside'] = {-101.97, 0.77, -15.83},
+    ['Central Hill'] = {-101.92, 0.77, -12.11},
+    ['South Shore'] = {-101.99, 0.77, -8.22},
+    ['Factory District'] = {-101.98, 0.77, -4.53},
+    ['Innsmouth Shore'] = {-101.92, 0.77, -1.01},
+    ['Church Green'] = {-101.86, 0.77, 2.66},
+    ['Village Commons'] = {-101.86, 0.77, 6.42},
+    ['Backwoods Country'] = {-101.82, 0.77, 10.01},
+    ['Blasted Heath'] = {-101.76, 0.78, 13.68},
+    ['Gate_Deck'] = {-101.76, 0.78, 17.12} 
+}
+
+
+function getSwitchMHLocations(id)
+    return switch_MH_locations[id[1]]
+end
+
+function getSwitchMHDualLocations(id)
+    return switch_MH_Dual_locations[id[1]]
+end
+
+--Returns a vector with the placing positions for the object id given
+function isLocationByTag(input)
+    if switch_Is_MH_locations[input[1]] ~= nil then
+        switch_Is_MH_locations[input[1]]()
+        return true
+    else
+        return false
+    end
+end
+
+--Returns a vector with the placing positions for the object id given
+function getMHPositionById(id)
+    return switch_MH_Positions[id[1]]
+end
+
 -------------------------- Expansion-Specific ----------------------------------
 function getYellowActsDeckId()
     return Yellow_Acts_Deck_id
@@ -596,6 +672,16 @@ function getInnsmouthMaskMonsterBagId()
     return Innsmouth_Mask_Monster_bag_id
 end  
 
+--returns the id to whoever calls it
+function getInnsmouthScriptingZone()
+    return Innsmouth_Scripting_Zone
+end
+
+--Probably not used, but just in case
+--sets the id as given object
+function setInnsmouthScriptingZone(id)
+    Innsmouth_Scripting_Zone = id.getGUID()
+end
 
 -- Dunwich Horror
 
@@ -696,6 +782,18 @@ function getDunwichGateMarkerBagpos()
     return Dunwich_Gate_Marker_Bag_pos
 end
 
+
+--returns the id to whoever calls it
+function getDunwichScriptingZone()
+    return Dunwich_Scripting_Zone
+end
+
+--Probably not used, but just in case
+--sets the id as given object
+function setDunwichScriptingZone(id)
+    Dunwich_Scripting_Zone = id.getGUID()
+end
+
 -- Kingsport Horror
 
 --returns the bag id to whoever calls it
@@ -791,6 +889,16 @@ function getKingsportGateMarkerBagpos()
     return Kingsport_Gate_Marker_Bag_pos
 end
 
+--returns the id to whoever calls it
+function getKingsportScriptingZone()
+    return Kingsport_Scripting_Zone
+end
+
+--Probably not used, but just in case
+--sets the id as given object
+function setKingsportScriptingZone(id)
+    Kingsport_Scripting_Zone = id.getGUID()
+end
 ------------------------------ Kingsport Rifts ---------------------------------
 --Returns a vector with the placing positions for the object id given
 function getKingsportRift1()
@@ -840,6 +948,35 @@ function getYellowOriginalActsDeckpos()
     return Yellow_Original_Acts_Deck_pos
 end
 
+--returns the id to whoever calls it
+function getYellowScriptingZone()
+    return Yellow_Scripting_Zone
+end
+
+--Probably not used, but just in case
+--sets the id as given object
+function setYellowScriptingZone(id)
+    Yellow_Scripting_Zone = id.getGUID()
+end
+
+--------------------------------- Placemat -------------------------------------
+
+function getYellowPlacematId()
+    return Yellow_Placemat_Id
+end
+
+function getYellowPlacematPosition()
+    return Yellow_Placemat_Position
+end
+
+function getYellowPlacematRotation()
+    return Yellow_Placemat_Rotation
+end
+
+function getYellowExtrasBagId()
+    return Yellow_Extras_Bag_Id
+end
+
 -- Goat
 --returns the bag id to whoever calls it
 function getGoatBagId()
@@ -886,6 +1023,16 @@ function getGoatMonsterBagRot()
     return Goat_Monster_Bag_rot
 end
 
+--returns the id to whoever calls it
+function getGoatScriptingZone()
+    return Goat_Scripting_Zone
+end
+
+--Probably not used, but just in case
+--sets the id as given object
+function setGoatScriptingZone(id)
+    Goat_Scripting_Zone = id.getGUID()
+end
 -- Pharaoh
 
 function getPharaohBagId()
@@ -941,6 +1088,16 @@ function getPharaohPatrolMarkerrot()
     return Pharaoh_Patrol_Marker_rot
 end
 
+--returns the id to whoever calls it
+function getPharaohScriptingZone()
+    return Pharaoh_Scripting_Zone
+end
+
+--Probably not used, but just in case
+--sets the id as given object
+function setPharaohScriptingZone(id)
+    Pharaoh_Scripting_Zone = id.getGUID()
+end
 -- Lurker
 
 function getLurkerBagId()
@@ -975,6 +1132,83 @@ end
 --returns the id to whoever calls it
 function getLurkerKingGateMarkerBagpos()
     return Lurker_King_Gate_Marker_Bag_pos
+end
+
+
+--returns the id to whoever calls it
+function getLurkerScriptingZone()
+    return Lurker_Scripting_Zone
+end
+
+---------------- Miskatonic
+
+--Probably not used, but just in case
+--sets the id as given object
+function setLurkerScriptingZone(id)
+    Lurker_Scripting_Zone = id.getGUID()
+end
+
+function getMiskatonicBagId()
+    return Miskatonic_Bag_Id
+end
+
+-------------------------- Miskatonic Scripting Zone -------------------------------
+
+--returns the id to whoever calls it
+function getMiskatonicScriptingZone()
+   return Miskatonic_Scripting_Zone
+end
+
+--Probably not used, but just in case
+--sets the id as given object
+function setMiskatonicScriptingZone(id)
+   Miskatonic_Scripting_Zone = id.getGUID()
+end
+-------------------------- Miskatonic Scripting Zone -------------------------------
+
+--Decks
+function getMiskatonicMythosDeckId()
+    return Miskatonic_Mythos_Deck_Id
+end
+
+function getMiskatonicHeadDeckpos()
+	return Miskatonic_Head_Deck_pos
+end
+
+function getMiskatonicHarborsideDeckpos()
+	return Miskatonic_Harborside_Deck_pos
+end
+
+function getMiskatonicCentralHillDeckpos()
+	return Miskatonic_Central_Hill_Deck_pos
+end
+
+function getMiskatonicSouthShoreDeckpos()
+	return Miskatonic_South_Shore_Deck_pos
+end
+
+function getMiskatonicFactoryDeckpos()
+	return Miskatonic_Factory_Deck_pos
+end
+
+function getMiskatonicShoreDeckpos()
+	return Miskatonic_Shore_Deck_pos
+end
+
+function getMiskatonicChurchDeckpos()
+	return Miskatonic_Church_Deck_pos
+end
+
+function getMiskatonicVillageCommonsDeckpos()
+	return Miskatonic_Village_Commons_Deck_pos
+end
+
+function getMiskatonicBackwoodsDeckpos()
+	return Miskatonic_Backwoods_Deck_pos
+end
+
+function getMiskatonicBlastedHeathDeckpos()
+	return Miskatonic_Blasted_Heath_Deck_pos
 end
 
 ------------------------------ Setters ------------------------------------

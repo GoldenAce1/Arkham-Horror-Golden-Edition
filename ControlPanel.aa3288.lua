@@ -30,6 +30,28 @@ function onload()
     KingsportSmallCardsOnly = GlobalVariables.call('isKingsportSmallCardsOnly')
     DunwichSmallCardsOnly = GlobalVariables.call('isDunwichSmallCardsOnly')
 
+--[[     LurkerSet = false
+    PharaohSet = false
+    GoatSet = false
+    YellowSet = false
+    InnsmouthSet = false
+    KingsportSet = false
+    DunwichSet = false
+    MiskatonicSet = false
+    LurkerGateSet = false
+    DunwichMonsterOnly = false
+    InnsmouthMonsterOnly = false
+    KingsportMonsterOnly = false
+    GoatMonsterOnly = false
+    YellowOriginalActs = false
+    LurkerSmallCardsOnly = false
+    PharaohSmallCardsOnly = false
+    GoatSmallCardsOnly = false
+    YellowSmallCardsOnly = false
+    InnsmouthSmallCardsOnly = false
+    KingsportSmallCardsOnly = false
+    DunwichSmallCardsOnly = false --]]
+
     self.createButton(LurkeraddButton)
     self.createButton(LurkerRemoveButton)
     self.createButton(LurkeraddVariantButton)

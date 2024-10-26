@@ -262,19 +262,23 @@ end
 function boardBagsRandomizer()
 
     LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
-    KingsportMonsterOnly = GlobalVariables.call('isKingsportMonsterOnly')
+    KingsportSet = GlobalVariables.call('isKingsportSet')
 
-    if LurkerGateSet == false then
-        local Board_Gate_Bag_id = SetupVariablesNew.call('getBoardGateBagId')
+    local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
+    local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id[1])
+    Board_Gate_Bag.randomize()
+
+--[[     if LurkerGateSet == false then
+        local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
         local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
         Board_Gate_Bag.randomize()
     else
         local Board_Gate_Bag_id = SetupVariablesNew.call('getLurkerGateMarkerBagId')
         local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
         Board_Gate_Bag.randomize()
-    end
+    end --]]
 
-    local Board_Monster_Bag_Id = SetupVariablesNew.call('getBoardMonsterBagId')
+    local Board_Monster_Bag_Id = GlobalVariables.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
     Board_Monster_Bag.randomize()
 

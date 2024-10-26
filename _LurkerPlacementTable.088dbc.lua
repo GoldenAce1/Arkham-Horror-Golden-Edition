@@ -109,8 +109,7 @@ function SetNewLurkerComponentsOnTable()
                 foundTag = true
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
-                
-                
+                          
                 --Get the expansion's deck ID
                 local BoardNorthsideDeckId = GlobalVariables.call('getBoardNorthsidedeckId')
                 local BoardNorthsideDeck = getObjectFromGUID(BoardNorthsideDeckId)
@@ -344,11 +343,94 @@ function SetNewLurkerComponentsOnTable()
             end
         end
         
-        if foundTag == false then
+--[[         if foundTag == false then
             log('Lurker not found ' .. objGUID)
             log('Tag ' .. tag)
             -- log('Name ' .. getObjectFromGUID(objGUID).getName())
             --log('Name ' .. getObjectFromGUID(objGUID).getDescription())
+        end --]]
+    end
+end
+
+function SetLurkerGatesOnTable()
+    
+    local LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')    
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    --Get the bag ID
+    local LurkerBagId = SetupVariablesNew.call('getLurkerBagId')
+    
+    --Get the bag
+    local LurkerBag = getObjectFromGUID(LurkerBagId)
+    
+    for _, obj in pairs(LurkerBag.getObjects()) do
+        
+        local objGUID = obj.guid
+        
+        local objTags = obj.tags   
+        --      Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
+        local foundTag = false
+        
+        for _,tag in pairs(objTags) do  
+            
+            -- Expansion-specific
+            
+            if tag == 'Lurker Arkham Gate' then
+                foundTag = true                
+                if LurkerGateSet == true then
+                
+                local item = LurkerBag.takeObject({guid = objGUID})
+                
+                SetupVariablesNew.call('setLurkerGateMarkerBagId',{objGUID})
+                local LurkerGateMarkerBagpos = SetupVariablesNew.call('getLurkerGateMarkerBagpos')                
+                
+                item.setPosition(LurkerGateMarkerBagpos)
+
+                item.setName('Lurker Arkham Gate Markers')
+                item.setDescription('The Lurker at the Threshold')                 
+                item.randomize()
+                end
+            end
+            
+            if tag == 'Lurker Kingsport Gate' then
+                foundTag = true
+                if LurkerGateSet == true  and KingsportSet == true then
+                
+                local item = LurkerBag.takeObject({guid = objGUID})
+                
+                SetupVariablesNew.call('setLurkerKingGateMarkerBagId',{objGUID})
+                local LurkerKingGateMarkerBagpos = SetupVariablesNew.call('getLurkerKingGateMarkerBagpos')                
+                
+                item.setPosition(LurkerKingGateMarkerBagpos)
+
+                item.setName('Lurker Kingsport Gate Markers')
+                item.setDescription('The Lurker at the Threshold')                 
+                item.randomize()
+                end
+            end             
+            
+            if tag == 'Lurker Dunwich Gate' then
+                foundTag = true                
+                if LurkerGateSet == true  and DunwichSet == true then
+                
+                local item = LurkerBag.takeObject({guid = objGUID})
+                
+                SetupVariablesNew.call('setLurkerDunwGateMarkerBagId',{objGUID})
+                local LurkerDunwGateMarkerBagpos = SetupVariablesNew.call('getLurkerDunwGateMarkerBagpos')
+                
+                item.setPosition(LurkerDunwGateMarkerBagpos)
+
+                item.setName('Lurker Dunwich Gate Markers')
+                item.setDescription('The Lurker at the Threshold')                 
+                item.randomize()
+                end
+            end   
+            
+            if foundTag == true then
+                break
+            end
         end
     end
 end

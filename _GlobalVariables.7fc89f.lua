@@ -45,7 +45,7 @@ local Board_Gate_Discard_Scripting_zone_Id = '9f59c5'
 local Board_Gate_Discard_Position = {3.57, 0.65, 16.43}
 
 local Board_Unused_Gates_Position = {-98.9, 3.49, 59.83}
-local Board_Gate_Bag_Position = {8.29, 1.04, 16.06}
+local Board_Gate_Bag_Position = {10.29, 0.45, 21.15}
 
 local Board_Monster_Bag_Position = {8.30, 1.02, 12.48}
 
@@ -364,6 +364,27 @@ function onLoad(saveState)
     --[[     for i, player in ipairs(players) do
         print("Player ", players[i])
     end   --]]      
+--[[     LurkerSet = false
+    LurkerGateSet = false
+    PharaohSet = false
+    GoatSet = false
+    YellowSet = false
+    InnsmouthSet = false
+    KingsportSet = false
+    DunwichSet = false
+    MiskatonicSet = false
+    DunwichMonsterOnly = false
+    InnsmouthMonsterOnly = false
+    KingsportMonsterOnly = false
+    GoatMonsterOnly = false
+    YellowOriginalActs = false
+    LurkerSmallCardsOnly = false
+    PharaohSmallCardsOnly = false
+    GoatSmallCardsOnly = false
+    YellowSmallCardsOnly = false
+    InnsmouthSmallCardsOnly = false
+    KingsportSmallCardsOnly = false
+    DunwichSmallCardsOnly = false       --]]
 end
 
 --used to return the location color for the XML
@@ -737,7 +758,6 @@ end
 function getLocationsColorXML(location)
     return locations_ColorXML[location]
 end
-
 
 ------------------------ get board decks ---------------------------------------
 -- Board Variables
@@ -1292,6 +1312,14 @@ function getPharaohPatrolMarkerId()
 end
 
 --Setters
+
+--Board
+
+function setBoardGateBagid(id)
+    Board_Gate_Bag_id = id
+end
+
+-- Dunwich
 
 function setDunwichHorrorTokenid(id)
     Dunwich_Horror_Token_id = id

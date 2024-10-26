@@ -89,30 +89,35 @@ function SetNewInnsmouthMonstersOnTable()
     local InnsmouthBag = getObjectFromGUID(InnsmouthBagId)
     
     for _, obj in pairs(InnsmouthBag.getObjects()) do
-        local objGUID = obj.getGUID()
-        local objTags = obj.getTags()   
+        local objGUID = obj.guid    
+        local objTags = obj.tags   
         --      Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
         local foundTag = false
         
         for _,tag in pairs(objTags) do
             -- Expansion-specific
-            if tag == 'Innsmouth Monsters' then
+            if tag == 'Innsmouth monsters' then
                 foundTag = true 
-                --They're always setup in the same place, no matter the board position
-                local InnsmouthMonsterPosition = SetupVariablesNew.call('getInnsmouthMonsterbagpos')
-                obj.setPosition(InnsmouthMonsterPosition)
-            end
+
+                local item = InnsmouthBag.takeObject({guid = objGUID})
+                SetupVariablesNew.call('setInnsmouthMonsterbagid',{objGUID})
+                
+                local pos = SetupVariablesNew.call('getInnsmouthMonsterbagpos')
+                
+                -- look up the position based on the guid
+                item.setPosition(pos)                
+                
+            end  
             
             if foundTag == true then
                 break
             end
-        end
-        
-        if foundTag == false then
+        end        
+--[[         if foundTag == false then
             log('Innsmouth not found ' .. objGUID)
             log('Name ' .. objGUID.getName())
             log('Name ' .. objGUID.getDescription())
-        end
+        end --]]
     end
 end
 
@@ -309,7 +314,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 item.setScale({scale[1], scale[2], scale[3]})
                 
                 -- To be sure it, puts on the object so it retains its GUID
-                local BoardMythosDeckId = SetupVariablesNew.call('getBoardMythosdeckId')
+                local BoardMythosDeckId = GlobalVariables.call('getBoardMythosdeckId')
                 local BoardMythosDeck = getObjectFromGUID(BoardMythosDeckId)
                 BoardMythosDeck.putObject(item)
             end

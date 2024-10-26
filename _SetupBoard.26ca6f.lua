@@ -121,9 +121,9 @@ function mixItAllUp()
     
     if KingsportSet == true then
         BagPlacement.call('placeKingsportRifts')
-    end    
+    end
     
-    if GoatSet == true or GoatMonsterOnly == true then
+    if GoatSet == true then
         BagPlacement.call('placeGoatMonsterBags')
         
         -- Set GreenCorruption Deck on top of the Red Deck
@@ -141,6 +141,10 @@ function mixItAllUp()
         local position = SetupVariablesNew.call('getGoatRedCorruptionDeckPos')
         Goat_Green_Corruption_Deck.setPosition({position[1], position[2]+0.5, position[3]})
         
+    end
+
+    if GoatMonsterOnly == true then
+        BagPlacement.call('placeGoatMonsterBags')
     end
     
     
@@ -161,83 +165,6 @@ function mixItAllUp()
     Wait.time(function() Finisher.call('Finisher') end,10)
     
 end
---Counts number of extra boards. If none, skips this step
--- These board flags are important to know the setup ( check _SetupVariables for the board positions
--- depending on the number of extra boards)
--- Btw, don't you love ASCII drawings? I made some with my Ifs... (how I miss switch functions...)
---[[ function EvaluateBoardPlacement()
-    -- board types - If big expansion apply, only one will be lit
-    InnsmouthSolo = false
-    KingsportSolo = false
-    DunwichSolo = false
-    KingsportDunwich = false
-    InnsmouthKingsport = false
-    InnsmouthDunwich = false
-    AllThreeBoards = false
-    
-    GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-    
-    GlobalVariables.call('setInnsmouthSolo', {InnsmouthSolo})
-    GlobalVariables.call('setKingsportSolo', {KingsportSolo})
-    GlobalVariables.call('setDunwichSolo', {DunwichSolo})
-    GlobalVariables.call('setInnsmouthDunwich', {InnsmouthDunwich})
-    GlobalVariables.call('setInnsmouthKingsport', {InnsmouthKingsport})
-    GlobalVariables.call('setKingsportDunwich', {KingsportDunwich})
-    GlobalVariables.call('setAllThreeBoards', {AllThreeBoards})
-    
-    if InnsmouthSet == true then
-        CountExtraBoards = CountExtraBoards + 1
-    end
-    
-    if KingsportSet == true then
-        CountExtraBoards = CountExtraBoards + 1
-    end
-    
-    if DunwichSet == true then
-        CountExtraBoards = CountExtraBoards + 1
-    end
-    
-    if CountExtraBoards > 0 then
-        -- one board
-        if CountExtraBoards == 1 then
-            if InnsmouthSet == true then
-                InnsmouthSolo = true
-                GlobalVariables.call('setInnsmouthSolo', {InnsmouthSolo})
-            end
-            if KingsportSet == true then
-                KingsportSolo = true
-                GlobalVariables.call('setKingsportSolo', {KingsportSolo})
-            end
-            if DunwichSet == true then
-                DunwichSolo = true
-                GlobalVariables.call('setDunwichSolo', {DunwichSolo})
-            end
-        end
-        -- Two Boards
-        if CountExtraBoards == 2 then
-            if InnsmouthSet == true then
-                if KingsportSet == true then
-                    InnsmouthKingsport = true
-                    GlobalVariables.call('setInnsmouthKingsport', {InnsmouthKingsport})
-                else
-                    InnsmouthDunwich = true
-                    GlobalVariables.call('setInnsmouthDunwich', {InnsmouthDunwich})
-                end
-            else
-                -- Since Innsmouth is out of the game and there are two extra boards...
-                KingsportDunwich = true
-                GlobalVariables.call('setKingsportDunwich', {KingsportDunwich})
-            end
-            
-        end
-        
-        if CountExtraBoards == 3 then
-            -- Iron man!
-            AllThreeBoards = true
-            GlobalVariables.call('setAllThreeBoards', {AllThreeBoards})
-        end
-    end
-end --]]
 
 -- For Coroutines, waits X frames
 function waitFrames(frames)

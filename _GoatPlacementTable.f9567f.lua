@@ -38,11 +38,11 @@ function SetNewGoatMonstersOnTable()
             end
         end
         
-        if foundTag == false then
+--[[         if foundTag == false then
             log('Goat not found ' .. objGUID)
             log('Name ' .. objGUID.getName())
             log('Name ' .. objGUID.getDescription())
-        end
+        end --]]
     end
 end
 

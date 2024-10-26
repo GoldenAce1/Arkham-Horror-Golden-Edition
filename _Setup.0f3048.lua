@@ -3,8 +3,8 @@
 local SetupBoard = getObjectFromGUID('26ca6f')
 local SetupVariablesNew = getObjectFromGUID('2a8dee')
 
---The Pannel Itself
-local ControlPanelVariables = getObjectFromGUID('bf1ea5')
+--[[ --The Pannel Itself
+local ControlPanelVariables = getObjectFromGUID('bf1ea5') --]]
 
 --Placement
 local LurkerPlacementTable = getObjectFromGUID('088dbc')
@@ -16,7 +16,7 @@ local KingsportPlacementTable = getObjectFromGUID('5ac3e6')
 local DunwichPlacementTable = getObjectFromGUID('27d633')
 local MiskatonicPlacement = getObjectFromGUID('03f65f')
 
---Remove
+--[[ --Remove
 local LurkerRemove = getObjectFromGUID('7f85df')
 local PharaohRemove = getObjectFromGUID('374a46')
 local GoatRemove = getObjectFromGUID('c3f002')
@@ -24,17 +24,17 @@ local YellowRemove = getObjectFromGUID('61fcda')
 local InnsmouthRemove = getObjectFromGUID('43d752')
 local KingsportRemove = getObjectFromGUID('358fed')
 local DunwichRemove = getObjectFromGUID('25872f')
-local MiskatonicRemove = getObjectFromGUID('22ae96')
+local MiskatonicRemove = getObjectFromGUID('22ae96') --]]
 
 -- Variables
-local YellowVariables = getObjectFromGUID('2be879')
+--[[ local YellowVariables = getObjectFromGUID('2be879')
 local PharaohVariables = getObjectFromGUID('43e2a0')
 local MiskatonicVariables = getObjectFromGUID('b76591')
 local LurkerVariables = getObjectFromGUID('edd1ef')
 local KingsportVariables = getObjectFromGUID('00ac75')
 local InnsmouthVariables = getObjectFromGUID('5c39a4')
 local GoatVariables = getObjectFromGUID('293f5a')
-local DunwichVariables = getObjectFromGUID('5932f9')
+local DunwichVariables = getObjectFromGUID('5932f9') --]]
 local GlobalVariablesId = '7fc89f'
 local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
@@ -50,13 +50,6 @@ local AllThreeBoards = false
 
 local CountExtraBoards = 0
 
-local delay = 5
-local delay2 = 10
-local mediumDelay = 15
-local BiggerDelay = 20
-local cardAddDelay = 3
-local timeToMix = 4
-
 -- Variables
 YellowReady = false
 PharaohReady = false
@@ -69,35 +62,47 @@ GoatReady = false
 DunwichReady = false
 
 function performSetup()
+-- Variables
+YellowReady = false
+PharaohReady = false
+Miskatonic1Ready = false
+Miskatonic2Ready = false
+LurkerReady = false
+KingsportReady = false
+InnsmouthReady = false
+GoatReady = false
+DunwichReady = false
 
-    LurkerSet = ControlPanelVariables.call('isLurkerSet')
-    PharaohSet = ControlPanelVariables.call('isPharaohSet')
-    GoatSet = ControlPanelVariables.call('isGoatSet')
-    YellowSet = ControlPanelVariables.call('isYellowSet')
-    InnsmouthSet = ControlPanelVariables.call('isInnsmouthSet')
-    KingsportSet = ControlPanelVariables.call('isKingsportSet')
-    DunwichSet = ControlPanelVariables.call('isDunwichSet')
-    MiskatonicSet = ControlPanelVariables.call('isMiskatonicSet')
-    LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
-    DunwichMonsterOnly = ControlPanelVariables.call('isDunwichMonsterOnly')
-    InnsmouthMonsterOnly = ControlPanelVariables.call('isInnsmouthMonsterOnly')
-    KingsportMonsterOnly = ControlPanelVariables.call('isKingsportMonsterOnly')
-    GoatMonsterOnly = ControlPanelVariables.call('isGoatMonsterOnly')
-    YellowOriginalActs = ControlPanelVariables.call('isYellowOriginalActs')
-    LurkerSmallCardsOnly = ControlPanelVariables.call('isLurkerSmallCardsOnly')
-    PharaohSmallCardsOnly = ControlPanelVariables.call('isPharaohSmallCardsOnly')
-    GoatSmallCardsOnly = ControlPanelVariables.call('isGoatSmallCardsOnly')
-    YellowSmallCardsOnly = ControlPanelVariables.call('isYellowSmallCardsOnly')
-    InnsmouthSmallCardsOnly = ControlPanelVariables.call('isInnsmouthSmallCardsOnly')
-    KingsportSmallCardsOnly = ControlPanelVariables.call('isKingsportSmallCardsOnly')
-    DunwichSmallCardsOnly = ControlPanelVariables.call('isDunwichSmallCardsOnly')
+    LurkerSet = GlobalVariables.call('isLurkerSet')
+    PharaohSet = GlobalVariables.call('isPharaohSet')
+    GoatSet = GlobalVariables.call('isGoatSet')
+    YellowSet = GlobalVariables.call('isYellowSet')
+    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    KingsportSet = GlobalVariables.call('isKingsportSet')
+    DunwichSet = GlobalVariables.call('isDunwichSet')
+    MiskatonicSet = GlobalVariables.call('isMiskatonicSet')
+    LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
+    DunwichMonsterOnly = GlobalVariables.call('isDunwichMonsterOnly')
+    InnsmouthMonsterOnly = GlobalVariables.call('isInnsmouthMonsterOnly')
+    KingsportMonsterOnly = GlobalVariables.call('isKingsportMonsterOnly')
+    GoatMonsterOnly = GlobalVariables.call('isGoatMonsterOnly')
+    YellowOriginalActs = GlobalVariables.call('isYellowOriginalActs')
+    LurkerSmallCardsOnly = GlobalVariables.call('isLurkerSmallCardsOnly')
+    PharaohSmallCardsOnly = GlobalVariables.call('isPharaohSmallCardsOnly')
+    GoatSmallCardsOnly = GlobalVariables.call('isGoatSmallCardsOnly')
+    YellowSmallCardsOnly = GlobalVariables.call('isYellowSmallCardsOnly')
+    InnsmouthSmallCardsOnly = GlobalVariables.call('isInnsmouthSmallCardsOnly')
+    KingsportSmallCardsOnly = GlobalVariables.call('isKingsportSmallCardsOnly')
+    DunwichSmallCardsOnly = GlobalVariables.call('isDunwichSmallCardsOnly')
 
     count = 0
     -- Since there are so many decks in Miskatonic, and the wait function does
     -- Not Stop Lua, then it's made at the same time it puts the other decks
     if MiskatonicSet == true then
         --Perform some magic.....
-        toAddDeck1()
+       -- toAddDeck1()
+        MiskatonicPlacement.call('SetMiskatonicComponentsOnTable')
+        
         -- count = count + mediumDelay
     end
 
@@ -112,7 +117,7 @@ function performSetup()
             DunwichPlacementTable.call('SetNewDunwichComponentsOnTable',LurkerGateSet)
            -- DunwichPlacementTable.call('SetNewDunwichMonstersOnTable',LurkerGateSet)
 
-            local DunwichScriptZoneId = DunwichVariables.call('getDunwichScriptingZone')
+            local DunwichScriptZoneId = SetupVariablesNew.call('getDunwichScriptingZone')
             local DunwichScriptZone = getObjectFromGUID(DunwichScriptZoneId)
             local DunwichScriptZoneObjects = DunwichScriptZone.getObjects()
             yieldWhileObjectsAreMoving(DunwichScriptZoneObjects)
@@ -152,17 +157,14 @@ function performSetup()
 
     if KingsportSet == true then
         function coinsideKingsport()
-            -- waitFrames(count)
+
             if DunwichSet == true  and DunwichReady == false then
                 yieldWhileFalse(DunwichReady, "DunwichReady")
             end
 
             KingsportPlacementTable.call('SetNewKingsportComponentsOnTable',LurkerGateSet)
-            --KingsportPlacementTable.call('SetKingsportMonstersOnTable')
-            -- KingsportPlacement.call('SetKingsportComponentsOnTable',LurkerGateSet)
-            -- KingsportPlacement.call('SetKingsportMonstersOnTable')
 
-            local KingsportScriptZoneId = KingsportVariables.call('getKingsportScriptingZone')
+            local KingsportScriptZoneId = SetupVariablesNew.call('getKingsportScriptingZone')
             local KingsportScriptZone = getObjectFromGUID(KingsportScriptZoneId)
             local KingsportScriptZoneObjects = KingsportScriptZone.getObjects()
             yieldWhileObjectsAreMoving(KingsportScriptZoneObjects)
@@ -172,7 +174,6 @@ function performSetup()
             setKingsportReady(KingsportReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
-        -- count = count + delay
         startLuaCoroutine(self, "coinsideKingsport") --must use this way to make coroutine in order to wait frames
 
     end
@@ -181,7 +182,6 @@ function performSetup()
         function coinsideKingsportMonsters()
             waitFrames(count)
             KingsportPlacementTable.call('SetNewKingsportMonstersOnTable')
-            -- KingsportPlacement.call('SetKingsportMonstersOnTable')
             KingsportReady = true
             setKingsportReady(KingsportReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -208,9 +208,8 @@ function performSetup()
             end
 
             InnsmouthPlacementTable.call('SetNewInnsmouthComponentsOnTable')
-           -- InnsmouthPlacementTable.call('SetInnsmouthMonstersOnTable')
 
-            local InnsmouthScriptZoneId = InnsmouthVariables.call('getInnsmouthScriptingZone')
+            local InnsmouthScriptZoneId = SetupVariablesNew.call('getInnsmouthScriptingZone')
             local InnsmouthScriptZone = getObjectFromGUID(InnsmouthScriptZoneId)
             local InnsmouthScriptZoneObjects = InnsmouthScriptZone.getObjects()
             yieldWhileObjectsAreMoving(InnsmouthScriptZoneObjects)
@@ -220,7 +219,6 @@ function performSetup()
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
         startLuaCoroutine(self, "coinsideInnsmouth") --must use this way to make coroutine in order to wait frames
-        -- count = count + delay2
     end
 
     if InnsmouthSet == false and InnsmouthMonsterOnly == true then
@@ -236,7 +234,6 @@ function performSetup()
     if InnsmouthSet == false and InnsmouthSmallCardsOnly == true then
     function coinsideInnsmouthSmallCards()
         InnsmouthPlacementTable.call('SetNewInnsmouthSmallCardsOnTable')
-        -- InnsmouthPlacement.call('placeSkills')
         InnsmouthReady = true
         setInnsmouthReady(InnsmouthReady)
 
@@ -255,7 +252,7 @@ function performSetup()
 
             LurkerPlacementTable.call('SetNewLurkerComponentsOnTable')
 
-            local LurkerScriptZoneId = LurkerVariables.call('getLurkerScriptingZone')
+            local LurkerScriptZoneId = SetupVariablesNew.call('getLurkerScriptingZone')
             local LurkerScriptZone = getObjectFromGUID(LurkerScriptZoneId)
             local LurkerScriptZoneObjects = LurkerScriptZone.getObjects()
             yieldWhileObjectsAreMoving(LurkerScriptZoneObjects)
@@ -273,9 +270,9 @@ function performSetup()
     -- if requested.
     if LurkerGateSet == true then
         function coinsideLurkerGate()
-            LurkerPlacementTable.call('SetLurkerGatesOnTable',{KingsportSet,DunwichSet})
+            LurkerPlacementTable.call('SetLurkerGatesOnTable')
+            LurkerReady = true            
             setLurkerReady(LurkerReady)
-            LurkerReady = true
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
         startLuaCoroutine(self, "coinsideLurkerGate") --must use this way to make coroutine in order to wait frames
@@ -300,9 +297,8 @@ function performSetup()
             end
 
             PharaohPlacementTable.call('SetNewPharaohComponentsOnTable')
-            -- PharaohPlacement.call('SetPharaohComponentsOnTable')
 
-            local PharaohScriptZoneId = PharaohVariables.call('getPharaohScriptingZone')
+            local PharaohScriptZoneId = SetupVariablesNew.call('getPharaohScriptingZone')
             local PharaohScriptZone = getObjectFromGUID(PharaohScriptZoneId)
             local PharaohScriptZoneObjects = PharaohScriptZone.getObjects()
             yieldWhileObjectsAreMoving(PharaohScriptZoneObjects)
@@ -313,7 +309,6 @@ function performSetup()
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
         startLuaCoroutine(self, "coinsidePharaoh") --must use this way to make coroutine in order to wait frames
-        -- count = count + delay2
     end
 
     if PharaohSet == false and PharaohSmallCardsOnly == true then
@@ -337,7 +332,7 @@ function performSetup()
 
             GoatPlacementTable.call('SetNewGoatComponentsOnTable')
 
-            local GoatScriptZoneId = GoatVariables.call('getGoatScriptingZone')
+            local GoatScriptZoneId = SetupVariablesNew.call('getGoatScriptingZone')
             local GoatScriptZone = getObjectFromGUID(GoatScriptZoneId)
             local GoatScriptZoneObjects = GoatScriptZone.getObjects()
             yieldWhileObjectsAreMoving(GoatScriptZoneObjects)
@@ -352,7 +347,6 @@ function performSetup()
 
     if GoatSet == false and GoatMonsterOnly == true then
         function coinsideGoatMonster()
-            -- GoatPlacement.call('SetGoatMonstersOnTable')
             GoatPlacementTable.call('SetNewGoatMonstersOnTable')
             GoatReady = true
             setGoatReady(GoatReady)
@@ -377,13 +371,13 @@ function performSetup()
         function coinsideYellow()
 
             YellowVariables = getObjectFromGUID('2be879')
-            local YellowExtrasBagId = YellowVariables.call('getYellowExtrasBagId')
+            local YellowExtrasBagId = SetupVariablesNew.call('getYellowExtrasBagId')
             local YellowExtrasBag = getObjectFromGUID(YellowExtrasBagId)
 
-            local YellowPlacematId = YellowVariables.call('getYellowPlacematId')
+            local YellowPlacematId = SetupVariablesNew.call('getYellowPlacematId')
 
-            local ActsMatRotation = YellowVariables.call('getYellowPlacematRotation')
-            local ActsMatPosition = YellowVariables.call('getYellowPlacematPosition')
+            local ActsMatRotation = SetupVariablesNew.call('getYellowPlacematRotation')
+            local ActsMatPosition = SetupVariablesNew.call('getYellowPlacematPosition')
 
             local parameters = {}
             parameters.guid = YellowPlacematId
@@ -401,9 +395,8 @@ function performSetup()
             end
 
             YellowPlacementTable.call('SetNewYellowComponentsOnTable')
-          --  YellowPlacementTable.call('PlaceActAccordingly')
 
-            local YellowScriptZoneId = GoatVariables.call('getGoatScriptingZone')
+            local YellowScriptZoneId = SetupVariablesNew.call('getGoatScriptingZone')
             local YellowScriptZone = getObjectFromGUID(YellowScriptZoneId)
             local YellowScriptZoneObjects = YellowScriptZone.getObjects()
             yieldWhileObjectsAreMoving(YellowScriptZoneObjects)
@@ -413,7 +406,7 @@ function performSetup()
             setYellowReady(YellowReady)
             return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
-        -- count = count + delay2
+
         startLuaCoroutine(self, "coinsideYellow") --must use this way to make coroutine in order to wait frames
     end
 
@@ -459,7 +452,7 @@ function performSetup()
     startLuaCoroutine(self, "coinsideSetup") --must use this way to make coroutine in order to wait frames
 end
 
-function toAddDeck1()
+--[[ function toAddDeck1()
     function coinsideMiskatonicComponents1()
         MiskatonicPlacement.call('SetMiskatonicComponents1OnTable')
 
@@ -494,7 +487,7 @@ function toAddDeck1()
     end
     startLuaCoroutine(self, "coinsideMiskatonicComponents1") --must use this way to make coroutine in order to wait frames
 
-end
+end --]]
 
 function toAddDeck2()
 

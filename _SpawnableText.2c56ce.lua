@@ -64,7 +64,29 @@ function SpawnDunwichLabels()
     })
     text.TextTool.setValue("Sheldon Gang\nMembership")
     text.TextTool.setFontSize(28)
-    text.TextTool.setFontColor({1, 1, 1, 1})    
+    text.TextTool.setFontColor({1, 1, 1, 1})
+
+    -- Rail Pass
+
+    local text = spawnObject({
+        position = {26.98, 0.67, 28.46},
+        rotation = {90.00, 270.10, 0.00},
+        type = '3DText'
+    })
+    text.TextTool.setValue("Rail Pass")
+    text.TextTool.setFontSize(28)
+    text.TextTool.setFontColor({1, 1, 1, 1})  
+    
+    -- Condition
+
+    local text = spawnObject({
+        position = {27.14, 0.67, 24.54},
+        rotation = {90.00, 270.10, 0.00},
+        type = '3DText'
+    })
+    text.TextTool.setValue("Condition")
+    text.TextTool.setFontSize(28)
+    text.TextTool.setFontColor({1, 1, 1, 1})        
 
 end
 
@@ -225,7 +247,7 @@ function SpawnGoatLabels()
     --  Cult Membership
 
     local text = spawnObject({
-        position = {27.03, 0.67, 24.20},
+        position = {36.76, 0.67, 25.11},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -308,7 +330,7 @@ function SpawnYellowLabels()
     -- Magical Effect
 
     local text = spawnObject({
-        position = {26.98, 0.67, 28.46},
+        position = {36.76, 0.67, 28.93},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
