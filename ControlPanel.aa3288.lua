@@ -617,6 +617,7 @@ function setupButtonClicked()
 
     --Remove the Setup button
     -- self.removeButton(43)
+    GlobalVariables.call('setisSetupPerformed', {false})
     CreateSetup.call('performSetup')
 end
 

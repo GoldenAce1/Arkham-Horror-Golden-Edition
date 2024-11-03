@@ -303,15 +303,14 @@ function SetNewYellowComponentsOnTable()
                     local item = YellowBag.takeObject({guid = objGUID})
                                     
                     GlobalVariables.call('setYellowActsDeckid',{objGUID})
-                    local YellowActsDeckPosition = SetupVariablesNew.call('getYellowOriginalActsDeckpos')
-                    local YellowActsDeckRotation = SetupVariablesNew.call('getYellowOriginalActsDeckrot')
+                    local YellowActsDeckPosition = SetupVariablesNew.call('getYellowActsDeckpos')
+                    local YellowActsDeckRotation = SetupVariablesNew.call('getYellowActsDeckrot')
                     
                     
                     item.setPosition(YellowActsDeckPosition)
                     item.setRotation(YellowActsDeckRotation)
                     item.setName('Acts Deck')
                     item.setDescription('The King in Yellow - Miskatonic Horror')                 
-                    item.randomize() 
                 end   
             end   
             
@@ -328,8 +327,7 @@ function SetNewYellowComponentsOnTable()
                     item.setPosition(YellowOriginalActsPosition)
                     item.setRotation(YellowOriginalActsRotation)
                     item.setName('Original Acts Deck')
-                    item.setDescription('The King in Yellow')                 
-                    item.randomize()                    
+                    item.setDescription('The King in Yellow')                                    
                 end
             end   
             

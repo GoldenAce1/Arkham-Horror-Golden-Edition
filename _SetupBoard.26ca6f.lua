@@ -1,5 +1,5 @@
 --The Pannel Itself
-local ControlPanelItself = getObjectFromGUID('aa3288')
+--local ControlPanelItself = getObjectFromGUID('aa3288')
 --local ControlPanelVariables = getObjectFromGUID('bf1ea5')
 
 local GlobalVariablesId = '7fc89f'
@@ -149,11 +149,11 @@ function mixItAllUp()
     
     
     if MiskatonicSet == true then
-        local MiskatonicMythosDeckID = MiskatonicVariables.call('getMiskatonicMythosDeckId')
+--[[         local MiskatonicMythosDeckID = MiskatonicVariables.call('getMiskatonicMythosDeckId')
         local MiskatonicMythosDeck = getObjectFromGUID(MiskatonicMythosDeckID)
         local BoardMythosDeckId = SetupVariables.call('getBoardMythosdeckId')
         local BoardMythosDeck = getObjectFromGUID(BoardMythosDeckId)
-        BoardMythosDeck.putObject(MiskatonicMythosDeck)
+        BoardMythosDeck.putObject(MiskatonicMythosDeck) --]]
     end
     
     --[[ Wait.time(function() Finisher.call('boardDeckRandomizer') end,4) --]]

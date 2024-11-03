@@ -103,6 +103,6 @@ function getLocationDetails(locationArray)
     --    log(locations_Details[location][4])
         return locations_Details[location] 
     end
-    log("NOT FOUND! " .. location)
+    --log("NOT FOUND! " .. location)
     return ''
 end

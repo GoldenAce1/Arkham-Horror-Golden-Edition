@@ -261,11 +261,15 @@ end
 
 function boardBagsRandomizer()
 
+    local GlobalVariablesId = '7fc89f'
+    GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+
     LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
     KingsportSet = GlobalVariables.call('isKingsportSet')
 
     local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
-    local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id[1])
+    local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
     Board_Gate_Bag.randomize()
 
 --[[     if LurkerGateSet == false then
@@ -283,12 +287,12 @@ function boardBagsRandomizer()
     Board_Monster_Bag.randomize()
 
     if KingsportSet == true then
-        local KingsportRiftProgressBagId = SetupVariablesNew.call('getKingsportRiftProgressBagId')
-        local KingsportRiftProgressBag = getObjectFromGUID(KingsportRiftProgressBagId)
+        local KingsportRiftProgressBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
+        local KingsportRiftProgressBag = getObjectFromGUID(KingsportRiftProgressBagId[1])
         KingsportRiftProgressBag.randomize()
 
         local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
         KingsportRiftMarkerBag.randomize()
     end
 
@@ -303,7 +307,7 @@ function Finisher()
     PharaohSet = GlobalVariables.call('isPharaohSet')
     YellowSet = GlobalVariables.call('isYellowSet')    
     SetupVariablesNew = getObjectFromGUID('2a8dee')
-    GoatVariables = getObjectFromGUID('293f5a')
+--[[     GoatVariables = getObjectFromGUID('293f5a') --]]
 
     GlobalVariables = getObjectFromGUID('7fc89f')
 
@@ -323,6 +327,8 @@ function Finisher()
 
     -- Created the Scripting Zones for the board expansions
     CreateScriptZonesExpansions()
+
+    GlobalVariables.call('setisSetupPerformed', {true})
 
 end
 

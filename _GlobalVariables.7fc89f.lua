@@ -4,6 +4,11 @@
 
 --Stores the variables, tables and all the variables. Keeps Global clean of this visual trash
 
+
+--------------------------- Setup Performed?
+
+local isSetupPerformed = false
+
 -------------------------------------Board Variables
 local Board_Northside_deck_id = '5b4e01'
 local Board_Downtown_deck_id = 'ff194f'
@@ -250,6 +255,7 @@ function onSave()
     state.InnsmouthSmallCardsOnly = InnsmouthSmallCardsOnly
     state.KingsportSmallCardsOnly = KingsportSmallCardsOnly
     state.DunwichSmallCardsOnly = DunwichSmallCardsOnly
+    state.isSetupPerformed = isSetupPerformed
     
     --TO RESET THE VALUES
     --[[      state.LurkerSet = false
@@ -337,6 +343,9 @@ function onLoad(saveState)
         InnsmouthSmallCardsOnly = data.InnsmouthSmallCardsOnly
         KingsportSmallCardsOnly = data.KingsportSmallCardsOnly
         DunwichSmallCardsOnly = data.DunwichSmallCardsOnly
+
+        isSetupPerformed = data.isSetupPerformed
+
     else
         LurkerSet = false
         LurkerGateSet = false
@@ -358,7 +367,8 @@ function onLoad(saveState)
         YellowSmallCardsOnly = false
         InnsmouthSmallCardsOnly = false
         KingsportSmallCardsOnly = false
-        DunwichSmallCardsOnly = false         
+        DunwichSmallCardsOnly = false    
+        isSetupPerformed = false     
     end
     --TEST
     --[[     for i, player in ipairs(players) do
@@ -759,6 +769,15 @@ function getLocationsColorXML(location)
     return locations_ColorXML[location]
 end
 
+function getisSetupPerformed()
+    return isSetupPerformed
+end
+
+function setisSetupPerformed(setup)
+    isSetupPerformed = setup
+end
+
+
 ------------------------ get board decks ---------------------------------------
 -- Board Variables
 
@@ -1059,7 +1078,6 @@ function getBoardExhibitItemsDiscard()
     return Pharaoh_Exhibit_Items_Discard
 end
 
-
 function getGoatMembershipDiscard()
     return Goat_Membership_Discard
 end
@@ -1147,6 +1165,19 @@ end
 function getOutskirtsScriptingZoneId()
     return OutskirtsScriptingZoneId
 end
+
+function getInnsmouthFactoryDeckid()
+    return Innsmouth_Factory_Deck_id
+end
+
+function getInnsmouthShoreDeckid()
+    return Innsmouth_Shore_Deck_id
+end
+
+function getInnsmouthChurchDeckid()
+    return Innsmouth_Church_Deck_id
+end
+
 
 -------------------------------- Setters ------------------------------------
 function setInnsmouthSolo(toSet)
@@ -1330,11 +1361,11 @@ function setDunwichHorrorDeckId(id)
 end
 
 function setDunwichVillageCommonsDeckId(id)
-    Dunwich_Blasted_Heath_Deck_id = id
+    Dunwich_Village_Commons_Deck_id = id
 end
 
 function setDunwichBackwoodsDeckId(id)
-    Dunwich_Blasted_Heath_Deck_id = id
+    Dunwich_Backwoods_Deck_id = id
 end
 
 function setDunwichBlastedHeathDeckId(id)

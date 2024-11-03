@@ -604,10 +604,6 @@ function getInnsmouthLookDeckrot()
     return Innsmouth_Look_Deck_rot
 end
 
-function getInnsmouthFactoryDeckid()
-    return Innsmouth_Factory_Deck_id
-end
-
 function getInnsmouthFactoryDeckpos()
     return Innsmouth_Factory_Deck_pos
 end
@@ -616,20 +612,12 @@ function getInnsmouthFactoryDeckrot()
     return Innsmouth_Factory_Deck_rot
 end
 
-function getInnsmouthShoreDeckid()
-    return Innsmouth_Shore_Deck_id
-end
-
 function getInnsmouthShoreDeckpos()
     return Innsmouth_Shore_Deck_pos
 end
 
 function getInnsmouthShoreDeckrot()
     return Innsmouth_Shore_Deck_rot
-end
-
-function getInnsmouthChurchDeckid()
-    return Innsmouth_Church_Deck_id
 end
 
 function getInnsmouthChurchDeckpos()
@@ -920,12 +908,8 @@ function getYellowBagId()
     return Yellow_Bag_id
 end
 
-function getYellowMagicalEffectDeckpos()
-    return Yellow_Magical_Effect_Deck_pos
-end
-
 function getYellowMagicalEffectDeckrot()
-    return Yellow_Acts_Deck_rot
+    return Yellow_Magical_Effect_Deck_rot
 end
 
 function getYellowMagicalEffectDeckpos()
@@ -937,7 +921,7 @@ function getYellowActsDeckrot()
 end
 
 function getYellowActsDeckpos()
-    return Yellow_Magical_Effect_Deck_pos
+    return Yellow_Acts_Deck_pos
 end
 
 function getYellowOriginalActsDeckrot()
