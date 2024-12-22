@@ -179,7 +179,7 @@ end
  -- to the board
  ["Innsmouth_ScrZone_Devil_Reef"] = {-27.97, 1.97, 1.73},
  ["Innsmouth_ScrZone_Jail"] = {-27.53, 1.97, -22.29},
- ["Innsmouth_ScrZone_Deep_Rising"] = {-22.27, 1.97, 7.89},
+ ["Innsmouth_ScrZone_Deep_Rising"] = {-22.27, 1.83, 7.89},
  ["Innsmouth_ScrZone_Sawbone_Alley"] = {-29.09, 1.97, -16.02},
  ["Innsmouth_ScrZone_Esoteric_Dagon"] = {-28.52, 1.97, -10.89},
  ["Innsmouth_ScrZone_Church_Green"] = {-23.54, 1.97, -13.73},

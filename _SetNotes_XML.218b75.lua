@@ -123,29 +123,65 @@ function getPlacements(variableTable)
     local onLoadGetMythos = variableTable[4]
     local minimized = variableTable[5]
 
+    local TableEnd = "</TableLayout>"    
+
     -- local notebook = '[sub]'
     local notebook = ''
     --Current Phase
     local PhaseController = getObjectFromGUID(PhaseControllerId)
     local CurrentPhase = PhaseController.call('getCurrentPhase')
 
+    --local CurrentPhaseTableBegin = "<TableLayout \nid=\"CurrentPhaseTable\" cellBackgroundColor=\"clear\">"
+
+    local CurrentPhaseText = ''
     if CurrentPhase ~= nil then
-        notebook = notebook .. 'Current Phase: ' .. CurrentPhase .. '\n-----------------\n'
+        --notebook = notebook .. 'Current Phase: ' .. CurrentPhase .. '\n-----------------\n'
+        CurrentPhaseText = 'Current Phase: ' .. CurrentPhase
     else
-        notebook = notebook .. 'Current Phase:      '
+        --notebook = notebook .. 'Current Phase:      '
+        CurrentPhaseText =  'Current Phase:      '
     end
 
-    -- # Active Investigators
-    notebook = notebook ..'Nr of active Investigators: ' .. nrPlayers .. '\n-----------------\n'
+    local rowCurrentPhase = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. CurrentPhaseText .."</Text>\n</Cell>\n</Row>"
+
+    --notebook =  notebook .. CurrentPhaseTableBegin .. rowCurrentPhase .. TableEnd
+    notebook =  notebook .. rowCurrentPhase
 
     -- # Active Investigators
-    notebook = notebook ..'Investigators: \n'
+    --local nrPlayersTableBegin = "<TableLayout \nid=\"nrPlayersTable\" cellBackgroundColor=\"clear\">"
+
+    --notebook = notebook ..'Nr of active Investigators: ' .. nrPlayers .. '\n-----------------\n'
+    local nrPlayersText = 'Nr of active Investigators: ' .. nrPlayers
+    local rownrPlayers = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. nrPlayersText .."</Text>\n</Cell>\n</Row>"
+    
+
+    --notebook =  notebook .. nrPlayersTableBegin .. rownrPlayers .. TableEnd
+    notebook =  notebook .. rownrPlayers
+    --notebook =  notebook .. rownrPlayers
+
+    -- # Active Investigators
+    --local PlayersTableBegin = "<TableLayout \nid=\"PlayersTable\" cellBackgroundColor=\"clear\">"    
+    local ActiveInvestigatorsText = 'Investigators:'
+
+    local rowinvestigatorID = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. ActiveInvestigatorsText .."</Text>\n</Cell>\n</Row>"
+
+    local investigatorIDText = '' 
+
+    local rowInvestigatorText = ''
 
     for _,investigatorID in ipairs(players) do
+        rowInvestigatorText = ''
         local theInvestigator = getObjectFromGUID(investigatorID)
-        notebook = notebook.. " "..formatNotebookInvestigator(theInvestigator)
-        notebook = notebook.. " ".."\n"
+        --notebook = notebook.. " "..formatNotebookInvestigator(theInvestigator)
+        rowInvestigatorText = formatNotebookInvestigator(theInvestigator)
+        --notebook = notebook.. " ".."\n"
+        local investigatorIDText = investigatorIDText .. "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. rowInvestigatorText .."</Text>\n</Cell>\n</Row>"        
     end
+
+    --notebook =  notebook .. PlayersTableBegin .. rowinvestigatorID .. investigatorIDText .. TableEnd
+       
+    notebook =  notebook .. rowinvestigatorID .. investigatorIDText
+    
 
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local PharaohSet = GlobalVariables.call('isPharaohSet')
@@ -159,12 +195,13 @@ function getPlacements(variableTable)
     -- # Doom Tokens
     if CurrentPhase == 'Mythos' and NumberFramesMythosCount == 2 then
         -- notebook = notebook.. "-----------------\n"
-        notebook = notebook.. "\n"
+        --notebook = notebook.. "\n"
         notebook = notebook.. " "..formatNotebookDoomTokens(InnsmouthSet)
         -- notebook = notebook.. "-----------------\n"
     else
         -- notebook = notebook.. "-----------------\n"
-        notebook = notebook.. "\n"
+        --notebook = notebook.. "\n"
+        
         notebook = notebook.. " " .. DoomTokensText
         -- notebook = notebook.. "-----------------\n"
     end
@@ -173,19 +210,20 @@ function getPlacements(variableTable)
     -- of monsters in Arkham in your Mythos phase
     if onLoadGetMythos == true then
         -- notebook = notebook.. "\n-----------------"
-        notebook = notebook.. "\n"
-        notebook = notebook.. " "..formatNotebookDoomTokens(InnsmouthSet) .. "\n"
+        --notebook = notebook.. "\n"
+        --notebook = notebook.. " "..formatNotebookDoomTokens(InnsmouthSet) .. "\n"
+        notebook = notebook.. " "..formatNotebookDoomTokens(InnsmouthSet)
     end
 
     -- Monster count is only made in mythos Phase or on load
 
     if CurrentPhase == 'Mythos' and NumberFramesMythosCount == 2 then
         -- notebook = notebook.. "-----------------\n"
-        notebook = notebook.. "\n"
+        --notebook = notebook.. "\n"
         notebook = notebook.. " "..formatNotebookMonstersInArkham()
     else
         -- notebook = notebook.. "-----------------\n"
-        notebook = notebook.. "\n"
+        --notebook = notebook.. "\n"
         notebook = notebook.. " " .. MonstersInArkhamText
     end
 
@@ -193,57 +231,68 @@ function getPlacements(variableTable)
     -- of monsters in Arkham in your Mythos phase
     if onLoadGetMythos == true then
         -- notebook = notebook.. "\n-----------------"
-        notebook = notebook.. "\n"
+        --notebook = notebook.. "\n"
         notebook = notebook.. " "..formatNotebookMonstersInArkham()
     end
 
-    notebook = notebook.. "\n "..CountMonstersInOutskirts()
-    notebook = notebook.. "\n"
+    notebook = notebook.. "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. CountMonstersInOutskirts() .."</Text>\n</Cell>\n</Row>" 
+
+   -- notebook = notebook.. "\n "..CountMonstersInOutskirts()
+   -- notebook = notebook.. "\n"
     -- notebook = notebook.. "\n-----------------".."\n"
 
     -- Gate count is only made in mythos Phase or on load
 
     if CurrentPhase == 'Mythos' and NumberFramesMythosCount == 2 then
         -- notebook = notebook.. "-----------------\n"
-        notebook = notebook.. "\n"
-        notebook = notebook.. " "..formatNotebookGates()
+        --notebook = notebook.. "\n"
+        notebook = notebook.. formatNotebookGates()
+        --notebook = notebook.. " "..formatNotebookGates()
     else
         -- notebook = notebook.. "-----------------\n"
-        notebook = notebook.. "\n"
-        notebook = notebook.. " " .. GatesInArkhamText
+        --notebook = notebook.. "\n"
+        --notebook = notebook.. " " .. GatesInArkhamText
+        notebook = notebook .. GatesInArkhamText
     end
 
     -- Fixing a bug when you load a game and it will only show you the number
     -- of gates in arkham in your Mythos phase
     if onLoadGetMythos == true then
         -- notebook = notebook.. "\n-----------------"
-        notebook = notebook.. "\n"
-        notebook = notebook.. " "..formatNotebookGates()
+        --notebook = notebook.. "\n"
+        --notebook = notebook.. " "..formatNotebookGates()
+        notebook = notebook.. formatNotebookGates()
     end
 
-    notebook = notebook.. "\n"
+    --notebook = notebook.. "\n"
     -- Terror Level
 
     AHBoard = getObjectFromGUID(AHBoardId)
 
     local TerrorTrack = AHBoard.call('getCurrentPositionTerror')
 
+    local TerrorTracktext = ''
+
     if TerrorTrack <= 3 then
         -- notebook =  notebook.. 'Terror level: '..'<textcolor  color="#62A400">' .. TerrorTrack .. '</textcolor>'
-        notebook =  notebook.. 'Terror level: '..'<textcolor  color="#62A400"><b>' .. TerrorTrack .. '</b></textcolor>'
+        TerrorTracktext = 'Terror level: '..'<textcolor  color="#62A400"><b>' .. TerrorTrack .. '</b></textcolor>'
     else
         if TerrorTrack > 3 and TerrorTrack <= 6 then
-            notebook =  notebook.. 'Terror level: '..'<textcolor  color="#CAC00C"><b>' .. TerrorTrack .. '</b></textcolor>'
+            TerrorTracktext = 'Terror level: '..'<textcolor  color="#CAC00C"><b>' .. TerrorTrack .. '</b></textcolor>'
         else
-            notebook =  notebook.. 'Terror level: '..'<textcolor  color="#CA2C0C"><b>' .. TerrorTrack .. '</b></textcolor>'
+            TerrorTracktext = 'Terror level: '..'<textcolor  color="#CA2C0C"><b>' .. TerrorTrack .. '</b></textcolor>'
         end
 
     end
 
+    local TerrorTracktextTotal = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. TerrorTracktext .. "</Text>\n</Cell>\n</Row>"
+
+    notebook =  notebook.. TerrorTracktextTotal
+
     -- Ancient Whispers (if The Curse of The Dark Pharaoh Revised is on Board)
     if PharaohSet == true then
         -- notebook = notebook.. "-----------------".."\n"
-        notebook = notebook.. "\n"
+        --notebook = notebook.. "\n"
         notebook = notebook.. " "..formatNotebookAncientWhipers()
     end
 
@@ -254,7 +303,7 @@ function getPlacements(variableTable)
             formatNotebookInnsmouthHorror()
         end
         -- notebook = notebook.. "-----------------".."\n"
-        notebook = notebook .. "\n"
+        --notebook = notebook .. "\n"
         notebook =  notebook .. FedsRaidText .. '\n' .. DeepOnesRisingText .."\n"
     end
 
@@ -265,7 +314,7 @@ function getPlacements(variableTable)
             formatNotebookDunwichHorror()
         end
         -- notebook = notebook.. "-----------------".."\n"
-        notebook = notebook.."\n"
+       -- notebook = notebook.."\n"
         notebook =  notebook .. DHorrorText .. '\n'
     end
 
@@ -276,8 +325,9 @@ function getPlacements(variableTable)
             formatNotebookKingsportHorror()
         end
         -- notebook = notebook.. "-----------------".."\n"
-        notebook = notebook.."\n"
-        notebook =  notebook .. KHorrorText .. '\n'
+        --notebook = notebook.."\n"
+        --notebook =  notebook .. KHorrorText .. '\n'
+        notebook =  notebook .. "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. KHorrorText .. "</Text>\n</Cell>\n</Row>"
     end
 
     if oldNotes ~= notebook then
@@ -316,6 +366,9 @@ function formatNotebookInvestigator(theInvestigator)
 
         local investigator_locations = Switch_All_Locations(switch_locations,currentTile)
 
+        local investigatortext = ''
+        local investigatorFinaltext = ''
+
         if investigator_locations == true then
             --We know he is in a location
             --Is he in an other World?
@@ -325,25 +378,30 @@ function formatNotebookInvestigator(theInvestigator)
 
                 local colors = GlobalVariables.call('getOtherWorldColorXML', currentTile)
 
-                notebook =  notebook .. InvestigatorName .. " " .. 'is in '.. '<textcolor  color="#B1B1B1">' .. currentTile .. ' '.. '</textcolor>' .. colors .. ending
+                investigatortext = InvestigatorName .. " " .. 'is in '.. '<textcolor  color="#B1B1B1">' .. currentTile .. ' '.. '</textcolor>' .. colors .. ending
 
             else
                 local color =  GlobalVariables.call('getLocationsColorXML', currentTile)
                 if currentTile == 'Arkham Horror Core Board' then
                     currentTile = 'Lost in time and Space'
-                    notebook =  notebook .. InvestigatorName .. ' is <textcolor  color="#'.. color .. '">' .. currentTile .. ending .. '</textcolor>'
+                    investigatortext =  InvestigatorName .. ' is <textcolor  color="#'.. color .. '">' .. currentTile .. ending .. '</textcolor>'
                 else
                     local board = GlobalVariables.call('getInvestigatorBoard', currentTile)
-                    notebook =  notebook .. InvestigatorName .. " is in " .. board .. ': <textcolor  color="#' ..color..'">' .. currentTile .. ending .. '</textcolor>'
+                    investigatortext = InvestigatorName .. " is in " .. board .. ': <textcolor  color="#' ..color..'">' .. currentTile .. ending .. '</textcolor>'
                 end
             end
         else
-            notebook =  notebook .. InvestigatorName .. " " .. 'is Not on board' .. ending
+            investigatortext = InvestigatorName .. " " .. 'is Not on board' .. ending
         end
     else
-        notebook =  notebook .. 'Remove figurine from bag' .. ending
+        investigatortext =  'Remove figurine from bag' .. ending
     end
-    return notebook
+
+    investigatorFinaltext = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. investigatortext .. "</Text>\n</Cell>\n</Row>" 
+
+    notebook =  notebook .. investigatorFinaltext
+
+    return investigatortext
 end
 
 function formatNotebookAncientWhipers()
@@ -358,6 +416,9 @@ function formatNotebookAncientWhipers()
     local PharaohAncientWhispersId = PharaohVariables.call('getPharaohAncientWhispersTokenId')
     local PharaohAncientWhispers = getObjectFromGUID(PharaohAncientWhispersId)
 
+    local AncientWhisperstext = ''
+    local AncientWhispersFinaltext = ''
+
     if PharaohAncientWhispers ~= nil then
 
         local currentTile = PharaohAncientWhispers.call('getCurrentTile')
@@ -367,12 +428,16 @@ function formatNotebookAncientWhipers()
         if PharaohAncientWhispers_locations == true then
             local color =  GlobalVariables.call('getLocationsColorXML', currentTile)
             if currentTile == 'Arkham Horror Core Board' then
-                notebook =  notebook .. PharaohAncientWhispersName .. " " .. '<b>must be</b> in a street area' .. ending .. '</textcolor>'
+                AncientWhisperstext = PharaohAncientWhispersName .. " " .. '<b>must be</b> in a street area' .. ending .. '</textcolor>'
             else
-                notebook =  notebook .. PharaohAncientWhispersName .. " is in " .. ': <textcolor  color="#' ..color..'">' .. currentTile .. ending .. '</textcolor>'
+                AncientWhisperstext = PharaohAncientWhispersName .. " is in " .. ': <textcolor  color="#' ..color..'">' .. currentTile .. ending .. '</textcolor>'
             end
         end
     end
+
+    AncientWhispersFinaltext = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. AncientWhisperstext .."</Text>\n</Cell>\n</Row>"
+
+    notebook =  notebook .. AncientWhispersFinaltext
 
     return notebook
 end
@@ -409,6 +474,22 @@ function formatNotebookInnsmouthHorror()
                 end
             end
         end
+--[[         <TableLayout
+        id="InnsmouthTable"
+        rectAlignment="MiddleLeft"
+        cellBackgroundColor="clear"
+        >
+        <Row class=\"DefRow\">
+            <Cell>
+              <Button id="berserkInvButton" class="invItem">
+                <Image id="berserkInvImage" class="invItem" image="berserk">
+                  <Text id="berserkInvText" class="invItem"/>
+                </Image>
+              </Button>
+            </Cell><
+        </Row> --]]
+
+        local TableBegin = "<TableLayout \nid=\"InnsmouthTable\" cellBackgroundColor=\"clear\">"
 
         if FedsRaid <= 1 then
             FedsRaidText = "#Feds Raid Innsmouth Clues : " .. '<textcolor  color="#CA2C0C"><b>' .. FedsRaid .. ending .. '</b></textcolor>'
@@ -421,6 +502,8 @@ function formatNotebookInnsmouthHorror()
             end
         end
 
+        local rowFeds = "<Row class=\"DefRow\">\n<Cell>\n<Text>"..FedsRaidText .."</Text>\n</Cell>\n</Row>"
+
         if DeepOnesRising <= 1 then
             DeepOnesRisingText = "#Deep Ones Rising Track : " .. '<textcolor  color="#62A400"><b>' .. DeepOnesRising .. ending .. '</b></textcolor>'
         else
@@ -430,9 +513,13 @@ function formatNotebookInnsmouthHorror()
                 DeepOnesRisingText = "#Deep Ones Rising Track : " .. '<textcolor  color="#CA2C0C"><b>' .. DeepOnesRising .. ending .. '</b></textcolor>'
             end
         end
-    end
-
-    notebook =  notebook .. FedsRaidText .. '\n' .. DeepOnesRisingText
+        local rowDeepOnes = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">"..DeepOnesRisingText .."</Text>\n</Cell>\n</Row>"
+        local TableEnd = "</TableLayout>"
+        notebook =  notebook .. TableBegin .. rowFeds .. rowDeepOnes .. TableEnd
+        return notebook
+    end  
+    --notebook =  notebook .. TableBegin .. rowFeds .. rowDeepOnes .. TableEnd
+    --notebook =  notebook .. FedsRaidText .. '\n' .. DeepOnesRisingText
 
     return notebook
 end
@@ -450,6 +537,7 @@ function formatNotebookDunwichHorror()
     local notebook = ''
 
     if DHorrorScrZone ~= nil then
+        local TableBegin = "<TableLayout \nid=\"DHorrorTable\" cellBackgroundColor=\"clear\">"
         local objectsInZone = DHorrorScrZone.getObjects()
 
         if objectsInZone ~= nil then
@@ -472,8 +560,13 @@ function formatNotebookDunwichHorror()
                 DHorrorText = "#Dunwich Horror Tokens : " .. '<textcolor  color="#CA2C0C"><b>' .. DunwichHorrorTokens .. ending .. '</b></textcolor>'
             end
         end
+        local rowDunwichHorrorTokens = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">"..DHorrorText .."</Text>\n</Cell>\n</Row>"
+        local TableEnd = "</TableLayout>"
+        notebook =  notebook .. TableBegin .. rowDunwichHorrorTokens .. TableEnd
+        return notebook
+
     end
-    notebook =  notebook.. '#ffffff ' .. DHorrorText
+    --notebook =  notebook.. '#ffffff ' .. DHorrorText
 
     return notebook
 end
@@ -489,6 +582,8 @@ function formatNotebookDoomTokens(InnsmouthSet)
     --Get All objects from the selected Scripting Zone
     local objectsInZone = GreatOOScriptingZone.getObjects()
 
+    --local TableBegin = "<TableLayout \nid=\"DoomTokensTable\" cellBackgroundColor=\"clear\">"
+
     for _, obj in pairs(objectsInZone) do
         if obj.getName() == 'Doom Token' then
             DoomTokens = DoomTokens + 1
@@ -496,19 +591,24 @@ function formatNotebookDoomTokens(InnsmouthSet)
     end
 
     if DoomTokens <= 3 then
-        DoomTokensText = "#Doom Tokens : " .. '<textcolor  color="#62A400"><b>' .. DoomTokens .. ending .. '</b></textcolor>' .. "\n"
+        DoomTokensText = "#Doom Tokens : " .. '<textcolor  color="#62A400"><b>' .. DoomTokens .. ending .. '</b></textcolor>'
     else
         if DoomTokens > 3 and DoomTokens <= 6 then
-            DoomTokensText = "#Doom Tokens : " .. '<textcolor  color="#CAC00C"><b>' .. DoomTokens .. ending .. '</b></textcolor>' .. "\n"
+            DoomTokensText = "#Doom Tokens : " .. '<textcolor  color="#CAC00C"><b>' .. DoomTokens .. ending .. '</b></textcolor>'
         else
-            DoomTokensText = "#Doom Tokens : " .. '<textcolor  color="#CA2C0C"><b>' .. DoomTokens .. ending .. '</b></textcolor>' .. "\n"
+            DoomTokensText = "#Doom Tokens : " .. '<textcolor  color="#CA2C0C"><b>' .. DoomTokens .. ending .. '</b></textcolor>' 
             if InnsmouthSet == true then
-                DoomTokensText =  DoomTokensText.. '<textcolor  color="#CA2C0C"><b> Check if Innsmouth is under Matrial Law</b></textcolor>\n'
+                DoomTokensText =  DoomTokensText.. "\n".. '<textcolor  color="#CA2C0C"><b> Check if Innsmouth is under Matrial Law</b></textcolor>\n'
             end
         end
     end
 
-    notebook =  notebook .. DoomTokensText
+    local rowDoomTokensText = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. DoomTokensText .."</Text>\n</Cell>\n</Row>"
+    --local TableEnd = "</TableLayout>"
+    --notebook =  notebook .. TableBegin .. rowDoomTokensText .. TableEnd
+    notebook =  notebook .. rowDoomTokensText
+ 
+    --notebook =  notebook .. DoomTokensText
 
     return notebook
 end
@@ -540,6 +640,7 @@ function formatNotebookMonstersInArkham()
             end
         end
     end
+    --local TableBegin = "<TableLayout \nid=\"MonstersInArkhamTable\" cellBackgroundColor=\"clear\">"
 
     if MonstersInArkham <= 1 then
         MonstersInArkhamText = "#Monsters in Arkham : " .. '<textcolor  color="#62A400"><b>' .. MonstersInArkham .. ending .. '</b></textcolor>'
@@ -553,7 +654,12 @@ function formatNotebookMonstersInArkham()
 
     -- MonstersInArkhamText = "#Monsters in Arkham : " .. '#808080' .. MonstersInArkham .. ending .. '#ffffff '
 
-    notebook =  notebook .. MonstersInArkhamText
+    local rowMonstersInArkham = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">".. MonstersInArkhamText .."</Text>\n</Cell>\n</Row>"
+    --local TableEnd = "</TableLayout>"
+    --notebook =  notebook .. TableBegin .. rowMonstersInArkham .. TableEnd
+    notebook =  notebook .. rowMonstersInArkham
+
+    --notebook =  notebook .. MonstersInArkhamText
 
     return notebook
 end
@@ -572,6 +678,7 @@ function CountMonstersInOutskirts()
     -- Zone.getObjects() returns {Object, ...}
 
     MonstersInOutskirts = 0
+    --local TableBegin = "<TableLayout \nid=\"MonstersInOutskirtsTable\" cellBackgroundColor=\"clear\">"
 
     if ObjectsOutskirtsScriptingZone ~= nil then
         for _, obj in pairs(ObjectsOutskirtsScriptingZone) do
@@ -581,15 +688,25 @@ function CountMonstersInOutskirts()
         end
     end
 
+    local MonstersInOutskirtsText = ''
+
     if MonstersInOutskirts == 0 then
-        notebook =  notebook .. "#Monsters in the Outskirts : " .. '<textcolor  color="#62A400"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
+        --notebook =  notebook .. "#Monsters in the Outskirts : " .. '<textcolor  color="#62A400"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
+        MonstersInOutskirtsText = "#Monsters in the Outskirts : " .. '<textcolor  color="#62A400"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'        
     else
         if MonstersInOutskirts >= 1 and MonstersInOutskirts <= 2 then
-            notebook =  notebook .. "#Monsters in the Outskirts : " .. '<textcolor  color="#CAC00C"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
+            --notebook =  notebook .. "#Monsters in the Outskirts : " .. '<textcolor  color="#CAC00C"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
+            MonstersInOutskirtsText = "#Monsters in the Outskirts : " .. '<textcolor  color="#CAC00C"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
         else
-            notebook =  notebook .. "#Monsters in the Outskirts : " .. '<textcolor  color="#CA2C0C"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
+            --notebook =  notebook .. "#Monsters in the Outskirts : " .. '<textcolor  color="#CA2C0C"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
+            MonstersInOutskirtsText = "#Monsters in the Outskirts : " .. '<textcolor  color="#CA2C0C"><b>' .. MonstersInOutskirts .. ending .. '</b></textcolor>'
         end
     end
+    local rowMonstersInOutskirts = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">"..MonstersInOutskirtsText .."</Text>\n</Cell>\n</Row>"
+    --local TableEnd = "</TableLayout>"
+    --notebook =  notebook .. TableBegin .. rowMonstersInOutskirts .. TableEnd
+    notebook =  notebook .. MonstersInOutskirtsText
+    --notebook =  notebook .. rowMonstersInOutskirts
     return notebook
 end
 
@@ -602,6 +719,8 @@ function formatNotebookGates()
     local notebook = ''
 
     GatesInArkham = 0
+
+    --local TableBegin = "<TableLayout \nid=\"GatesInArkhamTable\" cellBackgroundColor=\"clear\">"
 
     -- A total of 35 Zones + Sky
     for _, zoneId in pairs(ScriptingZonesTable) do
@@ -775,7 +894,12 @@ function formatNotebookGates()
         end
     end
 
-    notebook =  notebook .. GatesInArkhamText
+    local rowGatesInArkham = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">"..GatesInArkhamText .."</Text>\n</Cell>\n</Row>"
+    local TableEnd = "</TableLayout>"
+    --notebook =  notebook .. TableBegin .. rowGatesInArkham .. TableEnd
+    notebook =  notebook .. rowGatesInArkham
+
+    --notebook =  notebook .. GatesInArkhamText
 
     return notebook
 
@@ -790,6 +914,9 @@ function formatNotebookKingsportHorror()
     RiftProgressTokens1 = 0
     RiftProgressTokens2 = 0
     RiftProgressTokens3 = 0
+
+    --local TableBegin = "<TableLayout \nid=\"RiftProgressTable\" cellBackgroundColor=\"clear\">"
+
 
     local ScriptingZonesExpansions = getObjectFromGUID('70a568')
 
@@ -849,6 +976,8 @@ function formatNotebookKingsportHorror()
         end
     end
 
+    local rowRiftProgressTokens1 = "<Row class=\"DefRow\">\n<Cell>\n<Text>"..RiftProgressTokens1Text .."</Text>\n</Cell>\n</Row>"
+
     if RiftProgressTokens2 <= 1 then
         RiftProgressTokens2Text = "#Rift Progress 2 : " .. '<textcolor  color="#62A400"><b>' .. RiftProgressTokens2 .. ending .. '</b></textcolor>'
     else
@@ -858,6 +987,8 @@ function formatNotebookKingsportHorror()
             RiftProgressTokens2Text = "#Rift Progress 2 : " .. '<textcolor  color="#CA2C0C"><b>' .. RiftProgressTokens2 .. ending .. '</b></textcolor>'
         end
     end
+
+    local rowRiftProgressTokens2 = "<Row class=\"DefRow\">\n<Cell>\n<Text>"..RiftProgressTokens2Text .."</Text>\n</Cell>\n</Row>"
 
     if RiftProgressTokens3 <= 1 then
         RiftProgressTokens3Text = "#Rift Progress 3 : " .. '<textcolor  color="#62A400"><b>' .. RiftProgressTokens3 .. ending .. '</b></textcolor>'
@@ -869,8 +1000,13 @@ function formatNotebookKingsportHorror()
         end
     end
 
-    KHorrorText =  RiftProgressTokens1Text .. '\n'.. RiftProgressTokens2Text .. '\n'.. RiftProgressTokens3Text .. '\n'
-    notebook =  notebook .. KHorrorText
+    local rowRiftProgressTokens3 = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">"..RiftProgressTokens3Text .."</Text>\n</Cell>\n</Row>"
+    local TableEnd = "</TableLayout>"
+    --notebook =  notebook .. TableBegin .. rowRiftProgressTokens1 .. rowRiftProgressTokens2 .. rowRiftProgressTokens3 .. TableEnd
+    notebook =  notebook .. rowRiftProgressTokens1 .. rowRiftProgressTokens2 .. rowRiftProgressTokens3
+
+    --KHorrorText =  RiftProgressTokens1Text .. '\n'.. RiftProgressTokens2Text .. '\n'.. RiftProgressTokens3Text .. '\n'
+    --notebook =  notebook .. KHorrorText
 
     return notebook
 
@@ -910,6 +1046,7 @@ function createXML(notes, nrPlayers)
     -- </Panel>
 
     local count = 0
+    total = ''
 
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local PharaohSet = GlobalVariables.call('isPharaohSet')
@@ -971,32 +1108,40 @@ function createXML(notes, nrPlayers)
     local l3 = "<Panel class=\"TopBar\"  height=\"30\" width=\"350\" rectAlignment=\"UpperCenter\" color=\"Black\" outline=\"#00008B\"/>"
     local l4 = "<Button class=\"topButtons\" width=\"20\" height=\"20\" rectAlignment=\"UpperRight\" color=\"#eeeeee\"/>"
     local l5 = "<Text class=\"WindowTitle\" text=\"Arkham Status\" fontSize=\"18\" height=\"20\" fontStyle=\"Bold\" rectAlignment=\"UpperCenter\" color=\"#FFFFFF\" />"
-    local l6 = "<Text class=\"WindowText\" text=\"Loading...\" fontSize=\"10\" fontStyle=\"Bold\" rectAlignment=\"UpperLeft\" color=\"#FFFFFF\"/>"
+    local l6 = "<Text class=\"WindowText\" text=\"Loading...\" fontSize=\"10\" fontStyle=\"Bold\" color=\"#FFFFFF\"/>"
+    local l61 = "<Text class=\"TextTest\" fontSize=\"14\" fontStyle=\"Bold\" color=\"#FFFFFF\"/>"
+    local l62 = "<Row class=\"DefRow\" height=\"14\" fontStyle=\"Bold\" color=\"#FFFFFF\" padding = \"1 1 1 1\" />" 
 
     local l7 = "</Defaults>"
 
     local l9 = "<Panel class=\"Window\" id=\"Window\">"
-    local l10 = "<Panel class=\"TopBar\" id=\"TopBar\"/>"
+    local l10 = "<Panel class=\"TopBar\" id=\"TopBar\">"
     local l11 = "<Text id=\"WindowTitle\" class=\"WindowTitle\" offsetXY=\"0 -5\"/>"
     local l12 = "<Button id=\"minimizeButton\" class=\"topButtons\" textColor=\"#000000\" text=\"_\" offsetXY=\"-5 -5\" onClick=\"minimize\"/>"
 
-    local l13 = "<Panel class=\"WindowText\" id=\"Lowerwindow\">"
+    --local l13 = "<Panel class=\"WindowText\" id=\"Lowerwindow\">"
+    local l13 = "<Panel class=\"WindowText\" id=\"Lowerwindow\">\n<TableLayout id=\"ArkhamWindowTable\" columnWidths=\"auto-size\" cellBackgroundColor=\"clear\" cellSpacing=\"1\">" 
 
-    local l14 = "</Panel>"
+    --local l14 = "</Panel>"
+    local l14 = "\n</TableLayout>\n</Panel>"
 
-    local l15 = "<Text color=\"#FFFFFF\" fontStyle=\"Bold\">" .. notes .. "</Text>"
+    --local l15 = "<Text color=\"#FFFFFF\" fontStyle=\"Bold\">" .. notes .. "</Text>"
+    local l15 = notes
 
     local l16 = "</Panel>"
 
     -- local total = l1..l2..l3..l4..l5..l6..l7..l9..l10..l11..l12..l13..l14..l15..l16
-    local total = l1..l2..l3..l4..l5..l6..l7..l9..l10..l11..l12..l13..l14..l15..l16
-
-
+    --local total = l1..l2..l3..l4..l5..l6..l7..l9..l10..l11..l12..l13..l14..l15..l16
+    local total = l1..l2..l3..l4..l5..l6..l61..l7..l9..l10..l11..l12..l16..l13..l15..l14..l16
+  
+    log(total)
+    
     Global.UI.setXml(total)
+    --Global.UI.setXml(total)
 
-    if minimized == true then
+--[[     if minimized == true then
         Global.call("minimize")
-    end
+    end --]]
 
 end
 

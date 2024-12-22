@@ -384,24 +384,23 @@ local Dunwich_Unstable_Solo = {
 }
 
 local Player_Starting_Position = {
-    ['Ma\'s Boarding House'] = {16.83, 1.25, 2.69},
-    ['Arkham Asylum'] = {-10.75, 1.25, -5.34},
-    ['South Church'] = {21.68, 1.25, 1.18},
-    ['Administration'] = {13.13, 1.25, -13.48},
-    ['River Docks'] = {4.13, 1.25, -15.68},
-    ['Ye Olde Magick Shoppe'] = {22.00, 1.25, -12.86},
-    ['Curiositie Shoppe'] = {-4.29, 1.25, -15.67},
-    ['Train Station'] = {-11.49, 1.25, -13.27},
-    ['St. Mary\'s Hospital'] = {17.77, 1.25, -15.69},
-    ['Police Station'] = {-2.73, 1.25, 2.00},
-    ['Bank of Arkham'] = {-10.93, 1.25, -9.33},
-    ['Velma\'s Diner'] = {-7.27, 1.25, 2.63},
-    ['Newspaper'] = {-8.29, 1.25, -15.56},
-    ['Library'] = {11.48, 1.25, -9.85},
-    ['General Store'] = {5.44, 1.25, -1.84},
-    ['Administration'] = {13.13, 1.25, -13.48},
-    ['Science Building'] = {8.79, 1.30, -15.66},
-    ['The Dreamlands'] = {1.66, 1.34, 7.94}
+    ['Ma\'s Boarding House'] = {22.12, 0.73, 0.46},
+    ['Arkham Asylum'] = {-10.23, 0.78, -9.80},
+    ['South Church'] = {27.78, 0.73, -1.49},
+    ['Administration'] = {17.73, 0.73, -20.19},
+    ['River Docks'] = {4.13, 1.05, -15.68},
+    ['Ye Olde Magick Shoppe'] = {28.11, 0.72, -19.44},
+    ['Curiositie Shoppe'] = {28.11, 0.72, -19.44},
+    ['Train Station'] = {-11.18, 0.77, -19.92},
+    ['St. Mary\'s Hospital'] = {23.14, 0.73, -23.02},
+    ['Police Station'] = {-0.87, 0.77, -0.44},
+    ['Bank of Arkham'] = {-10.46, 0.78, -14.89},
+    ['Velma\'s Diner'] = {-6.16, 0.77, 0.37},
+    ['Newspaper'] = {-7.36, 0.77, -22.84},
+    ['Library'] = {15.81, 0.74, -15.60},
+    ['General Store'] = {8.74, 0.75, -5.36},
+    ['Science Building'] = {12.62, 0.74, -22.99},
+    ['The Dreamlands'] = {3.07, 0.76, 6.93}
 }
 
 

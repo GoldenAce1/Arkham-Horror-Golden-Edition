@@ -97,10 +97,6 @@ local locations_Details = {
 function getLocationDetails(locationArray)
     location = locationArray[1]
     if locations_Details[location] ~= nil then
-    --    log(locations_Details[location][1])
-    --    log(locations_Details[location][2])
-    --    log(locations_Details[location][3])
-    --    log(locations_Details[location][4])
         return locations_Details[location] 
     end
     --log("NOT FOUND! " .. location)

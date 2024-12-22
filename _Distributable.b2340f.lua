@@ -1,4 +1,6 @@
-local setupVariablesId = '2a8dee'
+--local setupVariablesId = '2a8dee'
+local GlobalVariablesId = '7fc89f'
+
 local InnsmouthVariablesId = '5c39a4'
 local DunwichVariablesId = '5932f9'
 local KingsportVariablesId = '00ac75'
@@ -66,62 +68,63 @@ end
 
 function PerformSpecialDiscard(obj)
 
-    local setupVariables = getObjectFromGUID(setupVariablesId)
+    --local GlobalVariables = getObjectFromGUID(setupVariablesId)
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
     local ObjName = obj.getName()
 
     if ObjName == "Rail Pass" then
-        local railPassPosition = setupVariables.call('getBoardRailPassDiscard')
+        local railPassPosition = GlobalVariables.call('getBoardRailPassDiscard')
         obj.setPosition({railPassPosition[1], railPassPosition[2] + 3, railPassPosition[3]})
         obj.setRotation(specialRotation)
     end
 
     if ObjName == "Sheldon Gang Membership" then
-        local SheldonGangPosition = setupVariables.call('getBoardSheldonDiscard')
+        local SheldonGangPosition = GlobalVariables.call('getBoardSheldonDiscard')
         obj.setPosition({SheldonGangPosition[1], SheldonGangPosition[2] + 3, SheldonGangPosition[3]})
         obj.setRotation(specialRotation)
     end
 
     if ObjName == "Captain of the White Ship"  or ObjName == "The White Ship" then
-        local CaptainDiscardPosition = setupVariables.call('getBoardCaptainDiscard')
+        local CaptainDiscardPosition = GlobalVariables.call('getBoardCaptainDiscard')
         obj.setPosition({CaptainDiscardPosition[1], CaptainDiscardPosition[2] + 3, CaptainDiscardPosition[3]})
         obj.setRotation(specialRotation)
     end
     if ObjName == "Changed"  or ObjName == "The Great Seal" then
-        local ChangedDiscardPosition = setupVariables.call('getBoardChangedDiscard')
+        local ChangedDiscardPosition = GlobalVariables.call('getBoardChangedDiscard')
         obj.setPosition({ChangedDiscardPosition[1], ChangedDiscardPosition[2] + 3, ChangedDiscardPosition[3]})
         obj.setRotation(specialRotation)
     end
     if ObjName == "Blessing/Curse" then
-        local BlessCurseDiscardPosition = setupVariables.call('getBoardBlessCurseDiscard')
+        local BlessCurseDiscardPosition = GlobalVariables.call('getBoardBlessCurseDiscard')
         obj.setPosition({BlessCurseDiscardPosition[1], BlessCurseDiscardPosition[2] + 3, BlessCurseDiscardPosition[3]})
         obj.setRotation(specialRotation)
     end
 
     if ObjName == "Patrol Wagon" or ObjName == "Deputy of Arkham" or ObjName == "Deputy's Revolver" then
-        local DeputyDiscardPosition = setupVariables.call('getBoardDeputyDiscard')
+        local DeputyDiscardPosition = GlobalVariables.call('getBoardDeputyDiscard')
         obj.setPosition({DeputyDiscardPosition[1], DeputyDiscardPosition[2] + 3, DeputyDiscardPosition[3]})
         obj.setRotation(specialRotation)
     end
 
     if ObjName == "Bank Loan" then
-        local BankLoanDiscardPosition = setupVariables.call('getBoardBankLoanDiscard')
+        local BankLoanDiscardPosition = GlobalVariables.call('getBoardBankLoanDiscard')
         obj.setPosition({BankLoanDiscardPosition[1], BankLoanDiscardPosition[2] + 3, BankLoanDiscardPosition[3]})
         obj.setRotation(specialRotation)
     end
     if ObjName == "Silver Twilight Lodge Membership" then
-        local SilverTwilightLodgeDiscardPosition = setupVariables.call('getBoardSilverTwilightLodgeDiscard')
+        local SilverTwilightLodgeDiscardPosition = GlobalVariables.call('getBoardSilverTwilightLodgeDiscard')
         obj.setPosition({SilverTwilightLodgeDiscardPosition[1], SilverTwilightLodgeDiscardPosition[2] + 3, SilverTwilightLodgeDiscardPosition[3]})
         obj.setRotation(specialRotation)
     end
     if ObjName == "Retainer" then
-        local RetainerDiscardPosition = setupVariables.call('getBoardRetainerDiscard')
+        local RetainerDiscardPosition = GlobalVariables.call('getBoardRetainerDiscard')
         obj.setPosition({RetainerDiscardPosition[1], RetainerDiscardPosition[2] + 3, RetainerDiscardPosition[3]})
         obj.setRotation(specialRotation)
     end
 
     if ObjName == "\"One of the Thousand\" Cult Membership" then
-        local GoatMembershipDiscardPosition = setupVariables.call('getGoatMembershipDiscard')
+        local GoatMembershipDiscardPosition = GlobalVariables.call('getGoatMembershipDiscard')
         obj.setPosition({GoatMembershipDiscardPosition[1], GoatMembershipDiscardPosition[2] + 3, GoatMembershipDiscardPosition[3]})
         obj.setRotation({0,90,0})
     end
@@ -129,62 +132,62 @@ end
 
 -- Tee hee... They Broke up!
 function PerformRelationshipDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local RelationshipDiscardPosition = setupVariables.call('getBoardRelationshipDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local RelationshipDiscardPosition = GlobalVariables.call('getBoardRelationshipDiscard')
     obj.setPosition({RelationshipDiscardPosition[1], RelationshipDiscardPosition[2] + 3, RelationshipDiscardPosition[3]})
     obj.setRotation({0,90,0})
 end
 
 function PerformMagicalEffectDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local MagicalEffectDiscardPosition = setupVariables.call('getBoardMagicalEffectDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local MagicalEffectDiscardPosition = GlobalVariables.call('getBoardMagicalEffectDiscard')
     obj.setPosition({MagicalEffectDiscardPosition[1], MagicalEffectDiscardPosition[2] + 3, MagicalEffectDiscardPosition[3]})
     obj.setRotation(specialRotation)
     obj.setRotation({0,0,0})
 end
 
 function PerformDetrimentsDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local DetrimentsDiscardPosition = setupVariables.call('getBoardDetrimentsDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local DetrimentsDiscardPosition = GlobalVariables.call('getBoardDetrimentsDiscard')
     obj.setPosition({DetrimentsDiscardPosition[1], DetrimentsDiscardPosition[2] + 3, DetrimentsDiscardPosition[3]})
     obj.setRotation({0,90,0})
 end
 
 function PerformBenefitsDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local BenefitsDiscardPosition = setupVariables.call('getBoardBenefitsDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local BenefitsDiscardPosition = GlobalVariables.call('getBoardBenefitsDiscard')
     obj.setPosition({BenefitsDiscardPosition[1], BenefitsDiscardPosition[2] + 3, BenefitsDiscardPosition[3]})
     obj.setRotation({0,90,0})
 end
 
 function PerformCorruptionDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local CorruptionDiscardPosition = setupVariables.call('getBoardCorruptionDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local CorruptionDiscardPosition = GlobalVariables.call('getBoardCorruptionDiscard')
     obj.setPosition({CorruptionDiscardPosition[1], CorruptionDiscardPosition[2] + 3, CorruptionDiscardPosition[3]})
     obj.setRotation({0,90,180})
 end
 
 function PerformExhibitItemsDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local ExhibitItemsDiscardPosition = setupVariables.call('getBoardExhibitItemsDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local ExhibitItemsDiscardPosition = GlobalVariables.call('getBoardExhibitItemsDiscard')
     obj.setPosition({ExhibitItemsDiscardPosition[1], ExhibitItemsDiscardPosition[2] + 0.1, ExhibitItemsDiscardPosition[3]})
     obj.setRotation({0,90,180})
-    local PharaohVariables = getObjectFromGUID(PharaohVariablesId)
-    local Pharaoh_Exhibit_Item_Deck_id = PharaohVariables.call("getPharaohExhibitItemDeckId")
+    --local PharaohVariables = getObjectFromGUID(PharaohVariablesId)
+    local Pharaoh_Exhibit_Item_Deck_id = GlobalVariables.call("getPharaohExhibitItemDeckId")
     local Pharaoh_Exhibit_Item_Deck = getObjectFromGUID(Pharaoh_Exhibit_Item_Deck_id)
     Pharaoh_Exhibit_Item_Deck.putObject(obj)
 end
 
 function PerformCommonItemsDiscard(obj)
 
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local CommonItemsDiscardPosition = setupVariables.call('getBoardCommonItemDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local CommonItemsDiscardPosition = GlobalVariables.call('getBoardCommonItemDiscard')
     obj.setPosition({CommonItemsDiscardPosition[1], CommonItemsDiscardPosition[2] + 0.1, CommonItemsDiscardPosition[3]})
     obj.setRotation({0,90,180})
 
     function CommonItemsDiscardcoinside()
         yieldWhileObjectsAreMoving({obj})
-        local CommonItemsDeckId = setupVariables.call('getBoardCommondeckId')
+        local CommonItemsDeckId = GlobalVariables.call('getBoardCommondeckId')
         local CommonItemsDeck = getObjectFromGUID(CommonItemsDeckId)
         CommonItemsDeck.putObject(obj)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -194,14 +197,14 @@ function PerformCommonItemsDiscard(obj)
 end
 
 function PerformUniqueItemsDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local UniqueItemsDiscardPosition = setupVariables.call('getBoardUniqueItemDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local UniqueItemsDiscardPosition = GlobalVariables.call('getBoardUniqueItemDiscard')
     obj.setPosition({UniqueItemsDiscardPosition[1], UniqueItemsDiscardPosition[2] + 0.1, UniqueItemsDiscardPosition[3]})
     obj.setRotation({0,90,180})
 
     function UniqueItemsDiscardcoinside()
         yieldWhileObjectsAreMoving({obj})
-        local UniqueItemsDeckId = setupVariables.call('getBoardUniquedeckId')
+        local UniqueItemsDeckId = GlobalVariables.call('getBoardUniquedeckId')
         local UniqueItemsDeck = getObjectFromGUID(UniqueItemsDeckId)
         UniqueItemsDeck.putObject(obj)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -211,14 +214,14 @@ function PerformUniqueItemsDiscard(obj)
 end
 
 function PerformSpellDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local SpellDiscardPosition = setupVariables.call('getBoardSpellDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local SpellDiscardPosition = GlobalVariables.call('getBoardSpellDiscard')
     obj.setPosition({SpellDiscardPosition[1], SpellDiscardPosition[2] + 0.1, SpellDiscardPosition[3]})
     obj.setRotation({0,90,180})
 
     function SpellDiscardcoinside()
         yieldWhileObjectsAreMoving({obj})
-        local SpellDeckId = setupVariables.call('getBoardSpellsdeckId')
+        local SpellDeckId = GlobalVariables.call('getBoardSpellsdeckId')
         local SpellDeck = getObjectFromGUID(SpellDeckId)
         SpellDeck.putObject(obj)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -228,14 +231,14 @@ function PerformSpellDiscard(obj)
 end
 
 function PerformSkillDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local SkillDiscardPosition = setupVariables.call('getBoardSkillDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local SkillDiscardPosition = GlobalVariables.call('getBoardSkillDiscard')
     obj.setPosition({SkillDiscardPosition[1], SkillDiscardPosition[2] + 0.1, SkillDiscardPosition[3]})
     obj.setRotation({0,90,180})
 
     function SkillDiscardcoinside()
         yieldWhileObjectsAreMoving({obj})
-        local SkillsDeckId = setupVariables.call('getBoardSkillsdeckId')
+        local SkillsDeckId = GlobalVariables.call('getBoardSkillsdeckId')
         local SkillsDeck = getObjectFromGUID(SkillsDeckId)
         SkillsDeck.putObject(obj)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -245,14 +248,14 @@ function PerformSkillDiscard(obj)
 end
 
 function PerformAllyDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local AllyDiscardPosition = setupVariables.call('getBoardAllyDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local AllyDiscardPosition = GlobalVariables.call('getBoardAllyDiscard')
     obj.setPosition({AllyDiscardPosition[1], AllyDiscardPosition[2] + 0.1, AllyDiscardPosition[3]})
     obj.setRotation({0,90,180})
 
     function AllyDiscardcoinside()
         yieldWhileObjectsAreMoving({obj})
-        local AlliesDeckId = setupVariables.call('getBoardAlliesdeckId')
+        local AlliesDeckId = GlobalVariables.call('getBoardAlliesdeckId')
         local AlliesDeck = getObjectFromGUID(AlliesDeckId)
         AlliesDeck.putObject(obj)
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -262,24 +265,24 @@ function PerformAllyDiscard(obj)
 end
 
 function PerformInjuryDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local InjuryDiscardPosition = setupVariables.call('getBoardInjuryDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local InjuryDiscardPosition = GlobalVariables.call('getBoardInjuryDiscard')
     obj.setPosition({InjuryDiscardPosition[1], InjuryDiscardPosition[2] + 3, InjuryDiscardPosition[3]})
     obj.setRotation({0,90,0})
 end
 
 function PerformMadnessDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local MadnessDiscardPosition = setupVariables.call('getBoardMadnessDiscard')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local MadnessDiscardPosition = GlobalVariables.call('getBoardMadnessDiscard')
     obj.setPosition({MadnessDiscardPosition[1], MadnessDiscardPosition[2] + 3, MadnessDiscardPosition[3]})
     obj.setRotation({0,0,0})
 end
 
 function PerformMonsterDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
     local MonsterBag = ''
-    local MonsterBagId = setupVariables.call('getBoardMonsterBagId')
+    local MonsterBagId = GlobalVariables.call('getBoardMonsterBagId')
     local MonsterBag = getObjectFromGUID(MonsterBagId)
 
     function MonsterBagcoinside()
@@ -292,21 +295,22 @@ function PerformMonsterDiscard(obj)
 end
 
 function PerformGateDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
-    local ControlPanelVariables = getObjectFromGUID('bf1ea5')
-    LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet')
+--[[     local ControlPanelVariables = getObjectFromGUID('bf1ea5')
+    LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet') --]]
+    LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
 
     local Board_Gate_Bag = ''
 
-    if LurkerGateSet == false then
-        local Board_Gate_Bag_id = setupVariables.call('getBoardGateBagId')
+--[[     if LurkerGateSet == false then
+        local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
         Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-    else
+    else --]]
         local LurkerVariables = getObjectFromGUID('edd1ef')
         local Board_Gate_Bag_id = LurkerVariables.call('getLurkerGateMarkerBagId')
         Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-    end
+--[[     end --]]
 
     function GateBagcoinside()
         Board_Gate_Bag.putObject(obj)
@@ -318,15 +322,15 @@ function PerformGateDiscard(obj)
 end
 
 function PerformGateDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local GateCardDiscardPosition = setupVariables.call('getBoardGateDiscardPosition')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local GateCardDiscardPosition = GlobalVariables.call('getBoardGateDiscardPosition')
 
     obj.setPosition({GateCardDiscardPosition[1], 3, GateCardDiscardPosition[3]})
 end
 
 function PerformSouthsideDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local SouthsideDeckId = setupVariables.call('getBoardSouthsidedeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local SouthsideDeckId = GlobalVariables.call('getBoardSouthsidedeckId')
     local SouthsideDeck = getObjectFromGUID(SouthsideDeckId)
 
     function Southsidecoinside()
@@ -340,8 +344,8 @@ function PerformSouthsideDeckDiscard(obj)
 end
 
 function PerformUptownDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local UptownDeckId = setupVariables.call('getBoardUptowndeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local UptownDeckId = GlobalVariables.call('getBoardUptowndeckId')
     local UptownDeck = getObjectFromGUID(UptownDeckId)
 
     function FrenchHillcoinside()
@@ -354,8 +358,8 @@ function PerformUptownDeckDiscard(obj)
 end
 
 function PerformFrenchHillDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local FrenchHillDeckId = setupVariables.call('getBoardFrenchdeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local FrenchHillDeckId = GlobalVariables.call('getBoardFrenchdeckId')
     local FrenchHillDeck = getObjectFromGUID(FrenchHillDeckId)
 
     function FrenchHillcoinside()
@@ -368,8 +372,8 @@ function PerformFrenchHillDeckDiscard(obj)
 end
 
 function PerformMiskatonicUniversityDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local MiskatonicUniversityDeckId = setupVariables.call('getBoardMiskatonicdeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local MiskatonicUniversityDeckId = GlobalVariables.call('getBoardMiskatonicdeckId')
     local MiskatonicUniversityDeck = getObjectFromGUID(MiskatonicUniversityDeckId)
 
     function MiskatonicUniversitycoinside()
@@ -382,8 +386,8 @@ function PerformMiskatonicUniversityDeckDiscard(obj)
 end
 
 function PerformRivertownDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local RivertownDeckId = setupVariables.call('getBoardRivertowndeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local RivertownDeckId = GlobalVariables.call('getBoardRivertowndeckId')
     local RivertownDeck = getObjectFromGUID(RivertownDeckId)
 
     function Rivertowncoinside()
@@ -396,8 +400,8 @@ function PerformRivertownDeckDiscard(obj)
 end
 
 function PerformMerchantDistrictDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local MerchantDistrictDeckId = setupVariables.call('getBoardMerchantdeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local MerchantDistrictDeckId = GlobalVariables.call('getBoardMerchantdeckId')
     local MerchantDistrictDeck = getObjectFromGUID(MerchantDistrictDeckId)
 
     function MerchantDistrictcoinside()
@@ -410,8 +414,8 @@ function PerformMerchantDistrictDeckDiscard(obj)
 end
 
 function PerformEasttownDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local EasttownDeckId = setupVariables.call('getBoardEasttowndeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local EasttownDeckId = GlobalVariables.call('getBoardEasttowndeckId')
     local EasttownDeck = getObjectFromGUID(EasttownDeckId)
 
     function Easttowncoinside()
@@ -424,8 +428,8 @@ function PerformEasttownDeckDiscard(obj)
 end
 
 function PerformDowntownDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local DowntownDeckId = setupVariables.call('getBoardDowntowndeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local DowntownDeckId = GlobalVariables.call('getBoardDowntowndeckId')
     local DowntownDeck = getObjectFromGUID(DowntownDeckId)
 
     function Downtowncoinside()
@@ -438,8 +442,8 @@ function PerformDowntownDeckDiscard(obj)
 end
 
 function PerformNorthsideDeckDiscard(obj)
-    local setupVariables = getObjectFromGUID(setupVariablesId)
-    local NorthsideDeckId = setupVariables.call('getBoardNorthsidedeckId')
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local NorthsideDeckId = GlobalVariables.call('getBoardNorthsidedeckId')
     local NorthsideDeck = getObjectFromGUID(NorthsideDeckId)
 
     function Northsidecoinside()

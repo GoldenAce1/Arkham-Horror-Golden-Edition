@@ -1,67 +1,389 @@
-<!-- <Defaults>
-    <Button class="global" color="rgba(0, 0, 0, 0.95)" textColor="rgb(1, 1, 1)" fontSize="16"
-    visibility="White|Red|Green|Blue"/>
-  <Text fontSize="16" color="rgb(1, 1, 1)" flexibleWidth="1"/>
-  <Image preserveAspect="true"/>
-</Defaults>
-
 <Defaults>
-    <Text class="luckPlayerHead" fontSize="20" fontStyle="Bold"/>
-  <Text class="luckPlayerBody" fontSize="18" alignment="MiddleCenter"/>
-  <Text class="luckAnnotation" fontSize="18" alignment="MiddleLeft"/>
-  <Text class="luckTypeHeader" fontSize="30" alignment="MiddleLeft"/>
-  <Row class="luck" preferredHeight="40" />
-  <Row class="luckIndent" preferredHeight="25" />
-  <Row class="luckTypeHeader" preferredHeight="60" />
-</Defaults>
-
-<HorizontalLayout
-  height="40"
-  width="280"
-  rectAlignment="UpperRight"
-  offsetXY="0 -160"
-  padding="5 3 5 5"
-
-  spacing="5"
-  color="clear"
-  >
-  <Button id="luckShow"
-    class="global"
- 
- onClick="minimize"
-    text="Statistics &#x25BC;"
-    >
-  </Button>
-</HorizontalLayout> -->
-
-<!--    onClick="86377f/onLuckClick" -->
-<!-- onClick="218b75/getPlacements" -->
-
-
-<Defaults>
-  <Panel class="Window" width="385" height="300" rectAlignment="LowerRight" returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696940" outline="#404040"/>
-  <Panel class="TopBar"  height="30" width="385" rectAlignment="UpperCenter" color="Black" outline="#00008B"/>
-  <Button class="topButtons" width="20" height="20" rectAlignment="UpperRight" color="#eeeeee"/>
-  <Text class="WindowTitle" text="Arkham Status" fontSize="18" height="20" fontStyle="Bold" rectAlignment="UpperCenter" color="#FFFFFF" />
-  <Text class="WindowText" text="Perform Setup to Refresh" fontSize="18" fontStyle="Bold" rectAlignment="UpperLeft" color="#FFFFFF"/>
+  <Panel class="Window" height="512" width="415" rectAlignment="LowerRight" returnToOriginalPositionWhenReleased="false" allowDragging="true" color="#69696940" outline="#404040"/>
+  <Panel class="TopBar" height="30" width="415" rectAlignment="UpperCenter" color="Black" outline="#00008B"/>
+  <Button class="topButtons" height="20" width="20" rectAlignment="UpperRight" color="#eeeeee"/>
+  <Text class="WindowTitle" text="Arkham Status" fontSize="18" height="20" fontStyle="Bold" rectAlignment="UpperCenter" color="#FFFFFF"/>
+  <Text class="WindowText" text="Perform Setup to Refresh" fontSize="16" fontStyle="Bold" rectAlignment="UpperLeft" color="#FFFFFF" resizeTextForBestFit="true"/>
+  <Text class="OtherWorld" text="O" active="true" fontSize="14" fontStyle="Normal" alignment="MiddleRight" color="#69696940"/>
+  <Text class="Place" text="None" active="true" fontSize="14" alignment="MiddleLeft" color="#69696940"/>
+  <Text class="Investigator" text="None" active="true" fontSize="14" alignment="MiddleCenter" color="Black"/>
+  <Text class="Counter" text="0" active="true" fontSize="14" fontStyle="Bold" alignment="MiddleCenter" color="#346520"/>
+  <Text class="AWPlace" text="None" active="true" fontSize="14" fontStyle="Bold" alignment="Center" color="#69696940"/>
 
 </Defaults>
 
 <Panel class="Window" id="Window">
   <Panel class="TopBar" id="TopBar"/>
-  <Text id="WindowTitle"
-    class="WindowTitle"
-    offsetXY="0 -5"/>
-  <Button id="minimizeButton"
-    class="topButtons"
-    textColor="#000000"
-    text="&#x25BC;"
-    offsetXY="-5 -5"
-    onClick="minimize"/>
+    <Text id="WindowTitle" class="WindowTitle"/>
+    <Button id="minimizeButton" class="topButtons" textColor="#000000" text="_" offsetXY="0 -5" onClick="minimize"/>
 
+  <TableLayout width="415" height="482" rectAlignment="LowerLeft" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)" >
+    <Row width="415" height="482">
+      <Cell>
+        <VerticalScrollView class="scrollView" color="rgba(69,69,69,0.40)" width="415" height="482" verticalScrollbarWidth="12">
 
-    <Panel class="WindowText" id="Lowerwindow">
-        <Text class="WindowText" id="ArkhamStatus"/>
-    </Panel>
+          <!-- Inside the Scroll -->
+          <TableLayout cellPadding="2" padding="2" cellSpacing="2" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)" autoCalculateHeight="1">
 
+            <!-- Phase -->
+            <Row preferredHeight="20">
+              <Cell>
+                <Text id="CurrentPhase" alignment="MiddleCenter">
+                  <b>Current Phase:</b> Mythos
+                </Text>
+              </Cell>
+            </Row>
+
+            <!-- # Active investigators -->
+            <Row preferredHeight="38" rectAlignment="MiddleCenter">
+              <Cell rectAlignment="MiddleCenter">
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
+                  <Row preferredHeight="32">
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text>
+                        <b># Active Investigators :</b>
+                      </Text>
+                    </Cell>
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text alignment="MiddleCenter" id="NrActiveInvestigators">
+                  0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+
+            <!-- Investigators -->
+            <Row preferredHeight="20">
+              <Cell dontUseTableCellBackground="1">
+                <Text alignment="MiddleCenter">
+                  <b>Investigators</b>
+                </Text>
+              </Cell>
+            </Row>
+            <Row preferredHeight="140">
+              <Cell dontUseTableCellBackground="1">
+                <VerticalScrollView id= "PlayerTable" color="#69696940" width="450" verticalScrollbarWidth="10">
+                  <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)" columnWidths="auto auto" autoCalculateHeight="true">
+                    <Row preferredHeight="20" id="AddInvestigator1" visibility="Black">
+                      <Cell>
+                        <Text class="Investigator" id="Investigator1"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator1Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv1"/>
+                        <Text class="Otherworld" id="OWColor2Inv1"/>
+                        <Text class="Otherworld" id="OWColor3Inv1"/>
+                        <Text class="Otherworld" id="OWColor4Inv1"/>
+                      </Cell>
+                    </Row>
+                    <Row preferredHeight="20" id="AddInvestigator2"  visibility="Black">
+                      <Cell>
+                        <Text class="Investigator" id="Investigator2"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator2Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv2"/>
+                        <Text class="Otherworld" id="OWColor2Inv2"/>
+                        <Text class="Otherworld" id="OWColor3Inv2"/>
+                        <Text class="Otherworld" id="OWColor4Inv2"/>
+                      </Cell>
+                    </Row>
+                    <Row preferredHeight="20" id="AddInvestigator3"  visibility="Black">
+                      <Cell>
+                        <Text class="Investigator" id="Investigator3"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator3Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv3"/>
+                        <Text class="Otherworld" id="OWColor2Inv3"/>
+                        <Text class="Otherworld" id="OWColor3Inv3"/>
+                        <Text class="Otherworld" id="OWColor4Inv3"/>
+                      </Cell>
+                    </Row>
+                    <Row preferredHeight="20" id="AddInvestigator4"  visibility="Black">
+                      <Cell>
+                        <Text class="Investigator" id="Investigator4"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator4Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv4"/>
+                        <Text class="Otherworld" id="OWColor2Inv4"/>
+                        <Text class="Otherworld" id="OWColor3Inv4"/>
+                        <Text class="Otherworld" id="OWColor4Inv4"/>
+                      </Cell>
+                    </Row>
+                    <Row preferredHeight="20" id="AddInvestigator5"  visibility="Black">
+                      <Cell>
+                        <Text class="Investigator" id="Investigator5"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator5Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv5"/>
+                        <Text class="Otherworld" id="OWColor2Inv5"/>
+                        <Text class="Otherworld" id="OWColor3Inv5"/>
+                        <Text class="Otherworld" id="OWColor4Inv5"/>
+                      </Cell>
+                    </Row>
+                    <Row preferredHeight="20" id="AddInvestigator6"  visibility="Black">
+                      <Cell>
+                        <Text class="Investigator" id="Investigator6"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator6Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv6"/>
+                        <Text class="Otherworld" id="OWColor2Inv6"/>
+                        <Text class="Otherworld" id="OWColor3Inv6"/>
+                        <Text class="Otherworld" id="OWColor4Inv6"/>
+                      </Cell>
+                    </Row>
+                    <Row preferredHeight="20" id="AddInvestigator7"  visibility="Black">
+                     <Cell>
+                        <Text class="Investigator" id="Investigator7"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator7Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv7"/>
+                        <Text class="Otherworld" id="OWColor2Inv7"/>
+                        <Text class="Otherworld" id="OWColor3Inv7"/>
+                        <Text class="Otherworld" id="OWColor4Inv7"/>
+                      </Cell>
+                    </Row>
+                    <Row preferredHeight="20" id="AddInvestigator8"  visibility="Black">
+                      <Cell>
+                        <Text class="Investigator" id="Investigator8"/>
+                      </Cell>
+                      <Cell>
+                        <Text class="Place" id="Investigator8Place"/>
+                        <Text class="Otherworld" id="OWColor1Inv8"/>
+                        <Text class="Otherworld" id="OWColor2Inv8"/>
+                        <Text class="Otherworld" id="OWColor3Inv8"/>
+                        <Text class="Otherworld" id="OWColor4Inv8"/>
+                      </Cell>
+                    </Row>
+                  </TableLayout>
+                </VerticalScrollView>
+              </Cell>
+            </Row>
+
+            <!-- Doom Tokens -->
+            <Row preferredHeight="38" rectAlignment="MiddleCenter">
+              <Cell rectAlignment="MiddleCenter">
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)" >
+                  <Row preferredHeight="32">
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text id="DoomTokensCounter">
+                        <b># Doom Tokens :</b>
+                      </Text>
+                    </Cell>
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text class="Counter" id="DoomTokens">
+                  0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Monsters in Arkham -->
+            <Row preferredHeight="38" rectAlignment="MiddleCenter">
+              <Cell rectAlignment="MiddleCenter">
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
+                  <Row preferredHeight="32">
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text id="MonsterTokensCounter">
+                        <b># Monsters in Arkham :</b>
+                      </Text>
+                    </Cell>
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text class="Counter" id="MonstersinArkham">
+                  0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Monsters in Outskirts -->
+            <Row preferredHeight="38" rectAlignment="MiddleCenter">
+              <Cell rectAlignment="MiddleCenter">
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
+                  <Row preferredHeight="32">
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text id="MonstersOutskirtsCounter">
+                        <b># Monsters in Outskirts :</b>
+                      </Text>
+                    </Cell>
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text class="Counter" id="MonstersinOutskirts">
+                  0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Gates In Arkham -->
+            <Row preferredHeight="38" rectAlignment="MiddleCenter">
+              <Cell rectAlignment="MiddleCenter">
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
+                  <Row preferredHeight="32">
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text id="GatesCounter">
+                        <b># Gates in Arkham :</b>
+                      </Text>
+                    </Cell>
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text class="Counter" id="GatesInArkham">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Terror Level -->
+            <Row preferredHeight="38" rectAlignment="MiddleCenter">
+              <Cell rectAlignment="MiddleCenter">
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)" >
+                  <Row preferredHeight="32">
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text id="TerrorCounter">
+                        <b># Terror Level :</b>
+                      </Text>
+                    </Cell>
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text class="Counter" id="TerrorLevel">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Ancient Whispers -->
+            <Row preferredHeight="20" id="AncientWhispers" visibility="Black">
+              <Cell>
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)"  columnWidths="auto auto" autoCalculateHeight="true">
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="AncientWhispers1" color="#BD7711">
+                        <b>Ancient Whispers</b> is in</Text>
+                    </Cell>
+                    <Cell>
+                      <Text class="AWPlace" id="AncientWhispers1Place">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Feds Raid Innsmouth Clues -->
+            <Row preferredHeight="20" id="FedsRaidInnsmouthClues" visibility="Black">
+              <Cell>
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)"  columnWidths="auto auto" autoCalculateHeight="true">
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="FedsRaidInnsmouthClues1">
+                        <b>Feds Raid Innsmouth Clues</b></Text>
+                    </Cell>
+                    <Cell>
+                      <Text class="Counter" id="FedsRaidInnsmouthCluesNr">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Deep Ones Rising Track -->
+            <Row preferredHeight="20" id="DeepOnesRisingTrack" visibility="Black">
+              <Cell>
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)"  columnWidths="auto auto" autoCalculateHeight="true">
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="DeepOnesRisingTrack1">
+                        <b>Deep Ones Rising Track</b></Text>
+                    </Cell>
+                    <Cell>
+                      <Text class="Counter" id="DeepOnesRisingTrackNr">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Dunwich Horror Tokens -->
+            <Row preferredHeight="20" id="DunwichHorrorTokens" visibility="Black">
+              <Cell>
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)"  columnWidths="auto auto" autoCalculateHeight="true">
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="DunwichHorrorTokens1">
+                        <b>Dunwich Horror Tokens</b></Text>
+                    </Cell>
+                    <Cell>
+                      <Text class="Counter" id="DunwichHorrorTokensNr">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Kingsport Rifts -->
+            <Row preferredHeight="20" id="KingsportRifts" visibility="Black">
+              <Cell dontUseTableCellBackground="1">
+                <Text alignment="MiddleCenter">
+                  <b>Rifts</b>
+                </Text>
+              </Cell>
+            </Row>
+            <Row preferredHeight="70" id="KingsportRiftStatus" visibility="Black">
+              <Cell>
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)"  columnWidths="auto auto">
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="Rift1">
+                        <b>Rift 1</b></Text>
+                    </Cell>
+                    <Cell>
+                      <Text alignment="MiddleCenter" id="RiftNr1">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="Rift2">
+                        <b>Rift 2</b></Text>
+                    </Cell>
+                    <Cell>
+                      <Text alignment="MiddleCenter" id="RiftNr2">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="Rift3">
+                        <b>Rift 3</b></Text>
+                    </Cell>
+                    <Cell>
+                      <Text alignment="MiddleCenter" id="RiftNr3">
+                      0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+          </TableLayout>
+        </VerticalScrollView>
+      </Cell>
+    </Row>
+  </TableLayout>
 </Panel>
