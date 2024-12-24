@@ -558,3 +558,80 @@ function SetNewDunwichSmallCardsOnTable()
         end
     end
 end
+
+function getDunwichCommonDeckId()
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    --Get the bag ID
+    local DunwichBagId = SetupVariablesNew.call('getDunwichBagId')
+    
+    --Get the bag
+    local DunwichBag = getObjectFromGUID(DunwichBagId)
+    local objects = DunwichBag.getObjects()
+    local objGUID =''
+    
+    for _, obj in ipairs(objects) do
+        
+        --Get the tags from the data in the bag
+        local objTags = obj.tags
+           
+        --  Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
+        local foundTag = false
+        
+        for _,tag in pairs(objTags) do
+            
+            if tag == 'Common Item' then
+                foundTag = true
+                locationToSet = {}
+                locationToSet.guid = obj.guid
+                locationToSet.position = {-107.64, 0.77, -25.08}
+                locationToSet.rotation = {0, 90, 180}        
+                local item = DunwichBag.takeObject(locationToSet)
+                objGUID = obj.guid           
+            end
+            
+            if foundTag == true then
+                break
+            end
+        end
+    end
+    return objGUID
+end
+function getDunwichUniqueDeckId()
+    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
+    --Get the bag ID
+    local DunwichBagId = SetupVariablesNew.call('getDunwichBagId')
+    
+    --Get the bag
+    local DunwichBag = getObjectFromGUID(DunwichBagId)
+    local objects = DunwichBag.getObjects()
+    local objGUID =''
+    
+    for _, obj in ipairs(objects) do
+        
+        --Get the tags from the data in the bag
+        local objTags = obj.tags
+           
+        --  Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
+        local foundTag = false
+        
+        for _,tag in pairs(objTags) do
+            
+            if tag == 'Unique Item' then
+                foundTag = true
+                locationToSet = {}
+                locationToSet.guid = obj.guid
+                locationToSet.position = {-107.64, 0.77, -21.02}
+                locationToSet.rotation = {0, 90, 180}        
+                local item = DunwichBag.takeObject(locationToSet)
+                objGUID = obj.guid           
+            end
+            
+            if foundTag == true then
+                break
+            end
+        end
+    end
+    return objGUID
+end

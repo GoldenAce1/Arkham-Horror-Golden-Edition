@@ -18,6 +18,7 @@ local ExpansionDeckShuffler12Id = '2af77c'
 local ExpansionDeckShuffler13Id = '7f2ca2'
 local SpawnableTextId = '2c56ce'
 local ScrZoneExpansionsPlacement = getObjectFromGUID('abb672')
+local VisibleToAll = "White|Brown|Red|Orange|Yellow|Green|Teal|Blue|Purple|Pink|Grey|Black"
 
 function SetupLocations()
 
@@ -327,6 +328,24 @@ function Finisher()
 
     -- Created the Scripting Zones for the board expansions
     CreateScriptZonesExpansions()
+
+    if PharaohSet then
+        Global.UI.setAttribute("AncientWhispers","visibility", VisibleToAll)        
+    end
+
+    if InnsmouthSet then
+        Global.UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
+        Global.UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)        
+    end
+
+    if DunwichSet then
+        Global.UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll)        
+    end 
+
+    if KingsportSet then
+        Global.UI.setAttribute("KingsportRifts","visibility", VisibleToAll)        
+        Global.UI.setAttribute("KingsportRiftStatus","visibility", VisibleToAll)
+    end    
 
     GlobalVariables.call('setisSetupPerformed', {true})
 

@@ -755,16 +755,10 @@ end
 
 function GetNumberKingsportHorror()
     
-    local ending = ''
-    local notebook = ''
-    
     -- Top to Bottom
     RiftProgressTokens1 = 0
     RiftProgressTokens2 = 0
-    RiftProgressTokens3 = 0
-    
-    --local TableBegin = "<TableLayout \nid=\"RiftProgressTable\" cellBackgroundColor=\"clear\">"
-    
+    RiftProgressTokens3 = 0 
     
     local ScriptingZonesExpansions = getObjectFromGUID('70a568')
     
@@ -814,49 +808,12 @@ function GetNumberKingsportHorror()
         end
     end
     
-    if RiftProgressTokens1 <= 1 then
-        RiftProgressTokens1Text = "#Rift Progress 1 : " .. '<textcolor  color="#62A400"><b>' .. RiftProgressTokens1 .. ending .. '</b></textcolor>'
-    else
-        if RiftProgressTokens1 >= 2 and RiftProgressTokens1 <= 3 then
-            RiftProgressTokens1Text = "#Rift Progress 1 : " .. '<textcolor  color="#CAC00C"><b>' .. RiftProgressTokens1 .. ending .. '</b></textcolor>'
-        else
-            RiftProgressTokens1Text = "#Rift Progress 1 : " .. '<textcolor  color="#CA2C0C"><b>' .. RiftProgressTokens1 .. ending .. '</b></textcolor>'
-        end
-    end
-    
-    local rowRiftProgressTokens1 = "<Row class=\"DefRow\">\n<Cell>\n<Text>"..RiftProgressTokens1Text .."</Text>\n</Cell>\n</Row>"
-    
-    if RiftProgressTokens2 <= 1 then
-        RiftProgressTokens2Text = "#Rift Progress 2 : " .. '<textcolor  color="#62A400"><b>' .. RiftProgressTokens2 .. ending .. '</b></textcolor>'
-    else
-        if RiftProgressTokens2 >= 2 and RiftProgressTokens2 <= 3 then
-            RiftProgressTokens2Text = "#Rift Progress 2 : " .. '<textcolor  color="#CAC00C"><b>' .. RiftProgressTokens2 .. ending .. '</b></textcolor>'
-        else
-            RiftProgressTokens2Text = "#Rift Progress 2 : " .. '<textcolor  color="#CA2C0C"><b>' .. RiftProgressTokens2 .. ending .. '</b></textcolor>'
-        end
-    end
-    
-    local rowRiftProgressTokens2 = "<Row class=\"DefRow\">\n<Cell>\n<Text>"..RiftProgressTokens2Text .."</Text>\n</Cell>\n</Row>"
-    
-    if RiftProgressTokens3 <= 1 then
-        RiftProgressTokens3Text = "#Rift Progress 3 : " .. '<textcolor  color="#62A400"><b>' .. RiftProgressTokens3 .. ending .. '</b></textcolor>'
-    else
-        if RiftProgressTokens3 >= 2 and RiftProgressTokens3 <= 3 then
-            RiftProgressTokens3Text = "#Rift Progress 3 : " .. '<textcolor  color="#CAC00C"><b>' .. RiftProgressTokens3 .. ending .. '</b></textcolor>'
-        else
-            RiftProgressTokens3Text = "#Rift Progress 3 : " .. '<textcolor  color="#CA2C0C"><b>' .. RiftProgressTokens3 .. ending .. '</b></textcolor>'
-        end
-    end
-    
-    local rowRiftProgressTokens3 = "<Row class=\"DefRow\">\n<Cell>\n<Text class=\"TextTest\">"..RiftProgressTokens3Text .."</Text>\n</Cell>\n</Row>"
-    local TableEnd = "</TableLayout>"
-    --notebook =  notebook .. TableBegin .. rowRiftProgressTokens1 .. rowRiftProgressTokens2 .. rowRiftProgressTokens3 .. TableEnd
-    notebook =  notebook .. rowRiftProgressTokens1 .. rowRiftProgressTokens2 .. rowRiftProgressTokens3
-    
-    --KHorrorText =  RiftProgressTokens1Text .. '\n'.. RiftProgressTokens2Text .. '\n'.. RiftProgressTokens3Text .. '\n'
-    --notebook =  notebook .. KHorrorText
-    
-    return notebook
+    local KingsportArray = {}
+    KingsportArray[1] = RiftProgressTokens1
+    KingsportArray[2] = RiftProgressTokens2
+    KingsportArray[3] = RiftProgressTokens3
+
+    return KingsportArray
     
 end
 

@@ -1,12 +1,13 @@
-local KingsportVariables = getObjectFromGUID('00ac75')
+--local KingsportVariables = getObjectFromGUID('00ac75')
+local SetupVariablesNew = getObjectFromGUID('2a8dee')
 --Just an empty instruction
 local fillerFillingin = ''
 
 --for objects from a zone you need the zone itself as an object (getObjectFromGUID)
 --and then you need all objects in it (getObjects)
-local KingsportScriptingZoneId = KingsportVariables.call('getKingsportScriptingZone')
+local KingsportScriptingZoneId = SetupVariablesNew.call('getKingsportScriptingZone')
 --Got the bag ID
-local KingsportBagId = KingsportVariables.call('getKingsportBagId')
+local KingsportBagId = SetupVariablesNew.call('getKingsportBagId')
 -- Got the Bag
 local KingsportBag = getObjectFromGUID(KingsportBagId)
 

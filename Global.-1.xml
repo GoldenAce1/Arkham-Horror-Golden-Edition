@@ -6,11 +6,42 @@
   <Text class="WindowText" text="Perform Setup to Refresh" fontSize="16" fontStyle="Bold" rectAlignment="UpperLeft" color="#FFFFFF" resizeTextForBestFit="true"/>
   <Text class="OtherWorld" text="O" active="true" fontSize="14" fontStyle="Normal" alignment="MiddleRight" color="#69696940"/>
   <Text class="Place" text="None" active="true" fontSize="14" alignment="MiddleLeft" color="#69696940"/>
+  <Text class="Mythos" text="Mythos" active="true" fontSize="14" alignment="MiddleCenter" color="Black"/>
   <Text class="Investigator" text="None" active="true" fontSize="14" alignment="MiddleCenter" color="Black"/>
   <Text class="Counter" text="0" active="true" fontSize="14" fontStyle="Bold" alignment="MiddleCenter" color="#346520"/>
   <Text class="AWPlace" text="None" active="true" fontSize="14" fontStyle="Bold" alignment="Center" color="#69696940"/>
+  <Button class="global" color="rgba(255, 255, 255, 0.95)" textColor="rgba(0, 0, 0, 0.95)"  fontSize="16"/>
 
 </Defaults>
+
+<HorizontalLayout
+  height="40"
+  width="300"
+  rectAlignment="UpperRight"
+  offsetXY="-180 0"
+  padding="5 3 5 5"
+
+  spacing="5"
+  color="clear"
+  >
+  <Cell>
+  <Button id="ArkhamStatusShow"
+    class="global"
+    onClick="maximize"
+    text="Arkham Status &#x25BC;" active="false"
+    >
+    </Button>
+  </Cell>
+  <Cell>
+  
+    <Button id="SetupShow"
+    class="global"
+    onClick="Setup"
+    text="Setup &#x25BC;" active="true"
+    >
+  </Button>
+  </Cell>
+</HorizontalLayout>
 
 <Panel class="Window" id="Window">
   <Panel class="TopBar" id="TopBar"/>
@@ -26,11 +57,22 @@
           <TableLayout cellPadding="2" padding="2" cellSpacing="2" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)" autoCalculateHeight="1">
 
             <!-- Phase -->
-            <Row preferredHeight="20">
-              <Cell>
-                <Text id="CurrentPhase" alignment="MiddleCenter">
-                  <b>Current Phase:</b> Mythos
-                </Text>
+              <Row preferredHeight="38" rectAlignment="MiddleCenter">
+              <Cell rectAlignment="MiddleCenter">
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
+                  <Row preferredHeight="32">
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text>
+                        <b>Current Phase</b>
+                      </Text>
+                    </Cell>
+                    <Cell rectAlignment="MiddleCenter">
+                      <Text class="Mythos" id="CurrentPhaseText">
+                  Mythos
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
               </Cell>
             </Row>
 
@@ -41,7 +83,7 @@
                   <Row preferredHeight="32">
                     <Cell rectAlignment="MiddleCenter">
                       <Text>
-                        <b># Active Investigators :</b>
+                        <b># Active Investigators</b>
                       </Text>
                     </Cell>
                     <Cell rectAlignment="MiddleCenter">
@@ -174,7 +216,7 @@
                   <Row preferredHeight="32">
                     <Cell rectAlignment="MiddleCenter">
                       <Text id="DoomTokensCounter">
-                        <b># Doom Tokens :</b>
+                        <b># Doom Tokens</b>
                       </Text>
                     </Cell>
                     <Cell rectAlignment="MiddleCenter">
@@ -193,7 +235,7 @@
                   <Row preferredHeight="32">
                     <Cell rectAlignment="MiddleCenter">
                       <Text id="MonsterTokensCounter">
-                        <b># Monsters in Arkham :</b>
+                        <b># Monsters in Arkham</b>
                       </Text>
                     </Cell>
                     <Cell rectAlignment="MiddleCenter">
@@ -212,7 +254,7 @@
                   <Row preferredHeight="32">
                     <Cell rectAlignment="MiddleCenter">
                       <Text id="MonstersOutskirtsCounter">
-                        <b># Monsters in Outskirts :</b>
+                        <b># Monsters in Outskirts</b>
                       </Text>
                     </Cell>
                     <Cell rectAlignment="MiddleCenter">
@@ -231,7 +273,7 @@
                   <Row preferredHeight="32">
                     <Cell rectAlignment="MiddleCenter">
                       <Text id="GatesCounter">
-                        <b># Gates in Arkham :</b>
+                        <b># Gates in Arkham</b>
                       </Text>
                     </Cell>
                     <Cell rectAlignment="MiddleCenter">
@@ -250,7 +292,7 @@
                   <Row preferredHeight="32">
                     <Cell rectAlignment="MiddleCenter">
                       <Text id="TerrorCounter">
-                        <b># Terror Level :</b>
+                        <b># Terror Level</b>
                       </Text>
                     </Cell>
                     <Cell rectAlignment="MiddleCenter">
@@ -351,7 +393,7 @@
                         <b>Rift 1</b></Text>
                     </Cell>
                     <Cell>
-                      <Text alignment="MiddleCenter" id="RiftNr1">
+                      <Text class="Counter" id="RiftNr1">
                       0
                       </Text>
                     </Cell>
@@ -362,7 +404,7 @@
                         <b>Rift 2</b></Text>
                     </Cell>
                     <Cell>
-                      <Text alignment="MiddleCenter" id="RiftNr2">
+                      <Text class="Counter" id="RiftNr2">
                       0
                       </Text>
                     </Cell>
@@ -373,7 +415,7 @@
                         <b>Rift 3</b></Text>
                     </Cell>
                     <Cell>
-                      <Text alignment="MiddleCenter" id="RiftNr3">
+                      <Text class="Counter" id="RiftNr3">
                       0
                       </Text>
                     </Cell>

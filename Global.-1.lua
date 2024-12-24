@@ -6,6 +6,17 @@ require("vscode/console")
 local NewSetXMLId = '86377f'
 local VisibleToAll = "White|Brown|Red|Orange|Yellow|Green|Teal|Blue|Purple|Pink|Grey|Black"
 local VisibleToNone = "Grey|Black"
+local CurrentFedsRaid = 0
+local CurrentDeepOnes = 0
+local CurrentMonstersInArkham = 0
+local CurrentMonstersInOutskirts = 0
+local CurrentTerror = 0
+local CurrentDoom = 0
+local CurrentGates = 0
+local CurrentDunwichTokens = 0
+local CurrentKingsportRift1 = 0
+local CurrentKingsportRift2 = 0
+local CurrentKingsportRift3 = 0
 
 local players = {}
 local nrPlayers = 0
@@ -56,15 +67,39 @@ function onLoad(saveState)
         end
         onLoadGetMythos = true
         
+        local GlobalVariablesId = '7fc89f'
+        local GlobalVariables = getObjectFromGUID(GlobalVariablesId) 
         
+        InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+        KingsportSet = GlobalVariables.call('isKingsportSet')
+        DunwichSet = GlobalVariables.call('isDunwichSet')
+        PharaohSet = GlobalVariables.call('isPharaohSet')    
         
-    else
+        if PharaohSet then
+            UI.setAttribute("AncientWhispers","visibility", VisibleToAll)        
+        end
         
+        if InnsmouthSet then
+            UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
+            UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)        
+        end
+        
+        if DunwichSet then
+            UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll)        
+        end 
+        
+        if KingsportSet then
+            UI.setAttribute("KingsportRifts","visibility", VisibleToAll)        
+            UI.setAttribute("KingsportRiftStatus","visibility", VisibleToAll)
+        end
+        
+    else    
         players = {}
         nrPlayers = 0
         onLoadGetMythos = false
     end
     minimized = false
+    
 end
 
 
@@ -76,324 +111,352 @@ function onUpdate ()
     
     local getisSetupPerformed = GlobalVariables.call('getisSetupPerformed')
     
-    
-    --[[     if getisSetupPerformed ~= nil then
-        if getisSetupPerformed[1] == true then --]]
-            numberFrames = numberFrames + 1
-            if  numberFrames > 50 then
-                NumberFramesMythosCount = NumberFramesMythosCount + 1
-                
-                --[[                 variableTable = {}
-                
-                if players == nil then
-                    variableTable[1] = {}
-                else
-                    variableTable[1] = players
-                end  
-                
-                if nrPlayers == nil then
-                    variableTable[2] = 0
-                else
-                    variableTable[2] = nrPlayers
-                end 
-                
-                if NumberFramesMythosCounts == nil then
-                    variableTable[3] = 0
-                else
-                    variableTable[3] = NumberFramesMythosCounts
-                end 
-                
-                if onLoadGetMythos == nil then
-                    variableTable[4] = false
-                else
-                    variableTable[4] = onLoadGetMythos
-                end 
-                
-                if minimized == nil then
-                    variableTable[5] = false
-                else
-                    variableTable[5] = minimized
-                end  --]]
-                
-                local SetNotesXML = getObjectFromGUID(NewSetXMLId)
-                
-                --Current Phase
-                local CurrentPhase = SetNotesXML.call('getCurrentPhase')
-                UI.setAttribute("CurrentPhase","Text", CurrentPhase)
-                -- # Players
-                UI.setAttribute("NrActiveInvestigators","Text", nrPlayers)
-                
-                -- Investigator List
-                if nrPlayers > 0 then
-                    local InvestigatorNumber = 1
-                    for _,investigatorID in ipairs(players) do
-                        local theInvestigator = getObjectFromGUID(investigatorID)
-                        
-                        UI.setAttribute("AddInvestigator"..InvestigatorNumber,"visibility", VisibleToAll)
-                        
-                        local InvestigatorName = theInvestigator.getName()
-                        local delayed = theInvestigator.call('getDelayedStatus')
-                        
-                        if delayed == true then
-                            InvestigatorName = InvestigatorName .. '<i> (Delayed)</i>'
-                        end
-                        
-                        UI.setAttribute("Investigator"..InvestigatorNumber,"Text", InvestigatorName)
-                        
-                        local CurrentLocationVariables = SetNotesXML.call('GetLocationInvestigator',theInvestigator)
-                        --1 - Location
-                        --2 - OW/Arkham
-                        --3 - Text Color
-                        --4 - List (Otherworld Colors)
-                        
-                        --Only changes if the investigator changes places
-                        if playerLocations[InvestigatorNumber] ~= CurrentLocationVariables[1] then
-                            UI.setAttribute("Investigator"..InvestigatorNumber.."Place","Text", CurrentLocationVariables[1])    
-                            UI.setAttribute("Investigator"..InvestigatorNumber.."Place","color", CurrentLocationVariables[3])
+    if minimized == false then
+        if getisSetupPerformed ~= nil then
+            if getisSetupPerformed[1] == true then
+                numberFrames = numberFrames + 1
+                if  numberFrames > 60 then
+                    
+                    local SetNotesXML = getObjectFromGUID(NewSetXMLId)
+                    
+                    --Current Phase
+                    local CurrentPhase = SetNotesXML.call('getCurrentPhase')
+                    UI.setAttribute("CurrentPhaseText","Text", CurrentPhase)
+                    -- # Players
+                    UI.setAttribute("NrActiveInvestigators","Text", nrPlayers)
+                    
+                    -- Investigator List
+                    if nrPlayers > 0 then
+                        local InvestigatorNumber = 1
+                        for _,investigatorID in ipairs(players) do
+                            local theInvestigator = getObjectFromGUID(investigatorID)
                             
-                            playerLocations[InvestigatorNumber] = CurrentLocationVariables[1]
-                            if CurrentLocationVariables[2] == 'Otherworld' then
-                                local colorIdent = 1
-                                -- 4 iterations max
-                                for colorIdent =1, 4,1 do
-                                    ColorListItem = CurrentLocationVariables[4][colorIdent] 
-                                    if(ColorListItem == nil) then
-                                        UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"color", "#69696940")
-                                        UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"fontStyle", "Normal")
-                                    else
-                                        UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"color", ColorListItem)
-                                        UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"fontStyle", "Bold") 
+                            UI.setAttribute("AddInvestigator"..InvestigatorNumber,"visibility", VisibleToAll)
+                            
+                            local InvestigatorName = theInvestigator.getName()
+                            local delayed = theInvestigator.call('getDelayedStatus')
+                            
+                            if delayed == true then
+                                InvestigatorName = InvestigatorName .. '<i> (Delayed)</i>'
+                            end
+                            
+                            UI.setAttribute("Investigator"..InvestigatorNumber,"Text", InvestigatorName)
+                            
+                            local CurrentLocationVariables = SetNotesXML.call('GetLocationInvestigator',theInvestigator)
+                            --1 - Location
+                            --2 - OW/Arkham
+                            --3 - Text Color
+                            --4 - List (Otherworld Colors)
+                            
+                            --Only changes if the investigator changes places
+                            if playerLocations[InvestigatorNumber] ~= CurrentLocationVariables[1] then
+                                UI.setAttribute("Investigator"..InvestigatorNumber.."Place","Text", CurrentLocationVariables[1])    
+                                UI.setAttribute("Investigator"..InvestigatorNumber.."Place","color", CurrentLocationVariables[3])
+                                
+                                if CurrentLocationVariables[2] == 'Otherworld' then
+                                    local colorIdent = 1
+                                    -- 4 iterations max
+                                    for colorIdent =1, 4,1 do
+                                        ColorListItem = CurrentLocationVariables[4][colorIdent] 
+                                        if(ColorListItem == nil) then
+                                            UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"color", "#69696940")
+                                            UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"fontStyle", "Normal")
+                                        else
+                                            UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"color", ColorListItem)
+                                            UI.setAttribute("OWColor"..colorIdent .."Inv"..InvestigatorNumber,"fontStyle", "Bold") 
+                                        end
                                     end
                                 end
-                            end                                
+                                playerLocations[InvestigatorNumber] = CurrentLocationVariables[1]
+                            end
+                            InvestigatorNumber = InvestigatorNumber + 1
                         end
-                        InvestigatorNumber = InvestigatorNumber + 1
                     end
-                end
-                
-                -- # Doom Tokens
-                local CurrentDoomTokens = SetNotesXML.call('GetNumberDoomTokens')
-                UI.setAttribute("DoomTokens","Text", CurrentDoomTokens) 
-                if CurrentDoomTokens <= 3 then
-                    UI.setAttribute("DoomTokens","color", "#346520")
-                else
-                    if CurrentDoomTokens > 3 and CurrentDoomTokens <= 6 then
-                        UI.setAttribute("DoomTokens","color", "#CAC00C")
-                    else
-                        UI.setAttribute("DoomTokens","color", "#CA2C0C")
-                    end
-                end
-                
-                -- # Monsters in Arkham
-                local MonstersInArkhamTokens = SetNotesXML.call('GetNumberMonstersInArkham')
-                UI.setAttribute("MonstersinArkham","Text", MonstersInArkhamTokens)
-                if MonstersInArkhamTokens <= 3 then
-                    UI.setAttribute("MonstersinArkham","color", "#346520")
-                else
-                    if MonstersInArkhamTokens > 3 and MonstersInArkhamTokens <= 6 then
-                        UI.setAttribute("MonstersinArkham","color", "#CAC00C")
-                    else
-                        UI.setAttribute("MonstersinArkham","color", "#CA2C0C")
-                    end
-                end                
-                
-                -- # Monsters in Outskirts
-                local MonstersInOutskirtsTokens = SetNotesXML.call('GetMonstersInOutskirts')
-                UI.setAttribute("MonstersinOutskirts","Text", MonstersInOutskirtsTokens)
-                if MonstersInOutskirtsTokens <= 1 then
-                    UI.setAttribute("MonstersinOutskirts","color", "#346520")
-                else
-                    if MonstersInOutskirtsTokens > 1 and MonstersInOutskirtsTokens <= 2 then
-                        UI.setAttribute("MonstersinOutskirts","color", "#CAC00C")
-                    else
-                        UI.setAttribute("MonstersinOutskirts","color", "#CA2C0C")
-                    end
-                end
-                
-                -- # Terror Track
-                local TerrorStatus = SetNotesXML.call('GetTerrorLevel')
-                UI.setAttribute("TerrorLevel","Text", TerrorStatus)
-                if TerrorStatus <= 3 then
-                    UI.setAttribute("TerrorLevel","color", "#346520")
-                else
-                    if TerrorStatus > 3 and TerrorStatus <= 6 then
-                        UI.setAttribute("TerrorLevel","color", "#CAC00C")
-                    else
-                        UI.setAttribute("TerrorLevel","color", "#CA2C0C")
-                    end
-                end                 
-                
-                -- # Gates
-                local NumberGates = SetNotesXML.call('GetNumberGates')
-                UI.setAttribute("GatesInArkham","Text", NumberGates)
-                if NumberGates <= 3 then
-                    UI.setAttribute("GatesInArkham","color", "#346520")
-                else
-                    if NumberGates > 3 and NumberGates <= 6 then
-                        UI.setAttribute("GatesInArkham","color", "#CAC00C")
-                    else
-                        UI.setAttribute("GatesInArkham","color", "#CA2C0C")
-                    end
-                end 
-                
-                local isInnsmouthSet = GlobalVariables.call('isInnsmouthSet')
-                local isKingsportSet = GlobalVariables.call('isKingsportSet')
-                local isDunwichSet = GlobalVariables.call('isDunwichSet')
-                local isPharaohSet = GlobalVariables.call('isPharaohSet')
-                
-                --Ancient Whispers
-                if isPharaohSet == true then
-                    UI.setAttribute("AncientWhispers","visibility", VisibleToAll)
-                    local AncientWhispersArray = SetNotesXML.call('GetAncientWhipers')
-                    UI.setAttribute("AncientWhispers1Place","Text", AncientWhispersArray[1])
-                    UI.setAttribute("AncientWhispers1Place","color", AncientWhispersArray[2])
-                end
-                
-                -- # Feds raid Innsmouth Track and Deep ones Rising Track
-                if isInnsmouthSet == true then
                     
-                    UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
-                    UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll) 
+                    -- # Doom Tokens
+                    local CurrentDoomTokens = SetNotesXML.call('GetNumberDoomTokens')
                     
-                    local InnsmouthArray = SetNotesXML.call('GetNumberInnsmouthHorror')
-                    -- We press the button and it automatically starts searching for
-                    -- components that are not on the table
-                    
-                    if InnsmouthArray ~= nil then
-                        UI.setAttribute("FedsRaidInnsmouthCluesNr","Text", InnsmouthArray[1])
-                        --Feds raid Innsmouth Track
-                        if InnsmouthArray[1] <= 1 then
-                            UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#CA2C0C")
+                    if CurrentDoomTokens ~= CurrentDoom then
+                        UI.setAttribute("DoomTokens","Text", CurrentDoomTokens) 
+                        if CurrentDoomTokens <= 3 then
+                            UI.setAttribute("DoomTokens","color", "#346520")
                         else
-                            if InnsmouthArray[1] > 1 and InnsmouthArray[1] <= 3 then
-                                UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#CAC00C")
+                            if CurrentDoomTokens > 3 and CurrentDoomTokens <= 6 then
+                                UI.setAttribute("DoomTokens","color", "#CAC00C")
                             else
-                                UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#346520")
+                                UI.setAttribute("DoomTokens","color", "#CA2C0C")
                             end
-                        end   
-                        UI.setAttribute("DeepOnesRisingTrackNr","Text", InnsmouthArray[2])
-                        -- Deep ones Rising Track
-                        if InnsmouthArray[2] <= 1 then
-                            UI.setAttribute("DeepOnesRisingTrackNr","color", "#346520")
-                        else
-                            if InnsmouthArray[2] > 1 and InnsmouthArray[2] <= 3 then
-                                UI.setAttribute("DeepOnesRisingTrackNr","color", "#CAC00C")
-                            else
-                                UI.setAttribute("DeepOnesRisingTrackNr","color", "#CA2C0C")
-                            end
-                        end   
+                        end
+                        CurrentDoomTokens = CurrentDoom                    
                     end
                     
                     
-                end                
-                -- # Dunwich Horror Tokens
-                if isDunwichSet == true then
-                    
-                    UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll)
-                    
-                    local DunwichTokens = SetNotesXML.call('GetNumberDunwichHorror')
-                    -- We press the button and it automatically starts searching for
-                    -- components that are not on the table
-                    
-                    if DunwichTokens ~= nil then
-                        UI.setAttribute("DunwichHorrorTokensNr","Text", DunwichTokens)
-                        --Feds raid Innsmouth Track
-                        if DunwichTokens <= 1 then
-                            UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#CA2C0C")
+                    -- # Monsters in Arkham
+                    local MonstersInArkhamTokens = SetNotesXML.call('GetNumberMonstersInArkham')
+                    if MonstersInArkhamTokens ~= CurrentMonstersInArkham then
+                        UI.setAttribute("MonstersinArkham","Text", MonstersInArkhamTokens)
+                        if MonstersInArkhamTokens <= 3 then
+                            UI.setAttribute("MonstersinArkham","color", "#346520")
                         else
-                            if DunwichTokens == 2 then
-                                UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#CAC00C")
+                            if MonstersInArkhamTokens > 3 and MonstersInArkhamTokens <= 6 then
+                                UI.setAttribute("MonstersinArkham","color", "#CAC00C")
                             else
-                                UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#346520")
+                                UI.setAttribute("MonstersinArkham","color", "#CA2C0C")
                             end
-                        end      
-                    end 
-                end                 
-                
-                
-                --[[             variableTable[1] = players
-                variableTable[2] = nrPlayers
-                variableTable[3] = NumberFramesMythosCount
-                variableTable[4] = onLoadGetMythos
-                variableTable[5] = minimized --]]
-                
-                
-                -- ATTENTION: Never set both SetNotes at once. The onUpdate Function makes it too slow!
-                
-                -- Old SetNotes
-                -- local SetNotes = getObjectFromGUID(SetNotesId)
-                -- SetNotes.call('getPlacements',variableTable)
-                
-                --[[             local SetNotesXML = getObjectFromGUID(SetNotesXMLId)
-                SetNotesXML.call('getPlacements',variableTable) --]]
-                
-                --Making sure it stays as false after the initial load
-                onLoadGetMythos = false
-                
-                numberFrames = 0
-                if  NumberFramesMythosCount >= 2 then
-                    NumberFramesMythosCount = 0
+                        end
+                        CurrentMonstersInArkham = MonstersInArkhamTokens                       
+                    end
+                    
+                    -- # Monsters in Outskirts
+                    local MonstersInOutskirtsTokens = SetNotesXML.call('GetMonstersInOutskirts')
+                    if CurrentMonstersInOutskirts ~= MonstersInOutskirtsTokens then
+                        UI.setAttribute("MonstersinOutskirts","Text", MonstersInOutskirtsTokens)
+                        if MonstersInOutskirtsTokens <= 1 then
+                            UI.setAttribute("MonstersinOutskirts","color", "#346520")
+                        else
+                            if MonstersInOutskirtsTokens > 1 and MonstersInOutskirtsTokens <= 2 then
+                                UI.setAttribute("MonstersinOutskirts","color", "#CAC00C")
+                            else
+                                UI.setAttribute("MonstersinOutskirts","color", "#CA2C0C")
+                            end
+                        end
+                        CurrentMonstersInOutskirts = MonstersInOutskirtsTokens
+                    end
+                    
+                    -- # Terror Track
+                    local TerrorStatus = SetNotesXML.call('GetTerrorLevel')
+                    if TerrorStatus ~= CurrentTerror then
+                        UI.setAttribute("TerrorLevel","Text", TerrorStatus)
+                        if TerrorStatus <= 3 then
+                            UI.setAttribute("TerrorLevel","color", "#346520")
+                        else
+                            if TerrorStatus > 3 and TerrorStatus <= 6 then
+                                UI.setAttribute("TerrorLevel","color", "#CAC00C")
+                            else
+                                UI.setAttribute("TerrorLevel","color", "#CA2C0C")
+                            end
+                        end
+                        CurrentTerror = TerrorStatus
+                    end
+                    
+                    
+                    -- # Gates
+                    local NumberGates = SetNotesXML.call('GetNumberGates')
+                    if NumberGates ~= CurrentGates then
+                        UI.setAttribute("GatesInArkham","Text", NumberGates)
+                        if NumberGates <= 3 then
+                            UI.setAttribute("GatesInArkham","color", "#346520")
+                        else
+                            if NumberGates > 3 and NumberGates <= 6 then
+                                UI.setAttribute("GatesInArkham","color", "#CAC00C")
+                            else
+                                UI.setAttribute("GatesInArkham","color", "#CA2C0C")
+                            end
+                        end
+                        CurrentGates = NumberGates
+                    end
+                    
+                    local isInnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+                    local isKingsportSet = GlobalVariables.call('isKingsportSet')
+                    local isDunwichSet = GlobalVariables.call('isDunwichSet')
+                    local isPharaohSet = GlobalVariables.call('isPharaohSet')
+                    
+                    --Ancient Whispers
+                    if isPharaohSet == true then
+                        --UI.setAttribute("AncientWhispers","visibility", VisibleToAll)
+                        local AncientWhispersArray = SetNotesXML.call('GetAncientWhipers')
+                        UI.setAttribute("AncientWhispers1Place","Text", AncientWhispersArray[1])
+                        UI.setAttribute("AncientWhispers1Place","color", AncientWhispersArray[2])
+                    end
+                    
+                    -- # Feds raid Innsmouth Track and Deep ones Rising Track
+                    if isInnsmouthSet == true then
+                        
+                        local InnsmouthArray = SetNotesXML.call('GetNumberInnsmouthHorror')
+                        -- We press the button and it automatically starts searching for
+                        -- components that are not on the table
+                        
+                        if InnsmouthArray ~= nil then
+                            -- Feds Raid Innsmouth Track
+                            if CurrentFedsRaid ~= InnsmouthArray[1] then
+                                UI.setAttribute("FedsRaidInnsmouthCluesNr","Text", InnsmouthArray[1])
+                                --Feds raid Innsmouth Track
+                                if InnsmouthArray[1] <= 1 then
+                                    UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#CA2C0C")
+                                else
+                                    if InnsmouthArray[1] > 1 and InnsmouthArray[1] <= 3 then
+                                        UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#CAC00C")
+                                    else
+                                        UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#346520")
+                                    end
+                                end
+                                CurrentFedsRaid = InnsmouthArray[1]                              
+                            end
+                            
+                            -- Deep ones Rising Track
+                            UI.setAttribute("DeepOnesRisingTrackNr","Text", InnsmouthArray[2])
+                            
+                            if CurrentDeepOnes ~= InnsmouthArray[2] then
+                                if InnsmouthArray[2] <= 1 then
+                                    UI.setAttribute("DeepOnesRisingTrackNr","color", "#346520")
+                                else
+                                    if InnsmouthArray[2] > 1 and InnsmouthArray[2] <= 3 then
+                                        UI.setAttribute("DeepOnesRisingTrackNr","color", "#CAC00C")
+                                    else
+                                        UI.setAttribute("DeepOnesRisingTrackNr","color", "#CA2C0C")
+                                    end
+                                end
+                                CurrentDeepOnes = InnsmouthArray[2]   
+                            end
+                            
+                        end
+                        
+                        
+                    end                
+                    -- # Dunwich Horror Tokens
+                    if isDunwichSet == true then
+                        
+                        local DunwichTokens = SetNotesXML.call('GetNumberDunwichHorror')
+                        -- We press the button and it automatically starts searching for
+                        -- components that are not on the table
+                        
+                        if DunwichTokens ~= nil then
+                            if CurrentDunwichTokens ~= DunwichTokens then
+                                UI.setAttribute("DunwichHorrorTokensNr","Text", DunwichTokens)
+                                --Feds raid Innsmouth Track
+                                if DunwichTokens <= 1 then
+                                    UI.setAttribute("DunwichHorrorTokensNr","color","#346520")
+                                else
+                                    if DunwichTokens == 2 then
+                                        UI.setAttribute("DunwichHorrorTokensNr","color", "#CAC00C")
+                                    else
+                                        UI.setAttribute("DunwichHorrorTokensNr","color", "#CA2C0C")
+                                    end
+                                end
+                                CurrentDunwichTokens = DunwichTokens                              
+                            end
+                        end 
+                    end                 
+                    
+                    -- # Kingsport Horror Rifts
+                    if isKingsportSet == true then
+                        
+                        local KingsportArray = SetNotesXML.call('GetNumberKingsportHorror')
+                        -- We press the button and it automatically starts searching for
+                        -- components that are not on the table
+                        
+                        if KingsportArray ~= nil then
+                            --Rift1
+                            if CurrentKingsportRift1 ~= KingsportArray[1] then
+                                UI.setAttribute("RiftNr1","Text", KingsportArray[1])
+                                if KingsportArray[1] <= 1 then
+                                    UI.setAttribute("RiftNr1","color","#346520")
+                                else
+                                    if KingsportArray[1] == 2 then
+                                        UI.setAttribute("RiftNr1","color", "#CAC00C")
+                                    else
+                                        UI.setAttribute("RiftNr1","color", "#CA2C0C")
+                                    end
+                                end
+                                CurrentKingsportRift1 = KingsportArray[1]
+                            end
+                            
+                            if CurrentKingsportRift2 ~= KingsportArray[2] then
+                                UI.setAttribute("RiftNr2","Text", KingsportArray[2])
+                                if KingsportArray[2] <= 1 then
+                                    UI.setAttribute("RiftNr2","color","#346520")
+                                else
+                                    if KingsportArray[2] == 2 then
+                                        UI.setAttribute("RiftNr2","color", "#CAC00C")
+                                    else
+                                        UI.setAttribute("RiftNr2","color", "#CA2C0C")
+                                    end
+                                end
+                                CurrentKingsportRift2 = KingsportArray[2]
+                            end
+                            
+                            if CurrentKingsportRift3 ~= KingsportArray[3] then
+                                UI.setAttribute("RiftNr3","Text", KingsportArray[3])
+                                
+                                if KingsportArray[3] <= 1 then
+                                    UI.setAttribute("RiftNr3","color","#346520")
+                                else
+                                    if KingsportArray[3] == 2 then
+                                        UI.setAttribute("RiftNr3","color", "#CAC00C")
+                                    else
+                                        UI.setAttribute("RiftNr3","color", "#CA2C0C")
+                                    end
+                                end
+                                CurrentKingsportRift3 = KingsportArray[3]
+                            end  
+                        end 
+                    end  
+                    
+                    --Making sure it stays as false after the initial load
+                    onLoadGetMythos = false
+                    
+                    numberFrames = 0
                 end
-                --[[         end
-            end --]]
-        end
-    end
-    
-    function addPlayer(guid)
-        nrPlayers = nrPlayers + 1
-        players[nrPlayers] = guid
-        local investigatorFigurine = getObjectFromGUID(guid)
-        if investigatorFigurine ~= nil then
-            broadcastToAll("The Investigator ".. investigatorFigurine.getName() .. " is on the case.")
-        else
-            broadcastToAll("Please remove figurine from the bag.")
-        end
-    end
-    
-    function removePlayer(guid)
-        for i, player in ipairs(players) do
-            if players[i] == guid then
-                table.remove(players, i)
-                UI.setAttribute("AddInvestigator"..nrPlayers,"visibility", VisibleToNone)
             end
         end
-        local investigatorFigurine = getObjectFromGUID(guid)
-        if investigatorFigurine ~= nil then
-            broadcastToAll("The Investigator ".. getObjectFromGUID(guid).getName() .. " has left the case.")
-        end
-        
-        if nrPlayers > 0 then
-            nrPlayers = nrPlayers - 1
+    end
+end
+
+function addPlayer(guid)
+    nrPlayers = nrPlayers + 1
+    players[nrPlayers] = guid
+    local investigatorFigurine = getObjectFromGUID(guid)
+    if investigatorFigurine ~= nil then
+        broadcastToAll("The Investigator ".. investigatorFigurine.getName() .. " is on the case.")
+    else
+        broadcastToAll("Please remove figurine from the bag.")
+    end
+end
+
+function removePlayer(guid)
+    for i, player in ipairs(players) do
+        if players[i] == guid then
+            table.remove(players, i)
+            UI.setAttribute("AddInvestigator"..nrPlayers,"visibility", VisibleToNone)
         end
     end
+    local investigatorFigurine = getObjectFromGUID(guid)
+    if investigatorFigurine ~= nil then
+        broadcastToAll("The Investigator ".. getObjectFromGUID(guid).getName() .. " has left the case.")
+    end
     
-    -- Make Sure Hand Zones are where they're supposed to be
-    function FixHandZones()
-        local RotationY = 270
-        local Y = 4.55
+    if nrPlayers > 0 then
+        nrPlayers = nrPlayers - 1
+    end
+end
+
+-- Make Sure Hand Zones are where they're supposed to be
+function FixHandZones()
+    local RotationY = 270
+    local Y = 4.55
+    
+    local playerList = Player.getAvailableColors()
+    for _, colour in ipairs(playerList) do
+        local pramsOLD = Player[colour].getHandTransform()
         
-        local playerList = Player.getAvailableColors()
-        for _, colour in ipairs(playerList) do
-            local pramsOLD = Player[colour].getHandTransform()
-            
-            if colour == "White" then
-                pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-                ,rotation={0,RotationY,0}
-                ,scale={15.50, 5.40, 0.82}
-            }
-            Player[colour].setHandTransform(pramsNew, 1)
-        elseif colour == "Blue" then
+        if colour == "White" then
             pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-            ,rotation={0,RotawtionY,0}
+            ,rotation={0,RotationY,0}
             ,scale={15.50, 5.40, 0.82}
         }
         Player[colour].setHandTransform(pramsNew, 1)
-    elseif colour == "Green" then
+    elseif colour == "Blue" then
         pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-        ,rotation={0,RotationY,0}
+        ,rotation={0,RotawtionY,0}
         ,scale={15.50, 5.40, 0.82}
     }
     Player[colour].setHandTransform(pramsNew, 1)
+elseif colour == "Green" then
+    pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
+    ,rotation={0,RotationY,0}
+    ,scale={15.50, 5.40, 0.82}
+}
+Player[colour].setHandTransform(pramsNew, 1)
 elseif colour == "Teal" then
     pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
     ,rotation={0,RotationY,0}
@@ -412,13 +475,14 @@ end
 
 -- Function to minimize the window
 function minimize(player, value, id)
-    -- Is the size of the window bigger than its top bar?
-    if(tonumber(UI.getAttribute("Window", "Height")) > tonumber(UI.getAttribute("TopBar", "Height"))) then
-        UI.setAttribute("Window","OffsetXY", "0 135") -- Offset is set to (Height - Height_of_Top_Bar) /2
-        UI.setAttribute("Window", "Height", tonumber(UI.getAttribute("TopBar", "Height")))
-    else
-        UI.setAttribute("Window","OffsetXY", "0 0")
-        UI.setAttribute("Window", "Height", 300)
-    end
+    UI.hide("Window")
+    UI.setAttribute("ArkhamStatusShow", "active", true)
     minimized = true
+end
+
+-- Function to minimize the window
+function maximize(player, value, id)
+    UI.show("Window")
+    minimized = false
+    UI.setAttribute("ArkhamStatusShow", "active", false)
 end

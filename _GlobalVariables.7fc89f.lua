@@ -277,7 +277,30 @@ function onLoad(saveState)
     if saveState ~= "" then
         
         local data = JSON.decode(saveState)
-        
+        -- From ControlPanelVariables
+        LurkerSet = data.LurkerSet
+        LurkerGateSet = data.LurkerGateSet
+        PharaohSet = data.PharaohSet
+        GoatSet = data.GoatSet
+        YellowSet = data.YellowSet
+        InnsmouthSet = data.InnsmouthSet
+        KingsportSet = data.KingsportSet
+        DunwichSet = data.DunwichSet
+        MiskatonicSet = data.MiskatonicSet
+        DunwichMonsterOnly = data.DunwichMonsterOnly
+        InnsmouthMonsterOnly = data.InnsmouthMonsterOnly
+        KingsportMonsterOnly = data.KingsportMonsterOnly
+        GoatMonsterOnly = data.GoatMonsterOnly
+        YellowOriginalActs = data.YellowOriginalActs
+        LurkerSmallCardsOnly = data.LurkerSmallCardsOnly
+        PharaohSmallCardsOnly = data.PharaohSmallCardsOnly
+        GoatSmallCardsOnly = data.GoatSmallCardsOnly
+        YellowSmallCardsOnly = data.YellowSmallCardsOnly
+        InnsmouthSmallCardsOnly = data.InnsmouthSmallCardsOnly
+        KingsportSmallCardsOnly = data.KingsportSmallCardsOnly
+        DunwichSmallCardsOnly = data.DunwichSmallCardsOnly
+
+        isSetupPerformed = data.isSetupPerformed        
         InnsmouthSolo = data.InnsmouthSolo
         KingsportSolo = data.KingsportSolo
         DunwichSolo = data.DunwichSolo
@@ -320,31 +343,6 @@ function onLoad(saveState)
         Pharaoh_Exhibit_Encounter_Deck_Id  = data.Pharaoh_Exhibit_Encounter_Deck_Id 
         Pharaoh_Patrol_Marker_Id = data.Pharaoh_Patrol_Marker_Id
         Pharaoh_Ancient_Whispers_Token_Id = data.Pharaoh_Ancient_Whispers_Token_Id
-        
-        -- From ControlPanelVariables
-        LurkerSet = data.LurkerSet
-        LurkerGateSet = data.LurkerGateSet
-        PharaohSet = data.PharaohSet
-        GoatSet = data.GoatSet
-        YellowSet = data.YellowSet
-        InnsmouthSet = data.InnsmouthSet
-        KingsportSet = data.KingsportSet
-        DunwichSet = data.DunwichSet
-        MiskatonicSet = data.MiskatonicSet
-        DunwichMonsterOnly = data.DunwichMonsterOnly
-        InnsmouthMonsterOnly = data.InnsmouthMonsterOnly
-        KingsportMonsterOnly = data.KingsportMonsterOnly
-        GoatMonsterOnly = data.GoatMonsterOnly
-        YellowOriginalActs = data.YellowOriginalActs
-        LurkerSmallCardsOnly = data.LurkerSmallCardsOnly
-        PharaohSmallCardsOnly = data.PharaohSmallCardsOnly
-        GoatSmallCardsOnly = data.GoatSmallCardsOnly
-        YellowSmallCardsOnly = data.YellowSmallCardsOnly
-        InnsmouthSmallCardsOnly = data.InnsmouthSmallCardsOnly
-        KingsportSmallCardsOnly = data.KingsportSmallCardsOnly
-        DunwichSmallCardsOnly = data.DunwichSmallCardsOnly
-
-        isSetupPerformed = data.isSetupPerformed
 
     else
         LurkerSet = false

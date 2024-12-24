@@ -571,61 +571,118 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
 end
 
 function placeCommonInvestSetup()
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
     local KingsportBagId = SetupVariablesNew.call('getKingsportBagId')
     
     --Get the bag
     local KingsportBag = getObjectFromGUID(KingsportBagId)
+    local objGUID = ''
     
-    local KingsportCommonDeckId = SetupVariablesNew.call('getKingsportCommonDeckId')
+    for _, obj in pairs(KingsportBag.getObjects()) do
+        
+        local objTags = obj.tags   
+        --      Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
+        local foundTag = false
+        
+        for _,tag in pairs(objTags) do
+            
+            if tag == 'Common Item' then
+                foundTag = true
+                objGUID = obj.guid
+                
+                locationToSet = {}
+                locationToSet.guid = obj.guid
+                locationToSet.position = {-73.33, 0.72, -25.11}
+                locationToSet.rotation = {0, 90, 180}        
+                local item = KingsportBag.takeObject(locationToSet)
+            end
+            
+            if foundTag == true then
+                break
+            end
+        end
+    end
     
-    local params = {}
-    params.guid = KingsportCommonDeckId
-    params.rotation = {0, 90, 0}
-    -- look up the position based on the guid
-    params.position = SetupVariablesNew.call('getKingsportPositionById',{KingsportCommonDeckId})
-    params.smooth = true
-    
-    local item = KingsportBag.takeObject(params)
+    return objGUID
     
 end
 
 function placeUniqueInvestSetup()
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
     local KingsportBagId = KingsporSetupVariablesNewtVariables.call('getKingsportBagId')
     
     --Get the bag
     local KingsportBag = getObjectFromGUID(KingsportBagId)
     
-    local KingsportUniqueDeckId = SetupVariablesNew.call('getKingsportUniqueDeckId')
+    local objGUID = ''
     
-    local params = {}
-    params.guid = KingsportUniqueDeckId
-    params.rotation = {0, 90, 0}
-    -- look up the position based on the guid
-    params.position = SetupVariablesNew.call('getKingsportPositionById',{KingsportUniqueDeckId})
-    params.smooth = true
+    for _, obj in pairs(KingsportBag.getObjects()) do
+        
+        local objTags = obj.tags   
+        --      Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
+        local foundTag = false
+        
+        for _,tag in pairs(objTags) do
+            
+            if tag == 'Unique Item' then
+                foundTag = true 
+                objGUID = obj.guid
+                
+                locationToSet = {}
+                locationToSet.guid = obj.guid
+                locationToSet.position = {-73.13, 0.73, -21.59}
+                locationToSet.rotation = {0, 90, 180}        
+                local item = KingsportBag.takeObject(locationToSet)
+            end
+            
+            if foundTag == true then
+                break
+            end
+        end
+    end
     
-    local item = KingsportBag.takeObject(params)
+    return objGUID
     
 end
 
 function placeSkillsInvestSetup()
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
     local KingsportBagId = SetupVariablesNew.call('getKingsportBagId')
-    
+       
     --Get the bag
     local KingsportBag = getObjectFromGUID(KingsportBagId)
     
-    local KingsportSkillsDeckId = SetupVariablesNew.call('getKingsportSkillsDeckId')
+    local objGUID = ''
     
-    local params = {}
-    params.guid = KingsportSkillsDeckId
-    params.rotation = {0, 90, 0}
-    -- look up the position based on the guid
-    params.position = SetupVariablesNew.call('getKingsportPositionById',{KingsportSkillsDeckId})
-    params.smooth = true
+    for _, obj in pairs(KingsportBag.getObjects()) do
+        
+        local objTags = obj.tags   
+        --      Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
+        local foundTag = false
+        
+        for _,tag in pairs(objTags) do
+            
+            if tag == 'Skill' then
+                foundTag = true
+                objGUID = obj.guid
+                
+                locationToSet = {}
+                locationToSet.guid = obj.guid
+                locationToSet.position = {-73.13, 0.73, -16.51}
+                locationToSet.rotation = {0, 90, 180}        
+                local item = KingsportBag.takeObject(locationToSet)
+                
+            end
+            
+            if foundTag == true then
+                break
+            end
+        end
+    end
     
-    local item = KingsportBag.takeObject(params)
+    return objGUID
     
 end
