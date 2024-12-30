@@ -611,7 +611,7 @@ end
 function placeUniqueInvestSetup()
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
-    local KingsportBagId = KingsporSetupVariablesNewtVariables.call('getKingsportBagId')
+    local KingsportBagId = SetupVariablesNew.call('getKingsportBagId')
     
     --Get the bag
     local KingsportBag = getObjectFromGUID(KingsportBagId)

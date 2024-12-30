@@ -69,36 +69,43 @@ function onLoad(saveState)
         
         local GlobalVariablesId = '7fc89f'
         local GlobalVariables = getObjectFromGUID(GlobalVariablesId) 
+        local isSetupPerformed = GlobalVariables.call('getisSetupPerformed')
         
-        InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
-        KingsportSet = GlobalVariables.call('isKingsportSet')
-        DunwichSet = GlobalVariables.call('isDunwichSet')
-        PharaohSet = GlobalVariables.call('isPharaohSet')    
-        
-        if PharaohSet then
-            UI.setAttribute("AncientWhispers","visibility", VisibleToAll)        
+        if isSetupPerformed == true then
+      
+            InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+            KingsportSet = GlobalVariables.call('isKingsportSet')
+            DunwichSet = GlobalVariables.call('isDunwichSet')
+            PharaohSet = GlobalVariables.call('isPharaohSet')    
+            
+            if PharaohSet then
+                UI.setAttribute("AncientWhispers","visibility", VisibleToAll)        
+            end
+            
+            if InnsmouthSet then
+                UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
+                UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)        
+            end
+            
+            if DunwichSet then
+                UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll)        
+            end 
+            
+            if KingsportSet then
+                UI.setAttribute("KingsportRifts","visibility", VisibleToAll)        
+                UI.setAttribute("KingsportRiftStatus","visibility", VisibleToAll)
+            end
+        else
+            minimize()
         end
-        
-        if InnsmouthSet then
-            UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
-            UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)        
-        end
-        
-        if DunwichSet then
-            UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll)        
-        end 
-        
-        if KingsportSet then
-            UI.setAttribute("KingsportRifts","visibility", VisibleToAll)        
-            UI.setAttribute("KingsportRiftStatus","visibility", VisibleToAll)
-        end
-        
+
     else    
         players = {}
         nrPlayers = 0
         onLoadGetMythos = false
+        minimized = true
     end
-    minimized = false
+    
     
 end
 
@@ -485,4 +492,13 @@ function maximize(player, value, id)
     UI.show("Window")
     minimized = false
     UI.setAttribute("ArkhamStatusShow", "active", false)
+end
+
+function Setup(player, value, id)
+    minimize(player, value, id)
+    UI.show("SetupWindow")
+end
+
+function minimizeSetup(player, value, id)
+    UI.hide("SetupWindow") 
 end
