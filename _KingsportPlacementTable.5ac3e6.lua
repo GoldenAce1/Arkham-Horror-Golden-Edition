@@ -111,7 +111,7 @@ function SetNewKingsportMonstersOnTable()
                 foundTag = true 
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
-                SetupVariablesNew.call('setKingsportMonsterBagid',{objGUID})              
+                SetupVariablesNew.call('setKingsportMonsterBagid',objGUID)              
                 local pos = SetupVariablesNew.call('getKingsportMonsterbagpos')
                 
                 -- look up the position based on the guid
@@ -358,7 +358,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
 
-                SetupVariablesNew.call('setKingsportMonsterBagid',{objGUID})
+                SetupVariablesNew.call('setKingsportMonsterBagid',objGUID)
                 
                 local pos = SetupVariablesNew.call('getKingsportMonsterbagpos')
                 
@@ -372,7 +372,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setKingsportCaptainDeckId',{objGUID})
+                GlobalVariables.call('setKingsportCaptainDeckId',objGUID)
                 local KingsportCaptainPosition = SetupVariablesNew.call('getKingsportCaptainDeckPosition')
                 local KingsportCaptainRotation = SetupVariablesNew.call('getKingsportCaptainDeckRotation')
                 
@@ -388,7 +388,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setKingsportChangedDeckId',{objGUID})
+                GlobalVariables.call('setKingsportChangedDeckId',objGUID)
                 local KingsportChangedPosition = SetupVariablesNew.call('getKingsportChangedDeckPosition')
                 local KingsportChangedRotation = SetupVariablesNew.call('getKingsportChangedDeckRotation')
                 
@@ -405,7 +405,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setKingsportHeadDeckId',{objGUID})
+                GlobalVariables.call('setKingsportHeadDeckId',objGUID)
                 local KingsportHeadPosition = SetupVariablesNew.call('getKingsportHeadDeckPosition')
                 local KingsportHeadRotation = SetupVariablesNew.call('getKingsportHeadDeckRotation')
                 
@@ -423,7 +423,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setKingsportHarborsideDeckId',{objGUID})
+                GlobalVariables.call('setKingsportHarborsideDeckId',objGUID)
                 local KingsportHarborsidePosition = SetupVariablesNew.call('getKingsportHarborsideDeckPosition')
                 local KingsportHarborsideRotation = SetupVariablesNew.call('getKingsportHarborsideDeckRotation')
                 
@@ -440,7 +440,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setKingsportCentralHillDeckId',{objGUID})
+                GlobalVariables.call('setKingsportCentralHillDeckId',objGUID)
                 local KingsportCentralHillPosition = SetupVariablesNew.call('getKingsportCentralHillDeckPosition')
                 local KingsportCentralHillRotation = SetupVariablesNew.call('getKingsportCentralHillDeckRotation')
                 
@@ -457,7 +457,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local item = KingsportBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setKingsportSouthShoreDeckId',{objGUID})
+                GlobalVariables.call('setKingsportSouthShoreDeckId',objGUID)
                 local KingsportSouthShorePosition = SetupVariablesNew.call('getKingsportSouthShoreDeckPosition')
                 local KingsportSouthShoreRotation = SetupVariablesNew.call('getKingsportSouthShoreDeckRotation')
                 
@@ -474,7 +474,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 local item = KingsportBag.takeObject({guid = objGUID})
                 local objGUID = item.getGUID()
                 
-                SetupVariablesNew.call('setKingsportRiftMarkerBagid',{objGUID})
+                SetupVariablesNew.call('setKingsportRiftMarkerBagid',objGUID)
                 local KingsportRiftMarkerBagposition = SetupVariablesNew.call('getKingsportRiftMarkerBagpos')
                 
                 item.setPosition({KingsportRiftMarkerBagposition[1],KingsportRiftMarkerBagposition[2],KingsportRiftMarkerBagposition[3]})
@@ -489,7 +489,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
                 
                 local objGUID = item.getGUID()
                 
-                GlobalVariables.call('setKingsportRiftProgressMarkerBagid',{objGUID})
+                GlobalVariables.call('setKingsportRiftProgressMarkerBagid',objGUID)
                 
                 local KingsportRiftProgressTokenPosition
                 if KingsportSolo == true or DunwichKingsport == true then

@@ -49,7 +49,6 @@ function onLoad(saveState)
     self.createButton(ShuffleUptownButton)
     self.createButton(ShuffleSouthsideButton)
     
-    --FixHandZones()
     
     if saveState ~= "" then
         
@@ -70,9 +69,14 @@ function onLoad(saveState)
         local GlobalVariablesId = '7fc89f'
         local GlobalVariables = getObjectFromGUID(GlobalVariablesId) 
         local isSetupPerformed = GlobalVariables.call('getisSetupPerformed')
-        
+
         if isSetupPerformed == true then
       
+            Global.UI.hide("SetupWindow") 
+            Global.UI.setAttribute("SetupWindow", "active", false)
+            Global.UI.setAttribute("SetupShow", "active", false)
+            maximize()
+            
             InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
             KingsportSet = GlobalVariables.call('isKingsportSet')
             DunwichSet = GlobalVariables.call('isDunwichSet')
@@ -97,13 +101,15 @@ function onLoad(saveState)
             end
         else
             minimize()
+            UI.setAttribute("ArkhamStatusShow", "active", false)
         end
 
     else    
         players = {}
         nrPlayers = 0
         onLoadGetMythos = false
-        minimized = true
+        minimize()
+        UI.setAttribute("ArkhamStatusShow", "active", false)
     end
     
     
@@ -120,7 +126,7 @@ function onUpdate ()
     
     if minimized == false then
         if getisSetupPerformed ~= nil then
-            if getisSetupPerformed[1] == true then
+            if getisSetupPerformed == true then
                 numberFrames = numberFrames + 1
                 if  numberFrames > 60 then
                     
@@ -270,7 +276,6 @@ function onUpdate ()
                     
                     --Ancient Whispers
                     if isPharaohSet == true then
-                        --UI.setAttribute("AncientWhispers","visibility", VisibleToAll)
                         local AncientWhispersArray = SetNotesXML.call('GetAncientWhipers')
                         UI.setAttribute("AncientWhispers1Place","Text", AncientWhispersArray[1])
                         UI.setAttribute("AncientWhispers1Place","color", AncientWhispersArray[2])
@@ -435,49 +440,6 @@ function removePlayer(guid)
     if nrPlayers > 0 then
         nrPlayers = nrPlayers - 1
     end
-end
-
--- Make Sure Hand Zones are where they're supposed to be
-function FixHandZones()
-    local RotationY = 270
-    local Y = 4.55
-    
-    local playerList = Player.getAvailableColors()
-    for _, colour in ipairs(playerList) do
-        local pramsOLD = Player[colour].getHandTransform()
-        
-        if colour == "White" then
-            pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-            ,rotation={0,RotationY,0}
-            ,scale={15.50, 5.40, 0.82}
-        }
-        Player[colour].setHandTransform(pramsNew, 1)
-    elseif colour == "Blue" then
-        pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-        ,rotation={0,RotawtionY,0}
-        ,scale={15.50, 5.40, 0.82}
-    }
-    Player[colour].setHandTransform(pramsNew, 1)
-elseif colour == "Green" then
-    pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-    ,rotation={0,RotationY,0}
-    ,scale={15.50, 5.40, 0.82}
-}
-Player[colour].setHandTransform(pramsNew, 1)
-elseif colour == "Teal" then
-    pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-    ,rotation={0,RotationY,0}
-    ,scale={15.50, 5.40, 0.82}
-}
-Player[colour].setHandTransform(pramsNew, 1)
-else
-    pramsNew = {position={pramsOLD.position.x, Y, pramsOLD.position.z}
-    ,rotation={0,0,0}
-    ,scale={15.50, 5.40, 0.82}
-}
-Player[colour].setHandTransform(pramsNew, 1)
-end
-end
 end
 
 -- Function to minimize the window

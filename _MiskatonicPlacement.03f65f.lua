@@ -145,7 +145,7 @@ function AddOnTop()
             foundTag = true 
             
             local InnsmouthFactoryDeckid = GlobalVariables.call('getInnsmouthFactoryDeckid')
-            local InnsmouthFactoryDeck = getObjectFromGUID(InnsmouthFactoryDeckid[1])            
+            local InnsmouthFactoryDeck = getObjectFromGUID(InnsmouthFactoryDeckid)            
             InnsmouthFactoryDeck.putObject(obj)
 
             InnsmouthFactoryDeck.setName('Factory District')
@@ -157,7 +157,7 @@ function AddOnTop()
             foundTag = true 
 
             local InnsmouthShoreDeckid = GlobalVariables.call('getInnsmouthShoreDeckid')
-            local InnsmouthShoreDeck = getObjectFromGUID(InnsmouthShoreDeckid[1])
+            local InnsmouthShoreDeck = getObjectFromGUID(InnsmouthShoreDeckid)
             InnsmouthShoreDeck.putObject(obj)            
 
             InnsmouthShoreDeck.setName('Innsmouth Shore')
@@ -169,7 +169,7 @@ function AddOnTop()
             foundTag = true
 
             local InnsmouthChurchDeckid = GlobalVariables.call('getInnsmouthChurchDeckid')
-            local InnsmouthChurchDeck = getObjectFromGUID(InnsmouthChurchDeckid[1])            
+            local InnsmouthChurchDeck = getObjectFromGUID(InnsmouthChurchDeckid)            
             InnsmouthChurchDeck.putObject(obj)  
 
             InnsmouthChurchDeck.setName('Church Green')
@@ -181,7 +181,7 @@ function AddOnTop()
             foundTag = true                  
             
             local KingsportHeadDeckid = GlobalVariables.call('getKingsportHeadDeckId')
-            local KingsportHeadDeck = getObjectFromGUID(KingsportHeadDeckid[1])            
+            local KingsportHeadDeck = getObjectFromGUID(KingsportHeadDeckid)            
             KingsportHeadDeck.putObject(obj) 
 
             KingsportHeadDeck.setName('Kingsport Head')
@@ -194,7 +194,7 @@ function AddOnTop()
             foundTag = true              
             
             local KingsportHarborsideDeckid = GlobalVariables.call('getKingsportHarborsideDeckId')
-            local KingsportHarborsideDeck = getObjectFromGUID(KingsportHarborsideDeckid[1])             
+            local KingsportHarborsideDeck = getObjectFromGUID(KingsportHarborsideDeckid)             
             KingsportHarborsideDeck.putObject(obj)             
 
             KingsportHarborsideDeck.setName('Harborside')
@@ -206,7 +206,7 @@ function AddOnTop()
             foundTag = true            
             
             local KingsportCentralHillDeckid = GlobalVariables.call('getKingsportCentralHillDeckId')
-            local KingsportCentralHillDeck = getObjectFromGUID(KingsportCentralHillDeckid[1])             
+            local KingsportCentralHillDeck = getObjectFromGUID(KingsportCentralHillDeckid)             
             KingsportCentralHillDeck.putObject(obj) 
 
             KingsportCentralHillDeck.setName('Central Hill')
@@ -218,7 +218,7 @@ function AddOnTop()
             foundTag = true 
             
             local KingsportSouthShoreDeckid = GlobalVariables.call('getKingsportSouthShoreDeckId')
-            local KingsportSouthShoreDeck = getObjectFromGUID(KingsportSouthShoreDeckid[1])             
+            local KingsportSouthShoreDeck = getObjectFromGUID(KingsportSouthShoreDeckid)             
             KingsportSouthShoreDeck.putObject(obj) 
 
             KingsportSouthShoreDeck.setName('South Shore')
@@ -230,8 +230,7 @@ function AddOnTop()
             foundTag = true           
                   
             local DunwichVillageCommonsDeckid = GlobalVariables.call('getDunwichVillageCommonsDeckId')
-            log(DunwichVillageCommonsDeckid)
-            local DunwichVillageCommonsDeck = getObjectFromGUID(DunwichVillageCommonsDeckid[1])               
+            local DunwichVillageCommonsDeck = getObjectFromGUID(DunwichVillageCommonsDeckid)               
             DunwichVillageCommonsDeck.putObject(obj) 
 
             DunwichVillageCommonsDeck.setName('Village Commons')
@@ -243,7 +242,7 @@ function AddOnTop()
             foundTag = true            
           
             local DunwichBackwoodsDeckid = GlobalVariables.call('getDunwichBackwoodsDeckId')
-            local DunwichBackwoodsDeck = getObjectFromGUID(DunwichBackwoodsDeckid[1])             
+            local DunwichBackwoodsDeck = getObjectFromGUID(DunwichBackwoodsDeckid)             
             DunwichBackwoodsDeck.putObject(obj)
 
             DunwichBackwoodsDeck.setName('Backwoods Country')
@@ -255,7 +254,7 @@ function AddOnTop()
             foundTag = true             
                
             local DunwichBlastedHeathDeckid = GlobalVariables.call('getDunwichBlastedHeathDeckId')
-            local DunwichBlastedHeathDeck = getObjectFromGUID(DunwichBlastedHeathDeckid[1])              
+            local DunwichBlastedHeathDeck = getObjectFromGUID(DunwichBlastedHeathDeckid)              
             DunwichBlastedHeathDeck.putObject(obj)            
 
             DunwichBlastedHeathDeck.setName('Blasted Heath')

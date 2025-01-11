@@ -332,7 +332,7 @@ function SetNewGoatComponentsOnTable()
                 foundTag = true 
 
                 local item = GoatBag.takeObject({guid = objGUID})
-                SetupVariablesNew.call('setGoatMonsterBagId',{objGUID})
+                SetupVariablesNew.call('setGoatMonsterBagId',objGUID)
                 local pos = SetupVariablesNew.call('getGoatMonsterBagPos')
                 
                 -- look up the position based on the guid
@@ -346,7 +346,7 @@ function SetNewGoatComponentsOnTable()
                     
                     local item = GoatBag.takeObject({guid = objGUID})
                                     
-                    GlobalVariables.call('setGoatEncountersDeckid',{objGUID})
+                    GlobalVariables.call('setGoatEncountersDeckid',objGUID)
                     local GoatEncountersDeckPosition = SetupVariablesNew.call('getGoatEncountersDeckPos')
                     local GoatEncountersDeckRotation = SetupVariablesNew.call('getGoatEncountersDeckRot')
                     
@@ -363,7 +363,7 @@ function SetNewGoatComponentsOnTable()
                     
                     local item = GoatBag.takeObject({guid = objGUID})
                                     
-                    GlobalVariables.call('setGoatMembershipDeckid',{objGUID})
+                    GlobalVariables.call('setGoatMembershipDeckid',objGUID)
                     local GoatMembershipDeckPosition = SetupVariablesNew.call('getGoatMembershipDeckPos')
                     local GoatMembershipDeckRotation = SetupVariablesNew.call('getGoatMembershipDeckRot')
                     
@@ -378,7 +378,7 @@ function SetNewGoatComponentsOnTable()
                 
                 local item = GoatBag.takeObject({guid = objGUID})
                                 
-                GlobalVariables.call('setGoatGreenCorruptionDeckId',{objGUID})
+                GlobalVariables.call('setGoatGreenCorruptionDeckId',objGUID)
                 local GoatGreenCorruptionDeckPosition = SetupVariablesNew.call('getGoatGreenCorruptionDeckPos')
                 local GoatGreenCorruptionDeckRotation = SetupVariablesNew.call('getGoatGreenCorruptionDeckRot')
                 
@@ -396,7 +396,7 @@ function SetNewGoatComponentsOnTable()
                 
                 local item = GoatBag.takeObject({guid = objGUID})
                                 
-                GlobalVariables.call('setGoatRedCorruptionDeckid',{objGUID})
+                GlobalVariables.call('setGoatRedCorruptionDeckid',objGUID)
                 local GoatRedCorruptionDeckPosition = SetupVariablesNew.call('getGoatRedCorruptionDeckPos')
                 local GoatRedCorruptionDeckRotation = SetupVariablesNew.call('getGoatRedCorruptionDeckRot')
                 

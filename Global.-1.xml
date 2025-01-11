@@ -492,7 +492,7 @@
   <Button class="SetupButton" textColor="rgba(0, 0, 0, 1)" rectAlignment="MiddleCenter" padding="2 2 2 2" width="160" height="32" onClick="19615d/setupButtonClicked"/>
 </Defaults>
 
-<Panel class="SetupWindow" id="SetupWindow">
+<Panel class="SetupWindow" id="SetupWindow" active="false">
   <Panel class="TopBarSetup" id="TopBarSetupWindow">
     <Text id="SetupTitle" class="SetupTitle" text="Setup" />
     <Button id="minimizeSetupButton" class="topButtonsSetup" textColor="#000000" text="_"

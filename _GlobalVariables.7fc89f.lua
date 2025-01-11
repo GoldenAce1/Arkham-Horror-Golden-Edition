@@ -35,7 +35,8 @@ local Board_Green_Epic_Battle_deck_id = 'e78b6c'
 local Board_Retainer_Deck_Id = '99985f'
 local Board_Blessing_Curse_Deck_Id = '9dab84'
 local Silver_Twilight_Lodge_Deck_Id = 'c211ef'
-
+local Board_Deputy_deck_id = 'fe2337'
+ 
 local Board_Gate_Bag_id = '8c026b'
 local Board_Monster_Bag_id ='f9fe2d'
 local Board_Mask_Monster_Bag_Id = '390884'
@@ -72,7 +73,7 @@ local Board_Rail_Pass_Discard = {24.96, 0.60, 21.18}
 local Board_Magical_Effect_Discard = {20.60, 1.01, 26.70}
 local Board_Silver_Twilight_Lodge_Discard = {20.56, 1.01, 23.91}
 local Board_Retainer_Discard = {20.29, 1.01, 12.83}
-local Board_Relationship_Discard = {47.86, 1.01, 16.49}
+local Board_Relationship_Discard = {45.70, 0.57, 5.73}
 local Pharaoh_Detriments_Discard = {43.77, 1.01, 10.74}
 local Pharaoh_Benefits_Discard = {43.80, 1.01, 7.83}
 local Goat_Corruption_Discard = {47.97, 0.59, 22.33}
@@ -110,6 +111,7 @@ local Dunwich_Condition_Deck_id = ''
 local Dunwich_Sheldon_Gang_Deck_id = ''
 local Dunwich_Rail_Pass_Deck_id = ''
 local Dunwich_Horror_Deck_id = ''
+local Dunwich_Horror_Deck_Discard = {45.93, 0.57, 20.99}
 local Dunwich_Horror_Token_id = '9637e5'
 local Dunwich_Horror_Monster_id = '2afa8a'
 local Dunwich_Village_Commons_Deck_id = ''
@@ -368,31 +370,7 @@ function onLoad(saveState)
         DunwichSmallCardsOnly = false    
         isSetupPerformed = false     
     end
-    --TEST
-    --[[     for i, player in ipairs(players) do
-        print("Player ", players[i])
-    end   --]]      
---[[     LurkerSet = false
-    LurkerGateSet = false
-    PharaohSet = false
-    GoatSet = false
-    YellowSet = false
-    InnsmouthSet = false
-    KingsportSet = false
-    DunwichSet = false
-    MiskatonicSet = false
-    DunwichMonsterOnly = false
-    InnsmouthMonsterOnly = false
-    KingsportMonsterOnly = false
-    GoatMonsterOnly = false
-    YellowOriginalActs = false
-    LurkerSmallCardsOnly = false
-    PharaohSmallCardsOnly = false
-    GoatSmallCardsOnly = false
-    YellowSmallCardsOnly = false
-    InnsmouthSmallCardsOnly = false
-    KingsportSmallCardsOnly = false
-    DunwichSmallCardsOnly = false       --]]
+
 end
 
 --used to return the location color for the XML
@@ -987,6 +965,10 @@ function getBankLoanId()
     return Board_Bank_Loan_deck_id
 end
 
+function getDeputyOfArkhamDeckId()
+    return Board_Deputy_deck_id
+end
+
 function getBoardRetainerDeckId()
     return Board_Retainer_Deck_Id
 end
@@ -998,6 +980,15 @@ end
 function getSilverTwilightLodgeDeckId()
     return Silver_Twilight_Lodge_Deck_Id
 end
+
+function getBoardInjurydeckId()
+    return Board_Injury_deck_id
+end
+
+function getBoardMadnessdeckId()
+    return Board_Madness_deck_id
+end
+
 
 --------------------- Elements to put in discard pile -------------------------
 function getBoardCommonItemDiscard()
@@ -1248,6 +1239,10 @@ end
 
 function getDunwichHorrorTokenid()
     return Dunwich_Horror_Token_id
+end
+
+function getDunwichHorrorDeckDiscard()
+    return Dunwich_Horror_Deck_Discard
 end
 
 function getDunwichVillageCommonsDeckId()

@@ -100,7 +100,7 @@ function SetNewInnsmouthMonstersOnTable()
                 foundTag = true 
 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
-                SetupVariablesNew.call('setInnsmouthMonsterbagid',{objGUID})
+                SetupVariablesNew.call('setInnsmouthMonsterbagid',objGUID)
                 
                 local pos = SetupVariablesNew.call('getInnsmouthMonsterbagpos')
                 
@@ -336,7 +336,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 foundTag = true 
 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
-                SetupVariablesNew.call('setInnsmouthMonsterbagid',{objGUID})
+                SetupVariablesNew.call('setInnsmouthMonsterbagid',objGUID)
                 
                 local pos = SetupVariablesNew.call('getInnsmouthMonsterbagpos')
                 
@@ -350,7 +350,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
-                GlobalVariables.call('setInnsmouthLookDeckid',{objGUID})
+                GlobalVariables.call('setInnsmouthLookDeckid',objGUID)
                 local InnsmouthLookDeckpos = SetupVariablesNew.call('getInnsmouthLookDeckpos')
                 local InnsmouthLookDeckrot = SetupVariablesNew.call('getInnsmouthLookDeckrot')
 
@@ -367,7 +367,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
                 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
-                GlobalVariables.call('setInnsmouthFactoryDeckid',{objGUID})
+                GlobalVariables.call('setInnsmouthFactoryDeckid',objGUID)
                 local InnsmouthFactoryPosition = SetupVariablesNew.call('getInnsmouthFactoryDeckpos')
                 local InnsmouthFactoryRotation = SetupVariablesNew.call('getInnsmouthFactoryDeckrot')
 
@@ -384,7 +384,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
-                GlobalVariables.call('setInnsmouthShoreDeckid',{objGUID})
+                GlobalVariables.call('setInnsmouthShoreDeckid',objGUID)
                 local InnsmouthShorePosition = SetupVariablesNew.call('getInnsmouthShoreDeckpos')
                 local InnsmouthShoreRotation = SetupVariablesNew.call('getInnsmouthShoreDeckrot')
 
@@ -401,7 +401,7 @@ function SetNewInnsmouthComponentsOnTable(LurkerGateSet)
 
                 local item = InnsmouthBag.takeObject({guid = objGUID})
 
-                GlobalVariables.call('setInnsmouthChurchDeckid',{objGUID})
+                GlobalVariables.call('setInnsmouthChurchDeckid',objGUID)
                 local InnsmouthChurchPosition = SetupVariablesNew.call('getInnsmouthChurchDeckpos')
                 local InnsmouthChurchRotation = SetupVariablesNew.call('getInnsmouthChurchDeckrot')
 

@@ -273,27 +273,17 @@ function boardBagsRandomizer()
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
     Board_Gate_Bag.randomize()
 
---[[     if LurkerGateSet == false then
-        local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
-        local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-        Board_Gate_Bag.randomize()
-    else
-        local Board_Gate_Bag_id = SetupVariablesNew.call('getLurkerGateMarkerBagId')
-        local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-        Board_Gate_Bag.randomize()
-    end --]]
-
     local Board_Monster_Bag_Id = GlobalVariables.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
     Board_Monster_Bag.randomize()
 
     if KingsportSet == true then
         local KingsportRiftProgressBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-        local KingsportRiftProgressBag = getObjectFromGUID(KingsportRiftProgressBagId[1])
+        local KingsportRiftProgressBag = getObjectFromGUID(KingsportRiftProgressBagId)
         KingsportRiftProgressBag.randomize()
 
         local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
         KingsportRiftMarkerBag.randomize()
     end
 
@@ -313,7 +303,7 @@ function Finisher()
     GlobalVariables = getObjectFromGUID('7fc89f')
 
     function coinsideUnstableLocations()
-        waitFrames(100)
+        waitFrames(60)
         --Placing Clue Tokens
         UnstableLocations()
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -347,7 +337,8 @@ function Finisher()
         Global.UI.setAttribute("KingsportRiftStatus","visibility", VisibleToAll)
     end    
 
-    GlobalVariables.call('setisSetupPerformed', {true})
+    Global.call('maximize')
+    GlobalVariables.call('setisSetupPerformed',true)
 
 end
 

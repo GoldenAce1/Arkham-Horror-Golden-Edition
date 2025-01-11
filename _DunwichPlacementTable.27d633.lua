@@ -261,7 +261,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
-                SetupVariablesNew.call('setDunwichMonsterbagid',{objGUID}) 
+                SetupVariablesNew.call('setDunwichMonsterbagid',objGUID) 
                 local pos = SetupVariablesNew.call('getDunwichMonsterbagpos',{objGUID})
                 
                 -- look up the position based on the guid
@@ -273,7 +273,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
-                GlobalVariables.call('setDunwichHorrorDeckId',{objGUID})
+                GlobalVariables.call('setDunwichHorrorDeckId',objGUID)
                 local DunwichBlastedHeathPosition = SetupVariablesNew.call('getDunwichHorrorDeckPos')
                 local DunwichBlastedHeathRotation = SetupVariablesNew.call('getDunwichHorrorDeckDeckRot')
 
@@ -290,7 +290,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
-                GlobalVariables.call('setDunwichBlastedHeathDeckId',{objGUID})
+                GlobalVariables.call('setDunwichBlastedHeathDeckId',objGUID)
                 local DunwichBlastedHeathPosition = SetupVariablesNew.call('getDunwichBlastedHeathDeckPos')
                 local DunwichBlastedHeathRotation = SetupVariablesNew.call('getDunwichBlastedHeathDeckRot')
 
@@ -307,7 +307,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
-                GlobalVariables.call('setDunwichConditionDeckId',{objGUID})
+                GlobalVariables.call('setDunwichConditionDeckId',objGUID)
                 local DunwichConditionPosition = SetupVariablesNew.call('getDunwichConditionDeckPos')
                 local DunwichConditionRotation = SetupVariablesNew.call('getDunwichConditionDeckRot')
 
@@ -325,7 +325,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
               
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
-                GlobalVariables.call('setDunwichConditionDeckId',{objGUID})
+                GlobalVariables.call('setDunwichConditionDeckId',objGUID)
                 local DunwichConditionPosition = SetupVariablesNew.call('getDunwichConditionDeckPos')
                 local DunwichConditionRotation = SetupVariablesNew.call('getDunwichConditionDeckRot')
 
@@ -343,7 +343,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID() 
                 
-                GlobalVariables.call('setDunwichHorrorMonsterid',{objGUID})
+                GlobalVariables.call('setDunwichHorrorMonsterid',objGUID)
 
                 local DunwichMonsterPosition
                 if DunwichSolo == true then
@@ -363,7 +363,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
-                GlobalVariables.call('setDunwichSheldonGangDeckId',{objGUID})
+                GlobalVariables.call('setDunwichSheldonGangDeckId',objGUID)
                 local DunwichSheldonGangPosition = SetupVariablesNew.call('getDunwichSheldonGangDeckPos')
                 local DunwichSheldonGangRotation = SetupVariablesNew.call('getDunwichSheldonGangDeckRot')
 
@@ -380,7 +380,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
-                SetupVariablesNew.call('setDunwichGateMarkerBagid',{objGUID}) 
+                SetupVariablesNew.call('setDunwichGateMarkerBagid',objGUID) 
                 local pos = SetupVariablesNew.call('getDunwichGateMarkerBagpos',{objGUID})
                 
                 -- look up the position based on the guid
@@ -390,7 +390,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             -- The Three tokens
             if tag == 'Dunwich Horror Token' then
                 foundTag = true
-                GlobalVariables.call('setDunwichHorrorTokenid',{objGUID})
+                GlobalVariables.call('setDunwichHorrorTokenid',objGUID)
 
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                 
@@ -412,7 +412,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                 
-                GlobalVariables.call('setDunwichVillageCommonsDeckId',{objGUID})
+                GlobalVariables.call('setDunwichVillageCommonsDeckId',objGUID)
                 local DunwichVillageCommonsPosition = SetupVariablesNew.call('getDunwichVillageCommonsDeckPos')
                 local DunwichVillageCommonsRotation = SetupVariablesNew.call('getDunwichVillageCommonsDeckRot')
 
@@ -428,7 +428,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
-                GlobalVariables.call('setDunwichBackwoodsDeckId',{objGUID})
+                GlobalVariables.call('setDunwichBackwoodsDeckId',objGUID)
                 local DunwichBackwoodsPosition = SetupVariablesNew.call('getDunwichBackwoodsDeckPos')
                 local DunwichBackwoodsRotation = SetupVariablesNew.call('getDunwichBackwoodsDeckRot')
 

@@ -302,7 +302,7 @@ function SetNewYellowComponentsOnTable()
                     
                     local item = YellowBag.takeObject({guid = objGUID})
                                     
-                    GlobalVariables.call('setYellowActsDeckid',{objGUID})
+                    GlobalVariables.call('setYellowActsDeckid',objGUID)
                     local YellowActsDeckPosition = SetupVariablesNew.call('getYellowActsDeckpos')
                     local YellowActsDeckRotation = SetupVariablesNew.call('getYellowActsDeckrot')
                     
@@ -320,7 +320,7 @@ function SetNewYellowComponentsOnTable()
                     
                     local item = YellowBag.takeObject({guid = objGUID})
                                     
-                    GlobalVariables.call('setYellowOriginalActsDeckid',{objGUID})
+                    GlobalVariables.call('setYellowOriginalActsDeckid',objGUID)
                     local YellowOriginalActsPosition = SetupVariablesNew.call('getYellowOriginalActsDeckpos')
                     local YellowOriginalActsRotation = SetupVariablesNew.call('getYellowOriginalActsDeckrot')
                     
@@ -336,7 +336,7 @@ function SetNewYellowComponentsOnTable()
                 
                 local item = YellowBag.takeObject({guid = objGUID})
                                 
-                GlobalVariables.call('setYellowMagicalEffectDeckid',{objGUID})
+                GlobalVariables.call('setYellowMagicalEffectDeckid',objGUID)
                 local YellowMagicalEffectPosition = SetupVariablesNew.call('getYellowMagicalEffectDeckpos')
                 local YellowMagicalEffectRotation = SetupVariablesNew.call('getYellowMagicalEffectDeckrot')
                 

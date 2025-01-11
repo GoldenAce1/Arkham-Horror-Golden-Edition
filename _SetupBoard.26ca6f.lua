@@ -88,7 +88,7 @@ function mixItAllUp()
      function coinsideSetupLocations()
         waitFrames(20)
         Finisher.call('SetupLocations')
-        waitFrames(260)
+        waitFrames(30)
         Finisher.call('PlaceLocks')
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
     end
@@ -129,12 +129,12 @@ function mixItAllUp()
         -- Set GreenCorruption Deck on top of the Red Deck
 
         local Goat_Red_Corruption_Deck_id = GlobalVariables.call('getGoatRedCorruptionDeckid')
-        local Goat_Red_Corruption_Deck = getObjectFromGUID(Goat_Red_Corruption_Deck_id[1])
+        local Goat_Red_Corruption_Deck = getObjectFromGUID(Goat_Red_Corruption_Deck_id)
         Goat_Red_Corruption_Deck.setName("Corruption Deck")
         Goat_Red_Corruption_Deck.randomize()
 
         local Goat_Green_Corruption_Deck_Id = GlobalVariables.call('getGoatGreenCorruptionDeckId')
-        local Goat_Green_Corruption_Deck = getObjectFromGUID(Goat_Green_Corruption_Deck_Id[1])
+        local Goat_Green_Corruption_Deck = getObjectFromGUID(Goat_Green_Corruption_Deck_Id)
         Goat_Green_Corruption_Deck.setName("Corruption Deck")
         Goat_Green_Corruption_Deck.randomize()
 

@@ -505,6 +505,10 @@ function setupButtonClicked()
     --Remove the Setup button
     -- self.removeButton(43)
     GlobalVariables.call('setisSetupPerformed', {false})
+    Global.UI.hide("SetupWindow") 
+    Global.UI.setAttribute("SetupWindow", "active", false)
+    Global.UI.setAttribute("SetupShow", "active", false)
+    
     CreateSetup.call('performSetup')
 end
 

@@ -209,7 +209,7 @@ function SetNewPharaohComponentsOnTable()
                 
                 local item = PharaohBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setPharaohExhibitEncounterDeckId',{objGUID})
+                GlobalVariables.call('setPharaohExhibitEncounterDeckId',objGUID)
                 local PharaohExhibitEncounterDeckpos = SetupVariablesNew.call('getPharaohExhibitEncounterDeckpos')
                 local PharaohExhibitEncounterDeckrot = SetupVariablesNew.call('getPharaohExhibitEncounterDeckrot')
                 
@@ -226,7 +226,7 @@ function SetNewPharaohComponentsOnTable()
                 
                 local item = PharaohBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setPharaohExhibitItemDeckid',{objGUID})
+                GlobalVariables.call('setPharaohExhibitItemDeckid',objGUID)
                 local PharaohExhibitItemDeckpos = SetupVariablesNew.call('getPharaohExhibitItemDeckpos')
                 local PharaohExhibitItemDeckrot = SetupVariablesNew.call('getPharaohExhibitItemDeckrot')
                 
@@ -243,7 +243,7 @@ function SetNewPharaohComponentsOnTable()
                 
                 local item = PharaohBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setPharaohBenefitsDeckid',{objGUID})
+                GlobalVariables.call('setPharaohBenefitsDeckid',objGUID)
                 local PharaohBenefitsDeckpos = SetupVariablesNew.call('getPharaohBenefitsDeckpos')
                 local PharaohBenefitsDeckrot = SetupVariablesNew.call('getPharaohBenefitsDeckrot')
                 
@@ -259,7 +259,7 @@ function SetNewPharaohComponentsOnTable()
                 
                 local item = PharaohBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setPharaohDetrimentsDeckid',{objGUID})
+                GlobalVariables.call('setPharaohDetrimentsDeckid',objGUID)
                 local PharaohDetrimentsDeckpos = SetupVariablesNew.call('getPharaohDetrimentsDeckpos')
                 local PharaohDetrimentsDeckrot = SetupVariablesNew.call('getPharaohDetrimentsDeckrot')
                 
@@ -277,7 +277,7 @@ function SetNewPharaohComponentsOnTable()
                 
                 local item = PharaohBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setPharaohAncientWhispersTokenId',{objGUID})
+                GlobalVariables.call('setPharaohAncientWhispersTokenId',objGUID)
                 local PharaohAncientWhispersTokenpos = SetupVariablesNew.call('getPharaohAncientWhispersTokenpos')
                 local PharaohAncientWhispersTokenrot = SetupVariablesNew.call('getPharaohAncientWhispersTokenrot')
                 
@@ -294,7 +294,7 @@ function SetNewPharaohComponentsOnTable()
                 
                 local item = PharaohBag.takeObject({guid = objGUID})
                 
-                GlobalVariables.call('setPharaohPatrolMarkerId',{objGUID})
+                GlobalVariables.call('setPharaohPatrolMarkerId',objGUID)
                 local PharaohPatrolMarkerpos = SetupVariablesNew.call('getPharaohPatrolMarkerpos')
                 local PharaohPatrolMarkerrot = SetupVariablesNew.call('getPharaohPatrolMarkerrot')
                 

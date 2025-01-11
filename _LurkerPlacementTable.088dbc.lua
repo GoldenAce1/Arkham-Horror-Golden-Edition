@@ -293,7 +293,7 @@ function SetNewLurkerComponentsOnTable()
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
-                SetupVariablesNew.call('setLurkerGateMarkerBagId',{objGUID})
+                SetupVariablesNew.call('setLurkerGateMarkerBagId',objGUID)
                 local LurkerGateMarkerBagpos = SetupVariablesNew.call('getLurkerGateMarkerBagpos')                
                 
                 item.setPosition(LurkerGateMarkerBagpos)
@@ -310,7 +310,7 @@ function SetNewLurkerComponentsOnTable()
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
-                SetupVariablesNew.call('setLurkerKingGateMarkerBagId',{objGUID})
+                SetupVariablesNew.call('setLurkerKingGateMarkerBagId',objGUID)
                 local LurkerKingGateMarkerBagpos = SetupVariablesNew.call('getLurkerKingGateMarkerBagpos')                
                 
                 item.setPosition(LurkerKingGateMarkerBagpos)
@@ -327,7 +327,7 @@ function SetNewLurkerComponentsOnTable()
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
-                SetupVariablesNew.call('setLurkerDunwGateMarkerBagId',{objGUID})
+                SetupVariablesNew.call('setLurkerDunwGateMarkerBagId',objGUID)
                 local LurkerDunwGateMarkerBagpos = SetupVariablesNew.call('getLurkerDunwGateMarkerBagpos')
                 
                 item.setPosition(LurkerDunwGateMarkerBagpos)
@@ -354,7 +354,6 @@ end
 
 function SetLurkerGatesOnTable()
     
-    local LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
     local KingsportSet = GlobalVariables.call('isKingsportSet')
     local DunwichSet = GlobalVariables.call('isDunwichSet')    
     
@@ -379,7 +378,6 @@ function SetLurkerGatesOnTable()
             
             if tag == 'Lurker Arkham Gate' then
                 foundTag = true                
-                if LurkerGateSet == true then
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
@@ -391,12 +389,11 @@ function SetLurkerGatesOnTable()
                 item.setName('Lurker Arkham Gate Markers')
                 item.setDescription('The Lurker at the Threshold')                 
                 item.randomize()
-                end
             end
             
             if tag == 'Lurker Kingsport Gate' then
                 foundTag = true
-                if LurkerGateSet == true  and KingsportSet == true then
+                if KingsportSet == true then
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
@@ -413,7 +410,7 @@ function SetLurkerGatesOnTable()
             
             if tag == 'Lurker Dunwich Gate' then
                 foundTag = true                
-                if LurkerGateSet == true  and DunwichSet == true then
+                if DunwichSet == true then
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 

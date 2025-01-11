@@ -1,5 +1,5 @@
---local setupVariablesId = '2a8dee'
 local GlobalVariablesId = '7fc89f'
+GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
 local InnsmouthVariablesId = '5c39a4'
 local DunwichVariablesId = '5932f9'
@@ -128,6 +128,13 @@ function PerformSpecialDiscard(obj)
         obj.setPosition({GoatMembershipDiscardPosition[1], GoatMembershipDiscardPosition[2] + 3, GoatMembershipDiscardPosition[3]})
         obj.setRotation({0,90,0})
     end
+
+    if ObjName == "Dunwich Horror" then
+        local DunwichHorrorDiscardPosition = GlobalVariables.call('getDunwichHorrorDeckDiscard')
+        obj.setPosition({DunwichHorrorDiscardPosition[1], DunwichHorrorDiscardPosition[2] + 3, DunwichHorrorDiscardPosition[3]})
+        obj.setRotation({0,270,0})
+    end
+
 end
 
 -- Tee hee... They Broke up!
@@ -297,20 +304,13 @@ end
 function PerformGateDiscard(obj)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
---[[     local ControlPanelVariables = getObjectFromGUID('bf1ea5')
-    LurkerGateSet = ControlPanelVariables.call('isLurkerGateSet') --]]
     LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
 
     local Board_Gate_Bag = ''
 
---[[     if LurkerGateSet == false then
+        --Whether Lurker gates or Normal gates, it gets the gate bag. Lurker gates bag replaces Normal Gates Bag
         local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
         Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
-    else --]]
-        local LurkerVariables = getObjectFromGUID('edd1ef')
-        local Board_Gate_Bag_id = LurkerVariables.call('getLurkerGateMarkerBagId')
-        Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
---[[     end --]]
 
     function GateBagcoinside()
         Board_Gate_Bag.putObject(obj)
@@ -455,9 +455,8 @@ function PerformNorthsideDeckDiscard(obj)
     startLuaCoroutine(self, "Northsidecoinside") --must use this way to make coroutine in order to wait frames
 end
 
-function PerformFactoryDistrictDeckDiscard(obj)
-    local InnsmouthVariables = getObjectFromGUID(InnsmouthVariablesId)
-    local FactoryDistrictDeckId = InnsmouthVariables.call('getInnsmouthFactoryDeckId')
+function PerformFactoryDistrictDeckDiscard(obj) 
+    local FactoryDistrictDeckId = GlobalVariables.call('getInnsmouthFactoryDeckId')
     local FactoryDistrictDeck = getObjectFromGUID(FactoryDistrictDeckId)
 
     function FactoryDistrictcoinside()
@@ -470,8 +469,8 @@ function PerformFactoryDistrictDeckDiscard(obj)
 end
 
 function PerformChurchGreenDeckDiscard(obj)
-    local InnsmouthVariables = getObjectFromGUID(InnsmouthVariablesId)
-    local ChurchGreenDeckId = InnsmouthVariables.call('getInnsmouthChurchDeckId')
+    
+    local ChurchGreenDeckId = GlobalVariables.call('getInnsmouthChurchDeckId')
     local ChurchGreenDeck = getObjectFromGUID(ChurchGreenDeckId)
 
     function ChurchGreencoinside()
@@ -484,8 +483,7 @@ function PerformChurchGreenDeckDiscard(obj)
 end
 
 function PerformInnsmouthShoreDeckDiscard(obj)
-    local InnsmouthVariables = getObjectFromGUID(InnsmouthVariablesId)
-    local InnsmouthShoreDeckId = InnsmouthVariables.call('getInnsmouthShoreDeckId')
+    local InnsmouthShoreDeckId = GlobalVariables.call('getInnsmouthShoreDeckId')
     local InnsmouthShoreDeck = getObjectFromGUID(InnsmouthShoreDeckId)
 
     function InnsmouthShorecoinside()
@@ -498,8 +496,7 @@ function PerformInnsmouthShoreDeckDiscard(obj)
 end
 
 function PerformVillageCommonsDeckDiscard(obj)
-    local DunwichVariables = getObjectFromGUID(DunwichVariablesId)
-    local VillageCommonsDeckId = DunwichVariables.call('getDunwichVillageCommonsDeckId')
+    local VillageCommonsDeckId = GlobalVariables.call('getDunwichVillageCommonsDeckId')
     local VillageCommonsDeck = getObjectFromGUID(VillageCommonsDeckId)
 
     function VillageCommonscoinside()
@@ -512,8 +509,7 @@ function PerformVillageCommonsDeckDiscard(obj)
 end
 
 function PerformBlastedHeathDeckDiscard(obj)
-    local DunwichVariables = getObjectFromGUID(DunwichVariablesId)
-    local BlastedHeathDeckId = DunwichVariables.call('getDunwichBlastedHeathDeckId')
+    local BlastedHeathDeckId = GlobalVariables.call('getDunwichBlastedHeathDeckId')
     local BlastedHeathDeck = getObjectFromGUID(BlastedHeathDeckId)
 
     function BlastedHeathcoinside()
@@ -526,8 +522,7 @@ function PerformBlastedHeathDeckDiscard(obj)
 end
 
 function PerformBackwoodsCountryDeckDiscard(obj)
-    local DunwichVariables = getObjectFromGUID(DunwichVariablesId)
-    local BackwoodsCountryDeckId = DunwichVariables.call('getDunwichBackwoodsDeckId')
+    local BackwoodsCountryDeckId = GlobalVariables.call('getDunwichBackwoodsDeckId')
     local BackwoodsCountryDeck = getObjectFromGUID(BackwoodsCountryDeckId)
 
     function BackwoodsCountrycoinside()
@@ -540,8 +535,7 @@ function PerformBackwoodsCountryDeckDiscard(obj)
 end
 
 function PerformCentralHillDeckDiscard(obj)
-    local KingsportVariables = getObjectFromGUID(KingsportVariablesId)
-    local CentralHillDeckId = KingsportVariables.call('getKingsportCentralHillDeckId')
+    local CentralHillDeckId = GlobalVariables.call('getKingsportCentralHillDeckId')
     local CentralHillDeck = getObjectFromGUID(CentralHillDeckId)
 
     function CentralHillcoinside()
@@ -554,8 +548,7 @@ function PerformCentralHillDeckDiscard(obj)
 end
 
 function PerformSouthShoreDeckDiscard(obj)
-    local KingsportVariables = getObjectFromGUID(KingsportVariablesId)
-    local SouthShoreDeckId = KingsportVariables.call('getKingsportSouthShoreDeckId')
+    local SouthShoreDeckId = GlobalVariables.call('getKingsportSouthShoreDeckId')
     local SouthShoreDeck = getObjectFromGUID(SouthShoreDeckId)
 
     function SouthShorecoinside()
@@ -568,8 +561,7 @@ function PerformSouthShoreDeckDiscard(obj)
 end
 
 function PerformHarborsideDeckDiscard(obj)
-    local KingsportVariables = getObjectFromGUID(KingsportVariablesId)
-    local HarborsideDeckId = KingsportVariables.call('getKingsportHarborsideDeckId')
+    local HarborsideDeckId = GlobalVariables.call('getKingsportHarborsideDeckId')
     local HarborsideDeck = getObjectFromGUID(HarborsideDeckId)
 
     function Harborsidecoinside()
@@ -582,8 +574,7 @@ function PerformHarborsideDeckDiscard(obj)
 end
 
 function PerformKingsportHeadDeckDiscard(obj)
-    local KingsportVariables = getObjectFromGUID(KingsportVariablesId)
-    local KingsportHeadDeckId = KingsportVariables.call('getKingsportHeadDeckId')
+    local KingsportHeadDeckId = GlobalVariables.call('getKingsportHeadDeckId')
     local KingsportHeadDeck = getObjectFromGUID(KingsportHeadDeckId)
 
     function KingsportHeadcoinside()
@@ -596,8 +587,6 @@ function PerformKingsportHeadDeckDiscard(obj)
 end
 
 function DistributeStuffInTrash(obj)
-
-    -- log(obj.tag)
 
     local description = obj.getDescription()
     local objname = obj.getName()
