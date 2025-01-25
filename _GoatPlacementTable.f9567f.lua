@@ -26,12 +26,12 @@ function SetNewGoatMonstersOnTable()
                 foundTag = true 
 
                 local item = GoatBag.takeObject({guid = objGUID})
-                SetupVariablesNew.call('setGoatMonsterBagId',{objGUID})
+                SetupVariablesNew.call('setGoatMonsterBagId',objGUID)
                 local pos = SetupVariablesNew.call('getGoatMonsterBagPos')
                 
                 -- look up the position based on the guid
                 item.setPosition(pos)   
-            end   
+            end  
             
             if foundTag == true then
                 break
@@ -119,7 +119,7 @@ function SetNewGoatSmallCardsOnTable()
                 local BoardAlliesDeckId = GlobalVariables.call('getBoardAlliesdeckId')
                 local BoardAlliesDeck = getObjectFromGUID(BoardAlliesDeckId)
                 BoardAlliesDeck.putObject(item)  
-            end             
+            end
             
             if foundTag == true then
                 break

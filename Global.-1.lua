@@ -69,9 +69,9 @@ function onLoad(saveState)
         local GlobalVariablesId = '7fc89f'
         local GlobalVariables = getObjectFromGUID(GlobalVariablesId) 
         local isSetupPerformed = GlobalVariables.call('getisSetupPerformed')
-
+        
         if isSetupPerformed == true then
-      
+            
             Global.UI.hide("SetupWindow") 
             Global.UI.setAttribute("SetupWindow", "active", false)
             Global.UI.setAttribute("SetupShow", "active", false)
@@ -87,6 +87,7 @@ function onLoad(saveState)
             end
             
             if InnsmouthSet then
+                UI.setAttribute("InnsmouthMartialLaw","visibility", VisibleToAll)
                 UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
                 UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)        
             end
@@ -103,7 +104,7 @@ function onLoad(saveState)
             minimize()
             UI.setAttribute("ArkhamStatusShow", "active", false)
         end
-
+        
     else    
         players = {}
         nrPlayers = 0
@@ -200,9 +201,8 @@ function onUpdate ()
                                 UI.setAttribute("DoomTokens","color", "#CA2C0C")
                             end
                         end
-                        CurrentDoomTokens = CurrentDoom                    
+                        CurrentDoom = CurrentDoomTokens                    
                     end
-                    
                     
                     -- # Monsters in Arkham
                     local MonstersInArkhamTokens = SetNotesXML.call('GetNumberMonstersInArkham')
@@ -283,17 +283,27 @@ function onUpdate ()
                     
                     -- # Feds raid Innsmouth Track and Deep ones Rising Track
                     if isInnsmouthSet == true then
+                        if CurrentDoom > 5 then
+                            UI.setAttribute("InnsmouthCurrentStatus","color", "#CA2C0C")
+                            UI.setAttribute("InnsmouthCurrentStatus","text", "Check if Martial Law")
+                        else
+                            if CurrentDoom > 2 and CurrentDoom <= 5 then
+                                UI.setAttribute("InnsmouthCurrentStatus","color", "#CAC00C")
+                                UI.setAttribute("InnsmouthCurrentStatus","text", "Martial Law imminent")
+                            else
+                                UI.setAttribute("InnsmouthCurrentStatus","color", "#346520")
+                                UI.setAttribute("InnsmouthCurrentStatus","text", "Normal")
+                            end
+                        end
                         
-                        local InnsmouthArray = SetNotesXML.call('GetNumberInnsmouthHorror')
-                        -- We press the button and it automatically starts searching for
-                        -- components that are not on the table
+                        local InnsmouthArray = SetNotesXML.call('GetNumberInnsmouthHorror')-- We press the button and it automatically starts searching for components that are not on the table
                         
-                        if InnsmouthArray ~= nil then
-                            -- Feds Raid Innsmouth Track
+                        if InnsmouthArray ~= nil then -- Feds Raid Innsmouth Track
+                            
                             if CurrentFedsRaid ~= InnsmouthArray[1] then
                                 UI.setAttribute("FedsRaidInnsmouthCluesNr","Text", InnsmouthArray[1])
-                                --Feds raid Innsmouth Track
-                                if InnsmouthArray[1] <= 1 then
+                                
+                                if InnsmouthArray[1] <= 1 then --Feds raid Innsmouth Track
                                     UI.setAttribute("FedsRaidInnsmouthCluesNr","color", "#CA2C0C")
                                 else
                                     if InnsmouthArray[1] > 1 and InnsmouthArray[1] <= 3 then
@@ -457,7 +467,7 @@ function maximize(player, value, id)
 end
 
 function Setup(player, value, id)
-    minimize(player, value, id)
+    --minimize(player, value, id)
     UI.show("SetupWindow")
 end
 

@@ -283,7 +283,7 @@ function SpawnPharaohLabels()
     -- Exhibit Encounter
 
     local text = spawnObject({
-        position = {36.72, 0.67, 13.10},
+        position = {36.75, 0.67, 17.10},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })
@@ -294,7 +294,7 @@ function SpawnPharaohLabels()
     -- Exhibit Item 
 
     local text = spawnObject({
-        position = {36.75, 0.67, 17.10},
+        position = {36.72, 0.67, 13.10},
         rotation = {90.00, 270.10, 0.00},
         type = '3DText'
     })

@@ -20,7 +20,8 @@ function placeLurkerBags()
     Board_Gate_Bag.setPosition(Board_Unused_Gates_Position)
     
     local LurkerGateMarkerBagId = SetupVariablesNew.call('getLurkerGateMarkerBagId')
-    local LurkerGateMarkerBag = getObjectFromGUID(LurkerGateMarkerBagId[1])
+    
+    local LurkerGateMarkerBag = getObjectFromGUID(LurkerGateMarkerBagId)
     
     LurkerGateMarkerBag.setPosition(Board_Gate_Bag_Position)
     
@@ -73,7 +74,7 @@ function placeDunwichGateBags()
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)        
     
     local DunwichGateMarkerBagId = SetupVariablesNew.call('getDunwichGateMarkerBagid')
-    local DunwichGateMarkerBag = getObjectFromGUID(DunwichGateMarkerBagId[1])
+    local DunwichGateMarkerBag = getObjectFromGUID(DunwichGateMarkerBagId)
     
     local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
@@ -96,7 +97,7 @@ function placeInnsmouthMonsterBags()
     
     
     local InnsmouthMonsterBagId = SetupVariablesNew.call('getInnsmouthMonsterBagId')
-    local InnsmouthMonsterBag = getObjectFromGUID(InnsmouthMonsterBagId[1])
+    local InnsmouthMonsterBag = getObjectFromGUID(InnsmouthMonsterBagId)
     
     
     local InnsmouthMaskMonsterBagId = SetupVariablesNew.call('getInnsmouthMaskMonsterBagId')
@@ -136,7 +137,7 @@ function placeDunwichMonsterBags()
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)      
     
     local DunwichMonsterBagId = SetupVariablesNew.call('getDunwichMonsterbagid')
-    local DunwichMonsterBag = getObjectFromGUID(DunwichMonsterBagId[1])
+    local DunwichMonsterBag = getObjectFromGUID(DunwichMonsterBagId)
     
     local Board_Monster_Bag_Id = GlobalVariables.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
@@ -179,7 +180,7 @@ function placeKingsportMonsterBags()
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)       
     
     local KingsportMonsterBagId = SetupVariablesNew.call('getKingsportMonsterBagid')
-    local KingsportMonsterBag = getObjectFromGUID(KingsportMonsterBagId[1])
+    local KingsportMonsterBag = getObjectFromGUID(KingsportMonsterBagId)
     
     local Board_Monster_Bag_Id = GlobalVariables.call('getBoardMonsterBagId')
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
@@ -227,7 +228,7 @@ function placeGoatMonsterBags()
     local Board_Monster_Bag = getObjectFromGUID(Board_Monster_Bag_Id)
     
     local GoatMonsterBagId = SetupVariablesNew.call('getGoatMonsterBagId')
-    local GoatMonsterBag = getObjectFromGUID(GoatMonsterBagId[1])
+    local GoatMonsterBag = getObjectFromGUID(GoatMonsterBagId)
     
     for _ = 1, #GoatMonsterBag.getObjects() do
         Board_Monster_Bag.putObject(GoatMonsterBag.takeObject({}))
@@ -251,7 +252,7 @@ function placeKingsportRifts()
     
     if KingsportSolo == true or KingsportDunwich == true then
         local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
         
         local rift1 = SetupVariablesNew.call('getKingsportRift1')
         local rift2 = SetupVariablesNew.call('getKingsportRift2')
@@ -277,7 +278,7 @@ function placeKingsportRifts()
     end
     if InnsmouthKingsport == true then
         local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
         
         local rift1 = SetupVariablesNew.call('getKingsportRift1')
         local rift2 = SetupVariablesNew.call('getKingsportRift2')
@@ -303,7 +304,7 @@ function placeKingsportRifts()
     end
     if AllThreeBoards == true then
         local KingsportRiftMarkerBagId = SetupVariablesNew.call('getKingsportRiftMarkerBagid')
-        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId[1])
+        local KingsportRiftMarkerBag = getObjectFromGUID(KingsportRiftMarkerBagId)
         
         local rift1 = SetupVariablesNew.call('getKingsportRift1')
         local rift2 = SetupVariablesNew.call('getKingsportRift2')

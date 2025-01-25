@@ -41,12 +41,12 @@ local Dunwich_Backwoods_Deck_rot = {0,90,180}
 
 local Dunwich_Blasted_Heath_Deck_pos = {5.35, 0.73, -28.20}
 local Dunwich_Blasted_Heath_Deck_rot = {0,90,180}
-local Dunwich_Rail_Pass_Deck_pos = {25.30, 0.60, 28.55}
-local Dunwich_Rail_Pass_Deck_rot = {0,90,180}
+local Dunwich_Rail_Pass_Deck_pos = {25.29, 0.60, 28.46}
+local Dunwich_Rail_Pass_Deck_rot = {0,90,0}
 local Dunwich_Sheldon_Gang_Deck_pos = {25.32, 0.65, 20.21}
-local Dunwich_Sheldon_Gang_Deck_rot = {0,90,180}
+local Dunwich_Sheldon_Gang_Deck_rot = {0,90,0}
 local Dunwich_Condition_Deck_pos = {25.48, 0.63, 24.66}
-local Dunwich_Condition_Deck_rot = {0,90,180}
+local Dunwich_Condition_Deck_rot = {0,90,0}
 local Dunwich_Horror_Token_rot = {0, 90, 0}
 local Dunwich_Horror_Monster_rot = {0, 90, 0}
 local Dunwich_Horror_Monster_id = GlobalVariables.call('getDunwichHorrorMonsterid')
@@ -85,10 +85,10 @@ local Kingsport_Board_Id = '64ebaa'
 local Kingsport_Board_sca = {6.85, 1.00, 6.85}
 local Kingsport_Board_rot = {0, 90, 0}
 local Kingsport_Captain_Deck_pos = {25.33, 0.62, 16.52}
-local Kingsport_Captain_Deck_rot = {0,90,180}
+local Kingsport_Captain_Deck_rot = {0,90,0}
 
 local Kingsport_Changed_Deck_pos = {25.28, 0.61, 12.75}
-local Kingsport_Changed_Deck_rot = {0,90,180}
+local Kingsport_Changed_Deck_rot = {0,90,0}
 local Kingsport_Scripting_Zone = '0b7576'
 
 local Kingsport_Head_Deck_pos = {-2.21, 0.74, -28.04}
@@ -181,16 +181,6 @@ local Lurker_Scripting_Zone = '20a413'
 local Miskatonic_Bag_Id = '551071'
 local Miskatonic_Scripting_Zone = 'cd3018'
 local Miskatonic_Mythos_Deck_Id = 'e2a68a'
---[[ local Miskatonic_Head_Deck_pos = {-101.94, 0.77, -19.35}
-local Miskatonic_Harborside_Deck_pos = {-101.97, 0.77, -15.83}
-local Miskatonic_Central_Hill_Deck_pos = {-101.92, 0.77, -12.11}
-local Miskatonic_South_Shore_Deck_pos = {-101.99, 0.77, -8.22}
-local Miskatonic_Factory_Deck_pos = {-101.98, 0.77, -4.53}
-local Miskatonic_Shore_Deck_pos = {-101.92, 0.77, -1.01}
-local Miskatonic_Church_Deck_pos = {-101.86, 0.77, 2.66}
-local Miskatonic_Village_Commons_Deck_pos = {-101.86, 0.77, 6.42}
-local Miskatonic_Backwoods_Deck_pos = {-101.82, 0.77, 10.01}
-local Miskatonic_Blasted_Heath_Deck_pos = {-101.76, 0.78, 13.68} --]]
 
 
 local BoardPositionsDecks = {
@@ -237,7 +227,7 @@ local BoardPositions3Boards = {
     [Kingsport_Rift_Marker_Bag_id] = {-58.89, 0.52, 13.23},
     [Kingsport_Monster_bag_id] = {11.84, 1.01, 26.36},
     [Kingsport_Gate_Marker_Bag_id] = {14.8, 1.01, 32.58},
-    [Kingsport_Rift_Progress_Marker_Bag_id] = {-43.78, 1.01, 14.63}
+    [Kingsport_Rift_Progress_Marker_Bag_id] = {-57.31, 0.52, 14.52}
 } 
 
 local BoardPositionsDunwichSolo = {
@@ -467,17 +457,17 @@ local switch_MH_Positions = {
 
 
 function getSwitchMHLocations(id)
-    return switch_MH_locations[id[1]]
+    return switch_MH_locations[id]
 end
 
 function getSwitchMHDualLocations(id)
-    return switch_MH_Dual_locations[id[1]]
+    return switch_MH_Dual_locations[id] 
 end
 
 --Returns a vector with the placing positions for the object id given
 function isLocationByTag(input)
-    if switch_Is_MH_locations[input[1]] ~= nil then
-        switch_Is_MH_locations[input[1]]()
+    if switch_Is_MH_locations[input] ~= nil then
+        switch_Is_MH_locations[input]()
         return true
     else
         return false
@@ -486,7 +476,7 @@ end
 
 --Returns a vector with the placing positions for the object id given
 function getMHPositionById(id)
-    return switch_MH_Positions[id[1]]
+    return switch_MH_Positions[id]
 end
 
 -------------------------- Expansion-Specific ----------------------------------
@@ -525,7 +515,7 @@ end
 
 -------------------------- Board-Specific ----------------------------------
 function getBoardRotation(id)
-    return BoardRotation[id[1]]
+    return BoardRotation[id]
 end
 
 -------------------------- Expansion-Specific ----------------------------------
@@ -533,7 +523,7 @@ end
 
 --Returns a vector with the placing positions for the object id given
 function getBoardPositionsDecksById(id)
-    return BoardPositionsDecks[id[1]]
+    return BoardPositionsDecks[id]
 end
 
 --Returns a vector with the placing positions for the object id given

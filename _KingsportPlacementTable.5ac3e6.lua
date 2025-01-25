@@ -1,20 +1,8 @@
-local isLurkerGateSet = false
-local GlobalVariablesId = '7fc89f'
-GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-
 function SetNewKingsportSmallCardsOnTable()
     
-    InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
-    KingsportSolo = GlobalVariables.call('getKingsportSolo')
-    DunwichSolo = GlobalVariables.call('getDunwichSolo')
-    DunwichKingsport = GlobalVariables.call('getKingsportDunwich')
-    InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
-    InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
-    AllThreeBoards = GlobalVariables.call('getAllThreeBoards')   
-    
-    isLurkerGateSet = LurkerGateSet
-    
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
+        local GlobalVariablesId = '7fc89f'
+    GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     --Get the bag ID
     local KingsportBagId = SetupVariablesNew.call('getKingsportBagId')
     
@@ -128,13 +116,17 @@ end
 
 function SetNewKingsportComponentsOnTable(LurkerGateSet)
     
-    InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
-    KingsportSolo = GlobalVariables.call('getKingsportSolo')
-    DunwichSolo = GlobalVariables.call('getDunwichSolo')
-    DunwichKingsport = GlobalVariables.call('getKingsportDunwich')
-    InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
-    InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
-    AllThreeBoards = GlobalVariables.call('getAllThreeBoards')   
+    local isLurkerGateSet = false
+    local GlobalVariablesId = '7fc89f'
+    GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    
+    local InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
+    local KingsportSolo = GlobalVariables.call('getKingsportSolo')
+    local DunwichSolo = GlobalVariables.call('getDunwichSolo')
+    local KingsportDunwich = GlobalVariables.call('getKingsportDunwich')
+    local InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
+    local InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
+    local AllThreeBoards = GlobalVariables.call('getAllThreeBoards') 
     
     isLurkerGateSet = LurkerGateSet
     
@@ -169,7 +161,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Downtown' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardDowntownDeckId = GlobalVariables.call('getBoardDowntowndeckId')
@@ -180,7 +172,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Easttown' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardEasttownDeckId = GlobalVariables.call('getBoardEasttowndeckId')
@@ -191,7 +183,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Merchant District' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardMerchantDeckId = GlobalVariables.call('getBoardMerchantdeckId')
@@ -202,7 +194,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Rivertown' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardRivertownDeckId = GlobalVariables.call('getBoardRivertowndeckId')
@@ -213,7 +205,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Miskatonic University' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})                
+                local item = KingsportBag.takeObject({guid = obj.guid})                
                 
                 --Get the expansion's deck ID
                 local BoardMiskatonicDeckId = GlobalVariables.call('getBoardMiskatonicdeckId')
@@ -224,7 +216,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'French Hill' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardFrenchDeckId = GlobalVariables.call('getBoardFrenchdeckId')
@@ -235,7 +227,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Uptown' then
                 foundTag = true                  
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardUptownDeckId = GlobalVariables.call('getBoardUptowndeckId')
@@ -246,7 +238,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Southside' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardSouthsideDeckId = GlobalVariables.call('getBoardSouthsidedeckId')
@@ -257,7 +249,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Common Item' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})                
+                local item = KingsportBag.takeObject({guid = obj.guid})                
                 
                 --Get the expansion's deck ID
                 local BoardCommonDeckId = GlobalVariables.call('getBoardCommondeckId')
@@ -268,7 +260,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Unique Item' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardUniqueDeckId = GlobalVariables.call('getBoardUniquedeckId')
@@ -279,7 +271,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Skill' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 local BoardSkillsDeckId = GlobalVariables.call('getBoardSkillsdeckId')
                 -- To be sure it, puts on the object so it retains its GUID
@@ -291,7 +283,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Spell' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardSpellsDeckId = GlobalVariables.call('getBoardSpellsdeckId')
@@ -302,7 +294,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Ally' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 --Get the expansion's deck ID
                 local BoardAlliesDeckId = GlobalVariables.call('getBoardAlliesdeckId')
@@ -313,7 +305,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Mythos' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})                
+                local item = KingsportBag.takeObject({guid = obj.guid})                
                 
                 local scale = GlobalVariables.call('getBoardMythosScaledeckid')
                 item.setScale({scale[1], scale[2], scale[3]})
@@ -327,7 +319,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Gate_Deck' then 
                 foundTag = true        
                 
-                local item = KingsportBag.takeObject({guid = objGUID})                
+                local item = KingsportBag.takeObject({guid = obj.guid})                
                 
                 --Get the expansion's deck ID
                 local BoardGateDeckId = GlobalVariables.call('getBoardGatedeckId')
@@ -342,7 +334,7 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Gate Markers Bag' then
                 foundTag = true
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 if isLurkerGateSet == false then                 
                     
@@ -356,9 +348,9 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Kingsport Monsters' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
-
-                SetupVariablesNew.call('setKingsportMonsterBagid',objGUID)
+                local item = KingsportBag.takeObject({guid = obj.guid})
+                
+                SetupVariablesNew.call('setKingsportMonsterBagid',obj.guid)
                 
                 local pos = SetupVariablesNew.call('getKingsportMonsterbagpos')
                 
@@ -370,9 +362,9 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Captain' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
-                GlobalVariables.call('setKingsportCaptainDeckId',objGUID)
+                GlobalVariables.call('setKingsportCaptainDeckId',obj.guid)
                 local KingsportCaptainPosition = SetupVariablesNew.call('getKingsportCaptainDeckPosition')
                 local KingsportCaptainRotation = SetupVariablesNew.call('getKingsportCaptainDeckRotation')
                 
@@ -386,9 +378,9 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Changed' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
-                GlobalVariables.call('setKingsportChangedDeckId',objGUID)
+                GlobalVariables.call('setKingsportChangedDeckId',obj.guid)
                 local KingsportChangedPosition = SetupVariablesNew.call('getKingsportChangedDeckPosition')
                 local KingsportChangedRotation = SetupVariablesNew.call('getKingsportChangedDeckRotation')
                 
@@ -403,9 +395,9 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Kingsport Head' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
-                GlobalVariables.call('setKingsportHeadDeckId',objGUID)
+                GlobalVariables.call('setKingsportHeadDeckId',obj.guid)
                 local KingsportHeadPosition = SetupVariablesNew.call('getKingsportHeadDeckPosition')
                 local KingsportHeadRotation = SetupVariablesNew.call('getKingsportHeadDeckRotation')
                 
@@ -421,9 +413,9 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Harborside' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
-                GlobalVariables.call('setKingsportHarborsideDeckId',objGUID)
+                GlobalVariables.call('setKingsportHarborsideDeckId',obj.guid)
                 local KingsportHarborsidePosition = SetupVariablesNew.call('getKingsportHarborsideDeckPosition')
                 local KingsportHarborsideRotation = SetupVariablesNew.call('getKingsportHarborsideDeckRotation')
                 
@@ -438,9 +430,9 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Central Hill' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
-                GlobalVariables.call('setKingsportCentralHillDeckId',objGUID)
+                GlobalVariables.call('setKingsportCentralHillDeckId',obj.guid)
                 local KingsportCentralHillPosition = SetupVariablesNew.call('getKingsportCentralHillDeckPosition')
                 local KingsportCentralHillRotation = SetupVariablesNew.call('getKingsportCentralHillDeckRotation')
                 
@@ -455,9 +447,9 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'South Shore' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
-                GlobalVariables.call('setKingsportSouthShoreDeckId',objGUID)
+                GlobalVariables.call('setKingsportSouthShoreDeckId',obj.guid)
                 local KingsportSouthShorePosition = SetupVariablesNew.call('getKingsportSouthShoreDeckPosition')
                 local KingsportSouthShoreRotation = SetupVariablesNew.call('getKingsportSouthShoreDeckRotation')
                 
@@ -471,10 +463,10 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Rift Marker' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
                 
-                SetupVariablesNew.call('setKingsportRiftMarkerBagid',objGUID)
+                SetupVariablesNew.call('setKingsportRiftMarkerBagid',obj.guid)
                 local KingsportRiftMarkerBagposition = SetupVariablesNew.call('getKingsportRiftMarkerBagpos')
                 
                 item.setPosition({KingsportRiftMarkerBagposition[1],KingsportRiftMarkerBagposition[2],KingsportRiftMarkerBagposition[3]})
@@ -485,47 +477,49 @@ function SetNewKingsportComponentsOnTable(LurkerGateSet)
             if tag == 'Rift Progress Marker' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
                 
                 local objGUID = item.getGUID()
                 
-                GlobalVariables.call('setKingsportRiftProgressMarkerBagid',objGUID)
+                GlobalVariables.call('setKingsportRiftProgressMarkerBagid',obj.guid)
                 
                 local KingsportRiftProgressTokenPosition
-                if KingsportSolo == true or DunwichKingsport == true then
+                if KingsportSolo == true or KingsportDunwich == true then
                     KingsportRiftProgressTokenPosition = SetupVariablesNew.call('getBoardPositionsKingsportSoloById',{objGUID})
                 end
                 if InnsmouthKingsport == true then
-                    KingsportRiftProgressTokenPosition = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById',{objGUID})
+                    KingsportRiftProgressTokenPosition = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById',{obj.guid})
                 end
                 if AllThreeBoards == true then
-                    KingsportRiftProgressTokenPosition = SetupVariablesNew.call('getBoardPositions3BoardsById',{objGUID})
+                    KingsportRiftProgressTokenPosition = SetupVariablesNew.call('getBoardPositions3BoardsById',{obj.guid})
                 end           
                 
                 item.setPosition({KingsportRiftProgressTokenPosition[1],KingsportRiftProgressTokenPosition[2],KingsportRiftProgressTokenPosition[3]})
                 local KingsportHorrorTokenRotation = SetupVariablesNew.call('getKingsportRiftProgressMarkerRotation')
                 item.setRotation({KingsportHorrorTokenRotation[1],KingsportHorrorTokenRotation[2],KingsportHorrorTokenRotation[3]})
-                item.randomize()
+                item.randomize() 
                 
             end
             
             if tag == 'Kingsport Board' then
                 foundTag = true 
                 
-                local item = KingsportBag.takeObject({guid = objGUID})
+                local item = KingsportBag.takeObject({guid = obj.guid})
+                local objGUID = item.getGUID() 
                 
                 local KingsportBoardPosition
-                if KingsportSolo == true or DunwichKingsport == true then
-                    KingsportBoardPosition = SetupVariablesNew.call('getBoardPositionsKingsportSoloById',{objGUID})
+                
+                if KingsportSolo == true or KingsportDunwich == true then
+                    KingsportBoardPosition = SetupVariablesNew.call('getBoardPositionsKingsportSoloById', {objGUID})
                 end
                 if InnsmouthKingsport == true then
-                    KingsportBoardPosition = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById',{objGUID})
+                    KingsportBoardPosition = SetupVariablesNew.call('getBoardPositionsInnsmouthKingsportById', {objGUID})
                 end
                 
                 if AllThreeBoards == true then
-                    KingsportBoardPosition = SetupVariablesNew.call('getBoardPositions3BoardsById',{objGUID})
+                    KingsportBoardPosition = SetupVariablesNew.call('getBoardPositions3BoardsById', {objGUID})
                 end
-                
+
                 item.setPosition(KingsportBoardPosition)
                 
                 local KingsportBoardRotation = SetupVariablesNew.call('getKingsportBoardRotation')
@@ -651,7 +645,7 @@ function placeSkillsInvestSetup()
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
     local KingsportBagId = SetupVariablesNew.call('getKingsportBagId')
-       
+    
     --Get the bag
     local KingsportBag = getObjectFromGUID(KingsportBagId)
     

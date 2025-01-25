@@ -33,6 +33,8 @@ local Kingsport_ScrZone_Unknown_Kadath_id = ''
 local Kingsport_Scrzone_RiftProgress1_id = ''
 local Kingsport_Scrzone_RiftProgress2_id = ''
 local Kingsport_Scrzone_RiftProgress3_id = ''
+local Kingsport_Scrzone_Changed_id = ''
+local Kingsport_Scrzone_Captain_id = ''
 
 local Dunwich_ScrZone_Whateley_Farm_id = ''
 local Dunwich_ScrZone_Wizards_Hill_id = ''
@@ -50,6 +52,21 @@ local Dunwich_ScrZone_Harney_Jones_Shack_id = ''
 local Dunwich_ScrZone_Another_Time_id = ''
 local Dunwich_ScrZone_Lost_Carcosa_id = ''
 local Dunwich_ScrZone_D_Horror_id = ''
+local Dunwich_Scrzone_Sheldon_id = ''
+local Dunwich_Scrzone_Condition_id = ''
+local Dunwich_Scrzone_Rail_id = ''
+local Kingsport_Scrzone_Changed_pos = {25.22, 0.83, 12.73}
+local Kingsport_Scrzone_Captain_pos = {25.28, 0.73, 16.44}
+local Dunwich_Scrzone_Sheldon_pos = {25.34, 0.71, 20.24}
+local Dunwich_Scrzone_Condition_pos = {25.47, 0.79, 24.68}
+local Dunwich_Scrzone_Rail_pos = {25.28, 0.71, 28.43}
+local SpecialRotation = {0.00, 270, 0.00}
+local Kingsport_Scrzone_Changed_sca = {2.27, 0.56, 3.34}
+local Kingsport_Scrzone_Captain_sca = {2.22, 0.28, 3.25}
+local Dunwich_Scrzone_Sheldon_sca = {2.22, 0.28, 3.25}
+local Dunwich_Scrzone_Condition_sca = {2.23, 0.49, 3.29}
+local Dunwich_Scrzone_Rail_sca = {2.24, 0.25, 3.33}
+
 
 -------------------------------- ONlOAD/SAVE -----------------------------------
 function onSave()
@@ -105,6 +122,11 @@ function onSave()
     state.Dunwich_ScrZone_Another_Time_id = Dunwich_ScrZone_Another_Time_id
     state.Dunwich_ScrZone_Lost_Carcosa_id = Dunwich_ScrZone_Lost_Carcosa_id
     state.Dunwich_ScrZone_D_Horror_id = Dunwich_ScrZone_D_Horror_id
+    state.Kingsport_Scrzone_Changed_id = Kingsport_Scrzone_Changed_id
+    state.Kingsport_Scrzone_Captain_id = Kingsport_Scrzone_Captain_id
+    state.Dunwich_Scrzone_Sheldon_id = Dunwich_Scrzone_Sheldon_id
+    state.Dunwich_Scrzone_Condition_id = Dunwich_Scrzone_Condition_id
+    state.Dunwich_Scrzone_Rail_id = Dunwich_Scrzone_Rail_id
 
      return JSON.encode_pretty(state)
 end
@@ -165,6 +187,11 @@ function onLoad(saveState)
         Dunwich_ScrZone_Another_Time_id = data.Dunwich_ScrZone_Another_Time_id
         Dunwich_ScrZone_Lost_Carcosa_id = data.Dunwich_ScrZone_Lost_Carcosa_id
         Dunwich_ScrZone_D_Horror_id = data.Dunwich_ScrZone_D_Horror_id
+        Kingsport_Scrzone_Changed_id = data.Kingsport_Scrzone_Changed_id
+        Kingsport_Scrzone_Captain_id = data.Kingsport_Scrzone_Captain_id
+        Dunwich_Scrzone_Sheldon_id = data.Dunwich_Scrzone_Sheldon_id
+        Dunwich_Scrzone_Condition_id = data.Dunwich_Scrzone_Condition_id
+        Dunwich_Scrzone_Rail_id = data.Dunwich_Scrzone_Rail_id
     end
 end
 -------------------------------- ONlOAD/SAVE -----------------------------------
@@ -559,6 +586,24 @@ function getKingsportScrzoneRiftProgress3id()
     return Kingsport_Scrzone_RiftProgress3_id
 end
 
+function getKingsportScrzoneCaptainid()
+    return Kingsport_Scrzone_Captain_id
+end
+
+function getKingsportScrzoneCaptainpos()
+    return Kingsport_Scrzone_Captain_pos
+end
+
+function getKingsportScrzoneChangedid()
+    return Kingsport_Scrzone_Changed_id
+end
+
+function getKingsportScrzoneChangedpos()
+    return Kingsport_Scrzone_Changed_pos
+end
+
+------------------------------------------------ Dunwich --------------------------------------------
+
 function getDunwichScrZoneWhateleyFarmid()
     return Dunwich_ScrZone_Whateley_Farm_id
 end
@@ -621,6 +666,30 @@ end
 
 function getDunwichScrZoneDHorrorid()
     return Dunwich_ScrZone_D_Horror_id
+end
+
+function getDunwichScrzoneSheldonid()
+    return Dunwich_Scrzone_Sheldon_id
+end
+
+function getDunwichScrzoneSheldonpos()
+    return Dunwich_Scrzone_Sheldon_pos
+end
+
+function getDunwichScrzoneConditionid()
+    return Dunwich_Scrzone_Condition_id
+end
+
+function getDunwichScrzoneConditionpos()
+    return Dunwich_Scrzone_Condition_pos
+end
+
+function getDunwichScrzoneRailid()
+    return Dunwich_Scrzone_Rail_id
+end
+
+function getDunwichScrzoneRailpos()
+    return Dunwich_Scrzone_Rail_pos
 end
 
 -- Getters end
@@ -762,6 +831,14 @@ function setKingsportScrzoneRiftProgress3id(GUID)
      Kingsport_Scrzone_RiftProgress3_id = GUID
 end
 
+function setKingsportScrzoneCaptainid(GUID)
+     Kingsport_Scrzone_Captain_id = GUID
+end
+
+function setKingsportScrzoneChangedid(GUID)
+     Kingsport_Scrzone_Changed_id = GUID
+end
+
 function setDunwichScrZoneWhateleyFarmid(GUID)
      Dunwich_ScrZone_Whateley_Farm_id = GUID
 end
@@ -824,6 +901,18 @@ end
 
 function setDunwichScrZoneDHorrorid(GUID)
      Dunwich_ScrZone_D_Horror_id = GUID
+end
+
+function setDunwichScrzoneSheldonid(GUID)
+     Dunwich_Scrzone_Sheldon_id = GUID
+end
+
+function setDunwichScrzoneConditionid(GUID)
+     Dunwich_Scrzone_Condition_id = GUID
+end
+
+function setDunwichScrzoneRailid(GUID)
+     Dunwich_Scrzone_Rail_id = GUID
 end
 
 -- Setters end
@@ -1032,6 +1121,10 @@ function getKingsportScrzoneRiftProgress3Rotation()
      return {0.00, 269.27, 0.00}
 end
 
+function getSpecialRotation()
+     return SpecialRotation
+end
+
 --Innsmouth Scale
 
 function getInnsmouthScrZoneDevilReefScale()
@@ -1156,6 +1249,18 @@ function getDunwichScrZoneDHorrorScale()
      return {6.40, 2.24, 1.60}
 end
 
+function getDunwichScrzoneRailsca()
+     return Dunwich_Scrzone_Rail_sca
+end
+
+function getDunwichScrzoneConditionsca()
+     return Dunwich_Scrzone_Rail_sca
+end
+
+function getDunwichScrzoneSheldonsca()
+     return Dunwich_Scrzone_Rail_sca
+end
+
 -- Kingsport
 
 function getKingsportScrZoneHallSchoolScale()
@@ -1236,6 +1341,14 @@ end
 
 function getKingsportScrzoneRiftProgress3Scale()
      return {2.85, 2.24, 3.21}
+end
+
+function getKingsportScrzoneChangedsca()
+     return Kingsport_Scrzone_Changed_sca
+end
+
+function getKingsportScrzoneCaptainsca()
+     return Kingsport_Scrzone_Captain_sca
 end
 
 --Returns a vector with the placing positions for the object id given

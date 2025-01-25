@@ -291,9 +291,9 @@ function SetNewLurkerComponentsOnTable()
                 foundTag = true                
                 if LurkerGateSet == true then
                 
-                local item = LurkerBag.takeObject({guid = objGUID})
+                local item = LurkerBag.takeObject({guid = obj.guid})
                 
-                SetupVariablesNew.call('setLurkerGateMarkerBagId',objGUID)
+                SetupVariablesNew.call('setLurkerGateMarkerBagId',obj.guid)
                 local LurkerGateMarkerBagpos = SetupVariablesNew.call('getLurkerGateMarkerBagpos')                
                 
                 item.setPosition(LurkerGateMarkerBagpos)
@@ -308,7 +308,7 @@ function SetNewLurkerComponentsOnTable()
                 foundTag = true
                 if LurkerGateSet == true  and KingsportSet == true then
                 
-                local item = LurkerBag.takeObject({guid = objGUID})
+                local item = LurkerBag.takeObject({guid = obj.guid})
                 
                 SetupVariablesNew.call('setLurkerKingGateMarkerBagId',objGUID)
                 local LurkerKingGateMarkerBagpos = SetupVariablesNew.call('getLurkerKingGateMarkerBagpos')                
@@ -325,7 +325,7 @@ function SetNewLurkerComponentsOnTable()
                 foundTag = true                
                 if LurkerGateSet == true  and DunwichSet == true then
                 
-                local item = LurkerBag.takeObject({guid = objGUID})
+                local item = LurkerBag.takeObject({guid = obj.guid})
                 
                 SetupVariablesNew.call('setLurkerDunwGateMarkerBagId',objGUID)
                 local LurkerDunwGateMarkerBagpos = SetupVariablesNew.call('getLurkerDunwGateMarkerBagpos')
@@ -381,7 +381,7 @@ function SetLurkerGatesOnTable()
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
-                SetupVariablesNew.call('setLurkerGateMarkerBagId',{objGUID})
+                SetupVariablesNew.call('setLurkerGateMarkerBagId',objGUID)
                 local LurkerGateMarkerBagpos = SetupVariablesNew.call('getLurkerGateMarkerBagpos')                
                 
                 item.setPosition(LurkerGateMarkerBagpos)
@@ -397,7 +397,7 @@ function SetLurkerGatesOnTable()
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
-                SetupVariablesNew.call('setLurkerKingGateMarkerBagId',{objGUID})
+                SetupVariablesNew.call('setLurkerKingGateMarkerBagId',objGUID)
                 local LurkerKingGateMarkerBagpos = SetupVariablesNew.call('getLurkerKingGateMarkerBagpos')                
                 
                 item.setPosition(LurkerKingGateMarkerBagpos)
@@ -414,7 +414,7 @@ function SetLurkerGatesOnTable()
                 
                 local item = LurkerBag.takeObject({guid = objGUID})
                 
-                SetupVariablesNew.call('setLurkerDunwGateMarkerBagId',{objGUID})
+                SetupVariablesNew.call('setLurkerDunwGateMarkerBagId',objGUID)
                 local LurkerDunwGateMarkerBagpos = SetupVariablesNew.call('getLurkerDunwGateMarkerBagpos')
                 
                 item.setPosition(LurkerDunwGateMarkerBagpos)

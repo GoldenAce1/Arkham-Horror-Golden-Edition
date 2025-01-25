@@ -1,11 +1,7 @@
 local GlobalVariablesId = '7fc89f'
 GlobalVariables = getObjectFromGUID(GlobalVariablesId)
 
-local isLurkerGateSet = false
---[[ 
-function SetDunwichMonstersOnTable()
-    placeMonsterBag()
-end --]]
+local isLurkerGateSet = false 
 
 function SetNewDunwichMonstersOnTable()
     
@@ -26,10 +22,10 @@ function SetNewDunwichMonstersOnTable()
             -- Expansion-specific
             if tag == 'Dunwich Monsters' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
-                SetupVariablesNew.call('setDunwichMonsterbagid',{objGUID}) 
+                SetupVariablesNew.call('setDunwichMonsterbagid',objGUID) 
                 local pos = SetupVariablesNew.call('getDunwichMonsterbagpos',{objGUID})
                 
                 -- look up the position based on the guid
@@ -43,17 +39,16 @@ function SetNewDunwichMonstersOnTable()
     end
 end
 
-function SetNewDunwichComponentsOnTable(LurkerGateSet)
-    
-    InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
-    KingsportSolo = GlobalVariables.call('getKingsportSolo')
-    DunwichSolo = GlobalVariables.call('getDunwichSolo')
-    KingsportDunwich = GlobalVariables.call('getKingsportDunwich')
-    InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
-    InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
-    AllThreeBoards = GlobalVariables.call('getAllThreeBoards')   
+function SetNewDunwichComponentsOnTable(LurkerGateSet) 
     
     isLurkerGateSet = LurkerGateSet
+    local InnsmouthSolo = GlobalVariables.call('getInnsmouthSolo')
+    local KingsportSolo = GlobalVariables.call('getKingsportSolo')
+    local DunwichSolo = GlobalVariables.call('getDunwichSolo')
+    local KingsportDunwich = GlobalVariables.call('getKingsportDunwich')
+    local InnsmouthKingsport = GlobalVariables.call('getInnsmouthKingsport')
+    local InnsmouthDunwich = GlobalVariables.call('getInnsmouthDunwich')
+    local AllThreeBoards = GlobalVariables.call('getAllThreeBoards')     
     
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
     --Get the bag ID
@@ -67,15 +62,15 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
         
         --Get the tags from the data in the bag
         local objTags = obj.tags
-           
+        
         --  Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
         local foundTag = false
         
         for _,tag in pairs(objTags) do
-
+            
             if tag == 'Northside' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 
@@ -87,7 +82,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Downtown' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -98,7 +93,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Easttown' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -109,7 +104,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Merchant District' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -120,7 +115,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Rivertown' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -131,7 +126,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Miskatonic University' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -142,7 +137,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'French Hill' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                                 
                 --Get the expansion's deck ID
@@ -153,7 +148,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Uptown' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -164,7 +159,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Southside' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -175,7 +170,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Common Item' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -186,7 +181,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Unique Item' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -197,7 +192,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Skill' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 local BoardSkillsDeckId = GlobalVariables.call('getBoardSkillsdeckId')
@@ -209,7 +204,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Spell' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -220,7 +215,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Ally' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -231,7 +226,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Mythos' then
                 foundTag = true 
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()               
                 local scale = GlobalVariables.call('getBoardMythosScaledeckid')
@@ -245,7 +240,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Gate_Deck' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -255,10 +250,10 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             end    
             
             -- Expansion-specific
-          
+            
             if tag == 'Dunwich Monsters' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
                 SetupVariablesNew.call('setDunwichMonsterbagid',objGUID) 
@@ -267,17 +262,17 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
                 -- look up the position based on the guid
                 item.setPosition(pos)                
             end  
-           
+            
             if tag == 'Dunwich Horror Cards' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 GlobalVariables.call('setDunwichHorrorDeckId',objGUID)
                 local DunwichBlastedHeathPosition = SetupVariablesNew.call('getDunwichHorrorDeckPos')
                 local DunwichBlastedHeathRotation = SetupVariablesNew.call('getDunwichHorrorDeckDeckRot')
-
-
+                
+                
                 item.setPosition(DunwichBlastedHeathPosition)
                 item.setRotation(DunwichBlastedHeathRotation)
                 item.setName('Dunwich Horror Cards')
@@ -287,14 +282,14 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Blasted Heath' then
                 foundTag = true 
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 GlobalVariables.call('setDunwichBlastedHeathDeckId',objGUID)
                 local DunwichBlastedHeathPosition = SetupVariablesNew.call('getDunwichBlastedHeathDeckPos')
                 local DunwichBlastedHeathRotation = SetupVariablesNew.call('getDunwichBlastedHeathDeckRot')
-
-
+                
+                
                 item.setPosition(DunwichBlastedHeathPosition)
                 item.setRotation(DunwichBlastedHeathRotation)
                 item.setName('Blasted Heath')
@@ -304,31 +299,31 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Condition' then
                 foundTag = true 
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 GlobalVariables.call('setDunwichConditionDeckId',objGUID)
                 local DunwichConditionPosition = SetupVariablesNew.call('getDunwichConditionDeckPos')
                 local DunwichConditionRotation = SetupVariablesNew.call('getDunwichConditionDeckRot')
-
-
+                
+                
                 item.setPosition(DunwichConditionPosition)
                 item.setRotation(DunwichConditionRotation)
                 item.setName('Condition')
                 item.setDescription('Dunwich Horror')                 
                 item.randomize()
-
+                
             end   
             
             if tag == 'Rail Pass' then
                 foundTag = true 
-              
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
-                GlobalVariables.call('setDunwichConditionDeckId',objGUID)
-                local DunwichConditionPosition = SetupVariablesNew.call('getDunwichConditionDeckPos')
-                local DunwichConditionRotation = SetupVariablesNew.call('getDunwichConditionDeckRot')
-
+                GlobalVariables.call('setDunwichRailPassDeckId',objGUID)
+                local DunwichConditionPosition = SetupVariablesNew.call('getDunwichRailPassDeckPos')
+                local DunwichConditionRotation = SetupVariablesNew.call('getDunwichRailPassDeckRot')
+                
                 item.setPosition(DunwichConditionPosition)
                 item.setRotation(DunwichConditionRotation)
                 item.setName('Rail Pass')
@@ -339,12 +334,12 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             -- The Monster Itself
             if tag == 'Dunwich Horror Monster' then
                 foundTag = true 
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID() 
                 
                 GlobalVariables.call('setDunwichHorrorMonsterid',objGUID)
-
+                
                 local DunwichMonsterPosition
                 if DunwichSolo == true then
                     DunwichMonsterPosition = SetupVariablesNew.call('getBoardPositionsDunwichSoloById',{objGUID})
@@ -353,31 +348,31 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
                     DunwichMonsterPosition = SetupVariablesNew.call('getBoardPositionsInnsmouthDunwichById',{objGUID})
                 end
                 item.setPosition({DunwichMonsterPosition[1], DunwichMonsterPosition[2], DunwichMonsterPosition[3]})
-
+                
                 local DunwichMonsterRotation = SetupVariablesNew.call('getDunwichHorrorMonsterRotation')
                 item.setRotation(DunwichMonsterRotation)
             end 
             
             if tag == 'Sheldon Gang' then
                 foundTag = true 
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 GlobalVariables.call('setDunwichSheldonGangDeckId',objGUID)
                 local DunwichSheldonGangPosition = SetupVariablesNew.call('getDunwichSheldonGangDeckPos')
                 local DunwichSheldonGangRotation = SetupVariablesNew.call('getDunwichSheldonGangDeckRot')
-
-
+                
+                
                 item.setPosition(DunwichSheldonGangPosition)
                 item.setRotation(DunwichSheldonGangRotation)
                 item.setName('Sheldon Gang')
                 item.setDescription('Dunwich Horror')                 
-                item.randomize()
+                item.randomize() 
             end
             -- Gate Markers Bag
             if tag == 'Gate Markers Bag' then
                 foundTag = true 
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()
                 SetupVariablesNew.call('setDunwichGateMarkerBagid',objGUID) 
@@ -391,7 +386,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             if tag == 'Dunwich Horror Token' then
                 foundTag = true
                 GlobalVariables.call('setDunwichHorrorTokenid',objGUID)
-
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                 
                 local DunwichHorrorTokenPosition
@@ -404,18 +399,18 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
                 item.setPosition(DunwichHorrorTokenPosition)
                 local DunwichHorrorTokenRotation = SetupVariablesNew.call('getDunwichHorrorTokenRotation')
                 item.setRotation(DunwichHorrorTokenRotation)
-
+                
             end
             
             if tag == 'Village Commons' then 
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                 
                 GlobalVariables.call('setDunwichVillageCommonsDeckId',objGUID)
                 local DunwichVillageCommonsPosition = SetupVariablesNew.call('getDunwichVillageCommonsDeckPos')
                 local DunwichVillageCommonsRotation = SetupVariablesNew.call('getDunwichVillageCommonsDeckRot')
-
+                
                 item.setPosition(DunwichVillageCommonsPosition)
                 item.setRotation(DunwichVillageCommonsRotation)
                 item.setName('Village Commons')
@@ -425,13 +420,13 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Backwoods Country' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 GlobalVariables.call('setDunwichBackwoodsDeckId',objGUID)
                 local DunwichBackwoodsPosition = SetupVariablesNew.call('getDunwichBackwoodsDeckPos')
                 local DunwichBackwoodsRotation = SetupVariablesNew.call('getDunwichBackwoodsDeckRot')
-
+                
                 item.setPosition(DunwichBackwoodsPosition)
                 item.setRotation(DunwichBackwoodsRotation)
                 item.setName('Backwoods Country')
@@ -441,18 +436,20 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             
             if tag == 'Dunwich Board' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 local DunwichBoardPosition
+                
                 if DunwichSolo == true then
                     DunwichBoardPosition = SetupVariablesNew.call('getBoardPositionsDunwichSoloById',{objGUID})
                 end
                 if InnsmouthDunwich == true or KingsportDunwich == true or AllThreeBoards == true then
                     DunwichBoardPosition = SetupVariablesNew.call('getBoardPositionsInnsmouthDunwichById',{objGUID})
                 end
-                item.setPosition(DunwichBoardPosition)
 
+                item.setPosition(DunwichBoardPosition)
+                
                 local DunwichBoardRotation = SetupVariablesNew.call('getDunwichBoardRot')
                 
                 local DunwichBoardScale = SetupVariablesNew.call('getDunwichBoardSca')
@@ -467,7 +464,7 @@ function SetNewDunwichComponentsOnTable(LurkerGateSet)
             end
         end
         
---[[         if foundTag == false then
+        --[[         if foundTag == false then
             log('Dunwich not found ' .. objGUID)
             log('Tag ' .. tag .. 'finish')
             log('Name ' .. objGUID.getName())
@@ -490,7 +487,7 @@ function SetNewDunwichSmallCardsOnTable()
         
         --Get the tags from the data in the bag
         local objTags = obj.tags
-           
+        
         --  Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
         local foundTag = false
         
@@ -498,7 +495,7 @@ function SetNewDunwichSmallCardsOnTable()
             
             if tag == 'Common Item' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -509,7 +506,7 @@ function SetNewDunwichSmallCardsOnTable()
             
             if tag == 'Unique Item' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -520,7 +517,7 @@ function SetNewDunwichSmallCardsOnTable()
             
             if tag == 'Skill' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 local BoardSkillsDeckId = GlobalVariables.call('getBoardSkillsdeckId')
@@ -532,7 +529,7 @@ function SetNewDunwichSmallCardsOnTable()
             
             if tag == 'Spell' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -543,7 +540,7 @@ function SetNewDunwichSmallCardsOnTable()
             
             if tag == 'Ally' then
                 foundTag = true
-        
+                
                 local item = DunwichBag.takeObject({guid = obj.guid})
                 local objGUID = item.getGUID()                
                 --Get the expansion's deck ID
@@ -574,7 +571,7 @@ function getDunwichCommonDeckId()
         
         --Get the tags from the data in the bag
         local objTags = obj.tags
-           
+        
         --  Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
         local foundTag = false
         
@@ -597,6 +594,7 @@ function getDunwichCommonDeckId()
     end
     return objGUID
 end
+
 function getDunwichUniqueDeckId()
     
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
@@ -612,7 +610,7 @@ function getDunwichUniqueDeckId()
         
         --Get the tags from the data in the bag
         local objTags = obj.tags
-           
+        
         --  Know that an object can have multiple flags. If found a tag to place, no need to check next tags.
         local foundTag = false
         

@@ -36,6 +36,7 @@ local Board_Retainer_Deck_Id = '99985f'
 local Board_Blessing_Curse_Deck_Id = '9dab84'
 local Silver_Twilight_Lodge_Deck_Id = 'c211ef'
 local Board_Deputy_deck_id = 'fe2337'
+local Board_Deputy_Scripting_Zone_Id = 'a5698a'
  
 local Board_Gate_Bag_id = '8c026b'
 local Board_Monster_Bag_id ='f9fe2d'
@@ -69,15 +70,15 @@ local Board_Bank_Loan_Discard = {20.45, 1.01, 21.11}
 local Board_Changed_Discard = {24.89, 1.01, 12.91}
 local Board_Captain_Discard = {24.92, 1.01, 15.58}
 local Board_Sheldon_Discard = {24.94, 1.01, 18.30}
-local Board_Rail_Pass_Discard = {24.96, 0.60, 21.18}
+local Board_Rail_Pass_Discard = {25.29, 0.60, 28.46}
 local Board_Magical_Effect_Discard = {20.60, 1.01, 26.70}
 local Board_Silver_Twilight_Lodge_Discard = {20.56, 1.01, 23.91}
 local Board_Retainer_Discard = {20.29, 1.01, 12.83}
 local Board_Relationship_Discard = {45.70, 0.57, 5.73}
 local Pharaoh_Detriments_Discard = {43.77, 1.01, 10.74}
 local Pharaoh_Benefits_Discard = {43.80, 1.01, 7.83}
-local Goat_Corruption_Discard = {47.97, 0.59, 22.33}
-local Pharaoh_Exhibit_Items_Discard = {47.32, 0.67, 10.93}
+local Goat_Corruption_Discard = {29.95, 0.59, 24.34}
+local Pharaoh_Exhibit_Items_Discard = {38.15, 0.58, 15.07}
 local Goat_Membership_Discard = {38.26, 1.21, 19.40}
 local Board_Mythos_Scale = {1.25, 1.00, 1.25}
 local Board_Gate_Scale = {1.25, 1.00, 1.25}
@@ -854,7 +855,6 @@ function getBoardGatedeckPosition()
     return Board_Gate_deck_Position
 end
 
-
 function getBoardGateDiscardScriptingId()
     return Board_Gate_Discard_Scripting_zone_Id
 end
@@ -967,6 +967,10 @@ end
 
 function getDeputyOfArkhamDeckId()
     return Board_Deputy_deck_id
+end
+
+function getBoardDeputyScriptingZoneId()
+    return Board_Deputy_Scripting_Zone_Id
 end
 
 function getBoardRetainerDeckId()
@@ -1194,38 +1198,42 @@ end
 
 
 -------------------------------- Setters ------------------------------------
+function setDeputyOfArkhamDeckId(id)
+    Board_Deputy_deck_id = id
+end
+
 function setInnsmouthSolo(toSet)
-    InnsmouthSolo = toSet[1]
+    InnsmouthSolo = toSet
     onSave()
 end
 
 function setKingsportSolo(toSet)
-    KingsportSolo = toSet[1]
+    KingsportSolo = toSet
     onSave()
 end
 
 function setDunwichSolo(toSet)
-    DunwichSolo = toSet[1]
+    DunwichSolo = toSet
     onSave()
 end
 
 function setKingsportDunwich(toSet)
-    KingsportDunwich = toSet[1]
+    KingsportDunwich = toSet
     onSave()
 end
 
 function setInnsmouthKingsport(toSet)
-    InnsmouthKingsport = toSet[1]
+    InnsmouthKingsport = toSet
     onSave()
 end
 
 function setInnsmouthDunwich(toSet)
-    InnsmouthDunwich = toSet[1]
+    InnsmouthDunwich = toSet
     onSave()
 end
 
 function setAllThreeBoards(toSet)
-    AllThreeBoards = toSet[1]
+    AllThreeBoards = toSet
     onSave()
 end
 
@@ -1619,134 +1627,134 @@ end
 
 -- For external purposes sets to true or false for Lurker gate variant
 function setLurker(toSet)
-    LurkerSet = toSet[1]
+    LurkerSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Lurker gate Variant
 function setLurkerGate(toSet)
-    LurkerGateSet = toSet[1]
+    LurkerGateSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Pharaoh
 function setPharaoh(toSet)
-    PharaohSet = toSet[1]
+    PharaohSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Goat
 function setGoat(toSet)
-    GoatSet = toSet[1]
+    GoatSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Yellow
 function setYellow(toSet)
-    YellowSet = toSet[1]
+    YellowSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Innsmouth
 function setInnsmouth(toSet)
-    InnsmouthSet = toSet[1]
+    InnsmouthSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Kingsport
 function setKingsport(toSet)
-    KingsportSet = toSet[1]
+    KingsportSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Dunwich
 function setDunwich(toSet)
-    DunwichSet = toSet[1]
+    DunwichSet = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false for Miskatonic
 function setMiskatonic(toSet)
-    MiskatonicSet = toSet[1]
+    MiskatonicSet = toSet
     onSave()
 end
 
 -- For external purposes returns true or false depending on DunwichMonsterOnly being set
 function setDunwichMonsterOnly(toSet)
-    DunwichMonsterOnly = toSet[1]
+    DunwichMonsterOnly = toSet
     onSave()
 end
 
 -- For external purposes returns true or false depending on InnsmouthMonsterOnly being set
 function setInnsmouthMonsterOnly(toSet)
-    InnsmouthMonsterOnly = toSet[1]
+    InnsmouthMonsterOnly = toSet
     onSave()
 end
 
 -- For external purposes returns true or false depending on KingsportMonsterOnly being set
 function setKingsportMonsterOnly(toSet)
-    KingsportMonsterOnly = toSet[1]
+    KingsportMonsterOnly = toSet
     onSave()
 end
 
 -- For external purposes returns true or false depending on GoatMonsterOnly being set
 function setGoatMonsterOnly(toSet)
-    GoatMonsterOnly = toSet[1]
+    GoatMonsterOnly = toSet
     onSave()
 end
 
 -- For external purposes returns true or false depending on YellowOriginalActs being set
 function setYellowOriginalActs(toSet)
-    YellowOriginalActs = toSet[1]
+    YellowOriginalActs = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false
 function setLurkerSmallCardsOnly(toSet)
-    LurkerSmallCardsOnly = toSet[1]
+    LurkerSmallCardsOnly = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false
 function setPharaohSmallCardsOnly(toSet)
-    PharaohSmallCardsOnly = toSet[1]
+    PharaohSmallCardsOnly = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false
 function setGoatSmallCardsOnly(toSet)
-    GoatSmallCardsOnly = toSet[1]
+    GoatSmallCardsOnly = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false
 function setYellowSmallCardsOnly(toSet)
-    YellowSmallCardsOnly = toSet[1]
+    YellowSmallCardsOnly = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false
 function setInnsmouthSmallCardsOnly(toSet)
-    InnsmouthSmallCardsOnly = toSet[1]
+    InnsmouthSmallCardsOnly = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false
 function setKingsportSmallCardsOnly(toSet)
-    KingsportSmallCardsOnly = toSet[1]
+    KingsportSmallCardsOnly = toSet
     onSave()
 end
 
 -- For external purposes sets to true or false
 function setDunwichSmallCardsOnly(toSet)
-    DunwichSmallCardsOnly = toSet[1]
+    DunwichSmallCardsOnly = toSet
     onSave()
 end
 
 function Switch_All_Locations(input)
     
-    if switch_locations[input[1]] ~= nil then
-        local deckId = switch_locations[input[1]]()
+    if switch_locations[input] ~= nil then
+        local deckId = switch_locations[input]()
         return deckId
     else
         switch_locations.default()

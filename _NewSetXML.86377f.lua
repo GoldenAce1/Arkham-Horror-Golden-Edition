@@ -388,7 +388,7 @@ function GetNumberGates()
     GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local ScriptingZonesTable =  GlobalVariables.call('getArkhamScriptingZones')
     
-    GatesInArkham = 0
+    local GatesInArkham = 0
     
     -- A total of 35 Zones + Sky
     for _, zoneId in pairs(ScriptingZonesTable) do
@@ -416,8 +416,9 @@ function GetNumberGates()
         
         local InnsmouthScrZoneMarshRefineryId = ScriptingZonesExpansions.call('getInnsmouthScrZoneMarshRefineryid')
         local InnsmouthScrZoneMarshRefinery = getObjectFromGUID(InnsmouthScrZoneMarshRefineryId)
+        local InnsmouthScrZoneMarshRefineryObj = ''
         if InnsmouthScrZoneMarshRefinery ~= nil then
-            local InnsmouthScrZoneMarshRefineryObj = InnsmouthScrZoneMarshRefinery.getObjects()
+            InnsmouthScrZoneMarshRefineryObj = InnsmouthScrZoneMarshRefinery.getObjects()
         end
         
         if InnsmouthScrZoneMarshRefineryObj ~= nil then
@@ -430,9 +431,10 @@ function GetNumberGates()
         
         local InnsmouthScrZoneEsotericDagonId = ScriptingZonesExpansions.call('getInnsmouthScrZoneEsotericDagonid')
         local InnsmouthScrZoneEsotericDagon = getObjectFromGUID(InnsmouthScrZoneEsotericDagonId)
+        local InnsmouthScrZoneEsotericDagonObj = ''
         
         if InnsmouthScrZoneEsotericDagon ~= nil then
-            local InnsmouthScrZoneEsotericDagonObj = InnsmouthScrZoneEsotericDagon.getObjects()
+            InnsmouthScrZoneEsotericDagonObj = InnsmouthScrZoneEsotericDagon.getObjects()
         end
         
         if InnsmouthScrZoneEsotericDagonObj ~= nil then
@@ -445,9 +447,11 @@ function GetNumberGates()
         
         local InnsmouthScrZoneDevilReefId = ScriptingZonesExpansions.call('getInnsmouthScrZoneDevilReefid')
         local InnsmouthScrZoneDevilReef = getObjectFromGUID(InnsmouthScrZoneDevilReefId)
-        
+        local InnsmouthScrZoneDevilReefObj = ''
+
+
         if InnsmouthScrZoneDevilReef ~= nil then
-            local InnsmouthScrZoneDevilReefObj = InnsmouthScrZoneDevilReef.getObjects()
+            InnsmouthScrZoneDevilReefObj = InnsmouthScrZoneDevilReef.getObjects()
         end
         
         if InnsmouthScrZoneDevilReefObj ~= nil then
@@ -460,9 +464,10 @@ function GetNumberGates()
         
         local InnsmouthScrZoneYhaNthleiId = ScriptingZonesExpansions.call('getInnsmouthScrZoneYhaNthleiid')
         local InnsmouthScrZoneYhaNthlei = getObjectFromGUID(InnsmouthScrZoneYhaNthleiId)
+        local InnsmouthScrZoneYhaNthleiObj = ''
         
         if InnsmouthScrZoneYhaNthlei ~= nil then
-            local InnsmouthScrZoneYhaNthleiObj = InnsmouthScrZoneYhaNthlei.getObjects()
+            InnsmouthScrZoneYhaNthleiObj = InnsmouthScrZoneYhaNthlei.getObjects()
         end
         
         if InnsmouthScrZoneYhaNthleiObj ~= nil then
@@ -478,9 +483,10 @@ function GetNumberGates()
         
         local DunwichScrZoneWhateleyFarmId = ScriptingZonesExpansions.call('getDunwichScrZoneWhateleyFarmid')
         local DunwichScrZoneWhateleyFarm = getObjectFromGUID(DunwichScrZoneWhateleyFarmId)
-        
+        local DunwichScrZoneWhateleyFarmObj = ''
+
         if DunwichScrZoneWhateleyFarm ~= nil then
-            local DunwichScrZoneWhateleyFarmObj = DunwichScrZoneWhateleyFarm.getObjects()
+            DunwichScrZoneWhateleyFarmObj = DunwichScrZoneWhateleyFarm.getObjects()
         end
         
         if DunwichScrZoneWhateleyFarmObj ~= nil then
@@ -493,9 +499,10 @@ function GetNumberGates()
         
         local DunwichScrZoneWizardsHillId = ScriptingZonesExpansions.call('getDunwichScrZoneWizardsHillid')
         local DunwichScrZoneWizardsHill = getObjectFromGUID(DunwichScrZoneWizardsHillId)
+        local DunwichScrZoneWizardsHillObj = ''
         
         if DunwichScrZoneWizardsHill ~= nil then
-            local DunwichScrZoneWizardsHillObj = DunwichScrZoneWizardsHill.getObjects()
+            DunwichScrZoneWizardsHillObj = DunwichScrZoneWizardsHill.getObjects()
         end
         
         if DunwichScrZoneWizardsHillObj ~= nil then
@@ -508,9 +515,10 @@ function GetNumberGates()
         
         local DunwichScrZoneColdSpringId = ScriptingZonesExpansions.call('getDunwichScrZoneColdSpringid')
         local DunwichScrZoneColdSpring = getObjectFromGUID(DunwichScrZoneColdSpringId)
+        local DunwichScrZoneColdSpringObj = ''
         
         if DunwichScrZoneColdSpring ~= nil then
-            local DunwichScrZoneColdSpringObj = DunwichScrZoneColdSpring.getObjects()
+            DunwichScrZoneColdSpringObj = DunwichScrZoneColdSpring.getObjects()
         end
         
         if DunwichScrZoneColdSpringObj ~= nil then
@@ -523,9 +531,10 @@ function GetNumberGates()
         
         local DunwichScrZoneGardnersPlaceId = ScriptingZonesExpansions.call('getDunwichScrZoneGardnersPlaceid')
         local DunwichScrZoneGardnersPlace = getObjectFromGUID(DunwichScrZoneGardnersPlaceId)
+        local DunwichScrZoneGardnersPlaceObj = ''
         
         if DunwichScrZoneGardnersPlace ~= nil then
-            local DunwichScrZoneGardnersPlaceObj = DunwichScrZoneGardnersPlace.getObjects()
+            DunwichScrZoneGardnersPlaceObj = DunwichScrZoneGardnersPlace.getObjects()
         end
         
         if DunwichScrZoneGardnersPlaceObj ~= nil then
@@ -538,9 +547,10 @@ function GetNumberGates()
         
         local DunwichScrZoneDevilsHopyardId = ScriptingZonesExpansions.call('getDunwichScrZoneDevilsHopyardid')
         local DunwichScrZoneDevilsHopyard = getObjectFromGUID(DunwichScrZoneDevilsHopyardId)
+        local DunwichScrZoneDevilsHopyardObj = ''
         
         if DunwichScrZoneDevilsHopyard ~= nil then
-            local DunwichScrZoneDevilsHopyardObj = DunwichScrZoneDevilsHopyard.getObjects()
+            DunwichScrZoneDevilsHopyardObj = DunwichScrZoneDevilsHopyard.getObjects()
         end
         
         if DunwichScrZoneDevilsHopyardObj ~= nil then

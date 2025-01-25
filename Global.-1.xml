@@ -21,6 +21,8 @@
     alignment="MiddleCenter" color="#346520" />
   <Text class="AWPlace" text="None" active="true" fontSize="14" fontStyle="Bold" alignment="Center"
     color="#69696940" />
+  <Text class="InnsCurrStat" text="Normal" active="true" fontSize="14" fontStyle="Bold"
+    alignment="Center" color="#346520" />
   <Button class="global" color="rgba(255, 255, 255, 0.95)" textColor="rgba(0, 0, 0, 0.95)"
     fontSize="16" />
 
@@ -54,10 +56,10 @@
     cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)">
     <Row width="415" height="482">
       <Cell>
-        <VerticalScrollView class="scrollView" color="rgba(69,69,69,0.40)" width="415" height="482"
-          verticalScrollbarWidth="12">
+        <VerticalScrollView class="scrollView" color="rgba(69,69,69,0.40)" width="415" height="502"
+          verticalScrollbarWidth="12"><!-- Inside the Scroll -->
 
-          <!-- Inside the Scroll -->
+          
           <TableLayout cellPadding="2" padding="2" cellSpacing="2"
             cellBackgroundImage="Sprites/Outline_Sharp" cellBackgroundColor="rgba(69, 69, 69, 0.4)"
             autoCalculateHeight="1">
@@ -334,6 +336,27 @@
                     <Cell>
                       <Text class="AWPlace" id="AncientWhispers1Place">
                         0
+                      </Text>
+                    </Cell>
+                  </Row>
+                </TableLayout>
+              </Cell>
+            </Row>
+            <!-- Innsmouth Martial Law -->
+            <Row preferredHeight="20" id="InnsmouthMartialLaw" visibility="Black">
+              <Cell>
+                <TableLayout cellSpacing="1" cellBackgroundImage="Sprites/Outline_Sharp"
+                  cellBackgroundColor="rgba(69, 69, 69, 0.4)" columnWidths="auto auto"
+                  autoCalculateHeight="true">
+                  <Row preferredHeight="20">
+                    <Cell>
+                      <Text id="InnsCurrent">
+                        <b>Innsmouth Status</b>
+                      </Text>
+                    </Cell>
+                    <Cell>
+                      <Text class="InnsCurrStat" id="InnsmouthCurrentStatus">
+                        Normal
                       </Text>
                     </Cell>
                   </Row>

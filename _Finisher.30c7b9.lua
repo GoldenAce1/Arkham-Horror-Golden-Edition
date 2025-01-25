@@ -23,9 +23,9 @@ local VisibleToAll = "White|Brown|Red|Orange|Yellow|Green|Teal|Blue|Purple|Pink|
 function SetupLocations()
 
     local BoardLocationPlacement = getObjectFromGUID('a22e16')
-    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
-    KingsportSet = GlobalVariables.call('isKingsportSet')
-    DunwichSet = GlobalVariables.call('isDunwichSet')
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
 
     if InnsmouthSet == true then
         BoardLocationPlacement.call('PlaceInnsmouthLocations')
@@ -51,9 +51,9 @@ end
 function PlaceLocks()
 
     BoardLocations = getObjectFromGUID('60fa72')
-    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
-    KingsportSet = GlobalVariables.call('isKingsportSet')
-    DunwichSet = GlobalVariables.call('isDunwichSet')
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
 
     if InnsmouthSet == true then
         local InnsmouthLocationDevilReefid = BoardLocations.call('getInnsmouthLocationDevilReefid')
@@ -266,8 +266,8 @@ function boardBagsRandomizer()
     GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
 
-    LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
-    KingsportSet = GlobalVariables.call('isKingsportSet')
+    local LurkerGateSet = GlobalVariables.call('isLurkerGateSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
 
     local Board_Gate_Bag_id = GlobalVariables.call('getBoardGateBagId')
     local Board_Gate_Bag = getObjectFromGUID(Board_Gate_Bag_id)
@@ -291,19 +291,18 @@ end
 
 function Finisher()
 
-    InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
-    KingsportSet = GlobalVariables.call('isKingsportSet')
-    DunwichSet = GlobalVariables.call('isDunwichSet')
-    GoatSet = GlobalVariables.call('isGoatSet')
-    PharaohSet = GlobalVariables.call('isPharaohSet')
-    YellowSet = GlobalVariables.call('isYellowSet')    
-    SetupVariablesNew = getObjectFromGUID('2a8dee')
---[[     GoatVariables = getObjectFromGUID('293f5a') --]]
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
+    local GoatSet = GlobalVariables.call('isGoatSet')
+    local PharaohSet = GlobalVariables.call('isPharaohSet')
+    local YellowSet = GlobalVariables.call('isYellowSet')    
+    local SetupVariablesNew = getObjectFromGUID('2a8dee')
 
-    GlobalVariables = getObjectFromGUID('7fc89f')
+    local GlobalVariables = getObjectFromGUID('7fc89f')
 
     function coinsideUnstableLocations()
-        waitFrames(60)
+        waitFrames(30)
         --Placing Clue Tokens
         UnstableLocations()
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
@@ -324,6 +323,7 @@ function Finisher()
     end
 
     if InnsmouthSet then
+        Global.UI.setAttribute("InnsmouthMartialLaw","visibility", VisibleToAll)
         Global.UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
         Global.UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)        
     end
@@ -402,6 +402,12 @@ end
 
 function DeclareButtonsShufflers()
 
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
+    local GoatSet = GlobalVariables.call('isGoatSet')
+    local PharaohSet = GlobalVariables.call('isPharaohSet')      
+
     if InnsmouthSet == true then
         local ExpansionDeckShuffler8 = getObjectFromGUID(ExpansionDeckShuffler8Id)
         local ExpansionDeckShuffler9 = getObjectFromGUID(ExpansionDeckShuffler9Id)
@@ -478,6 +484,13 @@ end
 
 function Create3DTextExpansions()
 
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
+    local GoatSet = GlobalVariables.call('isGoatSet')
+    local PharaohSet = GlobalVariables.call('isPharaohSet')
+    local YellowSet = GlobalVariables.call('isYellowSet')   
+
     if DunwichSet == true then
         local SpawnableText = getObjectFromGUID(SpawnableTextId)
         SpawnableText.call('SpawnDunwichLabels')
@@ -512,6 +525,13 @@ function Create3DTextExpansions()
 end
 
 function CreateScriptZonesExpansions()
+
+    local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
+    local KingsportSet = GlobalVariables.call('isKingsportSet')
+    local DunwichSet = GlobalVariables.call('isDunwichSet')
+    local GoatSet = GlobalVariables.call('isGoatSet')
+    local PharaohSet = GlobalVariables.call('isPharaohSet')
+    local YellowSet = GlobalVariables.call('isYellowSet')       
 
     if DunwichSet == true then
         ScrZoneExpansionsPlacement.call('PlaceDunwichScrZones')
