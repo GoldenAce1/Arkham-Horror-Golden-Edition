@@ -11,12 +11,16 @@ local specialRotation = {0, 0, 180}
 -- Used as a switch to check if the figurine is in a location
 local switch_Discardable = {
     ["Special"] = function (x)  end,
+    ["Condition"] = function (x)  end,  
+    ["Dunwich Horror"] = function (x)  end, 
+    ["Cult Encounter"] = function (x)  end,
     ["Relationship"] = function (x)  end,
     ["Magical Effect"] = function (x)  end,
     ["Detriments"] = function (x)  end,
     ["Benefits"] = function (x)  end,
     ["Corruption"] = function (x)  end,
     ["Exhibit Items"] = function (x)  end,
+    ["Exhibit Encounter"] = function (x)  end,
     ["Common Item"] = function (x)  end,
     ["Unique Item"] = function (x)  end,
     ["Spell"] = function (x)  end,
@@ -72,28 +76,148 @@ function PerformSpecialDiscard(obj)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     
     local ObjName = obj.getName()
+    local ObjDescription = obj.getDescription()
     
     if ObjName == "Rail Pass" then
         local railPassPosition = GlobalVariables.call('getBoardRailPassDiscard')
         obj.setPosition({railPassPosition[1], railPassPosition[2] + 3, railPassPosition[3]})
-        obj.setRotation(specialRotation)
+        obj.setRotation({0,90,0})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local BoardRailPassScriptingZoneId = ScrZoneExpansions.call('getDunwichScrzoneRailid')
+        local BoardRailPassScriptingZone = getObjectFromGUID(BoardRailPassScriptingZoneId)
+        
+        function RailPassDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = BoardRailPassScriptingZone.getObjects()
+            
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Rail Pass")
+                        obj.setDescription("Special")
+                        GlobalVariables.call('setDunwichRailPassDeckId', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "RailPassDiscardcoinside") --must use this way to make coroutine in order to wait frames         
     end
     
     if ObjName == "Sheldon Gang Membership" then
-        local SheldonGangPosition = GlobalVariables.call('getBoardSheldonDiscard')
+        local SheldonGangPosition = GlobalVariables.call('getBoardSheldonDiscard') 
+        local SheldonGangRotation = GlobalVariables.call('getBoardSheldonRotation')
         obj.setPosition({SheldonGangPosition[1], SheldonGangPosition[2] + 3, SheldonGangPosition[3]})
-        obj.setRotation(specialRotation)
+        obj.setRotation({SheldonGangRotation[1], SheldonGangRotation[2], SheldonGangRotation[3]})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local BoardSheldonScriptingZoneId = ScrZoneExpansions.call('getDunwichScrzoneSheldonid')
+        local BoardSheldonScriptingZone = getObjectFromGUID(BoardSheldonScriptingZoneId)
+        
+        function SheldonDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = BoardSheldonScriptingZone.getObjects()
+            
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Sheldon Gang Membership")
+                        obj.setDescription("Special")
+                        GlobalVariables.call('setDunwichSheldonGangDeckId', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "SheldonDiscardcoinside") --must use this way to make coroutine in order to wait frames          
+    end
+    
+    if ObjDescription == "Condition" then
+        local DunwichConditionPosition = GlobalVariables.call('getDunwichConditionDeckPos')
+        local DunwichConditionRotation = GlobalVariables.call('getDunwichConditionDeckRot')
+        obj.setPosition({DunwichConditionPosition[1], DunwichConditionPosition[2] + 3, DunwichConditionPosition[3]})
+        obj.setRotation({DunwichConditionRotation[1], DunwichConditionRotation[2], DunwichConditionRotation[3]})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local DunwichConditionScriptingZoneId = ScrZoneExpansions.call('getDunwichScrzoneConditionid')
+        local DunwichConditionScriptingZone = getObjectFromGUID(DunwichConditionScriptingZoneId)
+        
+        function ConditionDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = DunwichConditionScriptingZone.getObjects()
+            
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Condition")
+                        obj.setDescription("Special")
+                        GlobalVariables.call('setDunwichConditionDeckId', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "ConditionDiscardcoinside") --must use this way to make coroutine in order to wait frames           
     end
     
     if ObjName == "Captain of the White Ship"  or ObjName == "The White Ship" then
         local CaptainDiscardPosition = GlobalVariables.call('getBoardCaptainDiscard')
         obj.setPosition({CaptainDiscardPosition[1], CaptainDiscardPosition[2] + 3, CaptainDiscardPosition[3]})
         obj.setRotation({0,90,0})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local KingsportScrzoneCaptainScriptingZoneId = ScrZoneExpansions.call('getKingsportScrzoneCaptainid')
+        local KingsportScrzoneCaptainScriptingZone = getObjectFromGUID(KingsportScrzoneCaptainScriptingZoneId)
+        
+        function CaptainDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = KingsportScrzoneCaptainScriptingZone.getObjects()
+            
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Captain of the White Ship")
+                        obj.setDescription("Special")
+                        GlobalVariables.call('setKingsportCaptainDeckId', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "CaptainDiscardcoinside") --must use this way to make coroutine in order to wait frames        
     end
+    
     if ObjName == "Changed"  or ObjName == "The Great Seal" then
         local ChangedDiscardPosition = GlobalVariables.call('getBoardChangedDiscard')
         obj.setPosition({ChangedDiscardPosition[1], ChangedDiscardPosition[2] + 3, ChangedDiscardPosition[3]})
-        obj.setRotation(specialRotation)
+        obj.setRotation({0,90,0})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local KingsportScrzoneChangeZoneId = ScrZoneExpansions.call('getKingsportScrzoneChangedid')
+        local KingsportScrzoneChangeZone = getObjectFromGUID(KingsportScrzoneChangeZoneId)
+        
+        function ChangedDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = KingsportScrzoneChangeZone.getObjects()
+            
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Changed")
+                        obj.setDescription("Special")
+                        GlobalVariables.call('setKingsportChangedDeckId', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "ChangedDiscardcoinside") --must use this way to make coroutine in order to wait frames
     end
     if ObjName == "Blessing/Curse" then
         local BlessCurseDiscardPosition = GlobalVariables.call('getBoardBlessCurseDiscard')
@@ -104,44 +228,50 @@ function PerformSpecialDiscard(obj)
     if ObjName == "Patrol Wagon" or ObjName == "Deputy of Arkham" or ObjName == "Deputy's Revolver" then
         local DeputyDiscardPosition = GlobalVariables.call('getBoardDeputyDiscard')
         obj.setPosition({DeputyDiscardPosition[1], DeputyDiscardPosition[2], DeputyDiscardPosition[3]})
-        obj.setRotation({0,90,180})
+        obj.setRotation({0,90,0})
         
         local BoardDeputyScriptingZoneId = GlobalVariables.call('getBoardDeputyScriptingZoneId')
         local BoardDeputyScriptingZone = getObjectFromGUID(BoardDeputyScriptingZoneId)
         
-        local scriptingZoneObjects = BoardDeputyScriptingZone.getObjects()
-        
-        if scriptingZoneObjects ~= nil then
+        function DeputyDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = BoardDeputyScriptingZone.getObjects() 
             
-            for _, obj in ipairs(scriptingZoneObjects) do
-                if obj.type == "Deck" then
-                    obj.setName("Deputy of Arkham")
-                    GlobalVariables.call('setDeputyOfArkhamDeckId',obj.guid)
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Deputy of Arkham")
+                        obj.setDescription("Special")
+                        GlobalVariables.call('setDeputyOfArkhamDeckId',obj.guid)
+                    end
                 end
             end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
         end
+        startLuaCoroutine(self, "DeputyDiscardcoinside") --must use this way to make coroutine in order to wait frames        
     end
     
     if ObjName == "Bank Loan" then
         local BankLoanDiscardPosition = GlobalVariables.call('getBoardBankLoanDiscard')
         obj.setPosition({BankLoanDiscardPosition[1], BankLoanDiscardPosition[2] + 3, BankLoanDiscardPosition[3]})
-        obj.setRotation(specialRotation)
+        obj.setRotation({0,90,180})
     end
     if ObjName == "Silver Twilight Lodge Membership" then
         local SilverTwilightLodgeDiscardPosition = GlobalVariables.call('getBoardSilverTwilightLodgeDiscard')
         obj.setPosition({SilverTwilightLodgeDiscardPosition[1], SilverTwilightLodgeDiscardPosition[2] + 3, SilverTwilightLodgeDiscardPosition[3]})
-        obj.setRotation(specialRotation)
+        obj.setRotation({0,90,0})
     end
     if ObjName == "Retainer" then
         local RetainerDiscardPosition = GlobalVariables.call('getBoardRetainerDiscard')
         obj.setPosition({RetainerDiscardPosition[1], RetainerDiscardPosition[2] + 3, RetainerDiscardPosition[3]})
-        obj.setRotation({0,90,180})
+        obj.setRotation({0,90,0})
     end
     
     if ObjName == "\"One of the Thousand\" Cult Membership" then
         local GoatMembershipDiscardPosition = GlobalVariables.call('getGoatMembershipDiscard')
         obj.setPosition({GoatMembershipDiscardPosition[1], GoatMembershipDiscardPosition[2] + 3, GoatMembershipDiscardPosition[3]})
-        obj.setRotation({0,90,0})
+        obj.setRotation({0,90,180})
     end
     
     if ObjName == "Dunwich Horror" then
@@ -149,8 +279,136 @@ function PerformSpecialDiscard(obj)
         obj.setPosition({DunwichHorrorDiscardPosition[1], DunwichHorrorDiscardPosition[2] + 3, DunwichHorrorDiscardPosition[3]})
         obj.setRotation({0,270,0})
     end
+
+    if ObjName == "Visions" or ObjName == "Private Investigator" or ObjName == "Anointed" or ObjName == "Psychic" then
+        local BenefitsPosition = GlobalVariables.call('getBoardBenefitsDiscard')
+        obj.setPosition({BenefitsPosition[1], BenefitsPosition[2] + 3, BenefitsPosition[3]})
+        obj.setRotation({0,90,0})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local BoardBenefitsScriptingZoneId = ScrZoneExpansions.call('getPharaohScrzoneBenefitsid')
+        local BoardBenefitsScriptingZone = getObjectFromGUID(BoardBenefitsScriptingZoneId)
+        
+        function BenefitsDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = BoardBenefitsScriptingZone.getObjects()
+            
+            log(scriptingZoneObjects)
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Benefits")
+                        obj.setDescription("The Curse of the Dark Pharaoh Revised")
+                        GlobalVariables.call('setPharaohBenefitsDeckid', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "BenefitsDiscardcoinside") --must use this way to make coroutine in order to wait frames         
+    end
+
+    if ObjName == "Local Guide" or ObjName == "Wanted" or ObjName == "Harried" or ObjName == "Tainted" then
+        local DetrimentsPosition = GlobalVariables.call('getBoardDetrimentsDiscard')
+        obj.setPosition({DetrimentsPosition[1], DetrimentsPosition[2] + 3, DetrimentsPosition[3]})
+        obj.setRotation({0,90,0})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local BoardDetrimentsScriptingZoneId = ScrZoneExpansions.call('getPharaohScrzoneDetrimentsid')
+        local BoardDetrimentsScriptingZone = getObjectFromGUID(BoardDetrimentsScriptingZoneId)
+        
+        function DetrimentsDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = BoardDetrimentsScriptingZone.getObjects()
+            
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Detriments")
+                        obj.setDescription("The Curse of the Dark Pharaoh Revised")
+                        GlobalVariables.call('setPharaohDetrimentsDeckid', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "DetrimentsDiscardcoinside") --must use this way to make coroutine in order to wait frames         
+    end
     
 end
+
+function PerformConditionDiscard(obj)
+    
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    
+    local ObjName = obj.getName()
+    local ObjDescription = obj.getDescription()
+    
+    
+    if ObjDescription == "Condition" then
+        local DunwichConditionPosition = GlobalVariables.call('getDunwichConditionDeckPos')
+        local DunwichConditionRotation = GlobalVariables.call('getDunwichConditionDeckRot')
+        obj.setPosition({DunwichConditionPosition[1], DunwichConditionPosition[2] + 3, DunwichConditionPosition[3]})
+        obj.setRotation({DunwichConditionRotation[1], DunwichConditionRotation[2], DunwichConditionRotation[3]})
+        
+        ScrZoneExpansions = getObjectFromGUID('70a568')
+        local DunwichConditionScriptingZoneId = ScrZoneExpansions.call('getDunwichScrzoneConditionid')
+        local DunwichConditionScriptingZone = getObjectFromGUID(DunwichConditionScriptingZoneId)
+        
+        function ConditionDiscardcoinside()
+            waitFrames(30)
+            local scriptingZoneObjects = DunwichConditionScriptingZone.getObjects()
+            
+            if scriptingZoneObjects ~= nil then
+                
+                for _, obj in ipairs(scriptingZoneObjects) do
+                    if obj.type == "Deck" then
+                        obj.setName("Condition")
+                        obj.setDescription("Special")
+                        GlobalVariables.call('setDunwichConditionDeckId', obj.guid)
+                    end
+                end
+            end
+            return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+        end
+        startLuaCoroutine(self, "ConditionDiscardcoinside") --must use this way to make coroutine in order to wait frames           
+    end    
+end
+
+
+function PerformDunwichHorrorCardDiscard(obj)
+    
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    
+    local ObjName = obj.getName()
+    local ObjDescription = obj.getDescription()
+    
+    local DunwichConditionPosition = GlobalVariables.call('getDunwichHorrorDeckDiscard')
+    
+    obj.setPosition({DunwichConditionPosition[1], DunwichConditionPosition[2] + 3, DunwichConditionPosition[3]})
+    obj.setRotation({0,270,0}) 
+end
+
+
+function PerformCultEncounterDiscard(obj)
+    
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    
+    function CultEncounterDiscardcoinside()
+        yieldWhileObjectsAreMoving({obj})
+        local Goat_Encounter_Deck_id = GlobalVariables.call("getGoatEncountersDeckid")
+        local Goat_Encounter_Deck = getObjectFromGUID(Goat_Encounter_Deck_id)
+        Goat_Encounter_Deck.putObject(obj)
+
+        Goat_Encounter_Deck.randomize()
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "CultEncounterDiscardcoinside") --must use this way to make coroutine in order to wait frames
+
+end
+
 
 -- Tee hee... They Broke up!
 function PerformRelationshipDiscard(obj)
@@ -165,28 +423,28 @@ function PerformMagicalEffectDiscard(obj)
     local MagicalEffectDiscardPosition = GlobalVariables.call('getBoardMagicalEffectDiscard')
     obj.setPosition({MagicalEffectDiscardPosition[1], MagicalEffectDiscardPosition[2] + 3, MagicalEffectDiscardPosition[3]})
     obj.setRotation(specialRotation)
-    obj.setRotation({0,0,0})
+    obj.setRotation({0,90,0})
 end
 
 function PerformDetrimentsDiscard(obj)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local DetrimentsDiscardPosition = GlobalVariables.call('getBoardDetrimentsDiscard')
     obj.setPosition({DetrimentsDiscardPosition[1], DetrimentsDiscardPosition[2] + 3, DetrimentsDiscardPosition[3]})
-    obj.setRotation({0,90,0})
+    obj.setRotation({0,90,180})
 end
 
 function PerformBenefitsDiscard(obj)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local BenefitsDiscardPosition = GlobalVariables.call('getBoardBenefitsDiscard')
     obj.setPosition({BenefitsDiscardPosition[1], BenefitsDiscardPosition[2] + 3, BenefitsDiscardPosition[3]})
-    obj.setRotation({0,90,0})
+    obj.setRotation({0,90,180})
 end
 
 function PerformCorruptionDiscard(obj)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local CorruptionDiscardPosition = GlobalVariables.call('getBoardCorruptionDiscard')
     obj.setPosition({CorruptionDiscardPosition[1], CorruptionDiscardPosition[2] + 3, CorruptionDiscardPosition[3]})
-    obj.setRotation({0,90,180})
+    obj.setRotation({0,90,0})
 end
 
 function PerformExhibitItemsDiscard(obj)
@@ -200,9 +458,30 @@ function PerformExhibitItemsDiscard(obj)
         local Pharaoh_Exhibit_Item_Deck_id = GlobalVariables.call("getPharaohExhibitItemDeckid")
         local Pharaoh_Exhibit_Item_Deck = getObjectFromGUID(Pharaoh_Exhibit_Item_Deck_id)
         Pharaoh_Exhibit_Item_Deck.putObject(obj)
+        obj.randomize()
         return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
     end
     startLuaCoroutine(self, "ExhibitItemsDiscardcoinside") --must use this way to make coroutine in order to wait frames  
+end
+
+function PerformExhibitEncounterDiscard(obj)
+    local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    local ExhibitEncounterDiscardPosition = GlobalVariables.call('getPharaohExhibitEncounterDeckPos')
+    local ExhibitEncounterDiscardRotation = GlobalVariables.call('getPharaohExhibitEncounterDeckRot')
+    obj.setPosition({ExhibitEncounterDiscardPosition[1], ExhibitEncounterDiscardPosition[2] + 0.1, ExhibitEncounterDiscardPosition[3]})
+    obj.setRotation({ExhibitEncounterDiscardRotation[1], ExhibitEncounterDiscardRotation[2] + 0.1, ExhibitEncounterDiscardRotation[3]})
+    
+    function ExhibitEncounterDiscardcoinside()
+        yieldWhileObjectsAreMoving({obj})
+        local Pharaoh_Exhibit_Encounter_Deck_id = GlobalVariables.call("getPharaohExhibitEncounterDeckId")
+        local Pharaoh_Exhibit_Encounter_Deck = getObjectFromGUID(Pharaoh_Exhibit_Encounter_Deck_id)
+        Pharaoh_Exhibit_Encounter_Deck.putObject(obj)
+        
+        Pharaoh_Exhibit_Encounter_Deck.randomize()
+        return 1 --must return 1 at the end because that is how startLuaCoroutine() works, it is in the api. Without, it will error
+    end
+    startLuaCoroutine(self, "ExhibitEncounterDiscardcoinside") --must use this way to make coroutine in order to wait frames  
+    
 end
 
 function PerformCommonItemsDiscard(obj)
@@ -302,7 +581,7 @@ function PerformMadnessDiscard(obj)
     local GlobalVariables = getObjectFromGUID(GlobalVariablesId)
     local MadnessDiscardPosition = GlobalVariables.call('getBoardMadnessDiscard')
     obj.setPosition({MadnessDiscardPosition[1], MadnessDiscardPosition[2] + 3, MadnessDiscardPosition[3]})
-    obj.setRotation({0,0,0})
+    obj.setRotation({0,90,0})
 end
 
 function PerformMonsterDiscard(obj)
@@ -619,11 +898,11 @@ function DistributeStuffInTrash(obj)
                     guid = card.guid,
                     smooth = false
                 })
-                DiscardableByDescription(item)
+                return DiscardableByDescription(item)
             end                    
         end
     else
-        DiscardableByDescription(obj)
+        return DiscardableByDescription(obj)
     end
 end 
 
@@ -634,132 +913,21 @@ function DiscardableByDescription(obj)
     
     local discardable = getDiscardableByDescription(switch_Discardable, description)
     
-    
     if discardable == false then
         
-        if description == "Special" then
-            PerformSpecialDiscard(obj)
-        end
-        if description == "Relationship" then
-            PerformRelationshipDiscard(obj)
-        end
-        if description == "Magical Effect" then
-            PerformMagicalEffectDiscard(obj)
-        end
-        
-        if description == "Detriments" then
-            PerformDetrimentsDiscard(obj)
-        end
-        if description == "Benefits" then
-            PerformBenefitsDiscard(obj)
-        end
-        if description == "Corruption" then
-            PerformCorruptionDiscard(obj)
-        end
-        if description == "Exhibit Items" then
-            PerformExhibitItemsDiscard(obj)
-        end
-        if description == "Common Item" then
-            PerformCommonItemsDiscard(obj)
-        end
-        if description == "Unique Item" then
-            PerformUniqueItemsDiscard(obj)
-        end
-        if description == "Spell" then
-            PerformSpellDiscard(obj)
-        end
-        if description == "Skill" then
-            PerformSkillDiscard(obj)
-        end
-        if description == "Ally" then
-            PerformAllyDiscard(obj)
-        end
-        if description == "Injury" then
-            PerformInjuryDiscard(obj)
-        end
-        if description == "Madness" then
-            PerformMadnessDiscard(obj)
-        end
-        if description == "Gate Marker" then
-            PerformGateDiscard(obj)
-        end
-        if description == "Monster" then
-            PerformMonsterDiscard(obj)
-        end
-        if description == "Green"  or
-        description == "Blue"  or
-        description == "Yellow"  or
-        description == "Red"  or
-        description == "RedGreen"  or
-        description == "RedYellow"  or
-        description == "BlueYellow"
-        then
-            PerformGateDeckDiscard(obj)
-        end
-        
-        if description == "Southside" or objname == "Southside" then
-            PerformSouthsideDeckDiscard(obj)
-        end
-        if description == "Uptown" or objname == "Uptown" then
-            PerformUptownDeckDiscard(obj)
-        end
-        if description == "French Hill" or objname == "French Hill" then
-            PerformFrenchHillDeckDiscard(obj)
-        end
-        if description == "Miskatonic University" or objname == "Miskatonic University" then
-            PerformMiskatonicUniversityDeckDiscard(obj)
-        end
-        if description == "Rivertown" or objname == "Rivertown" then
-            PerformRivertownDeckDiscard(obj)
-        end
-        if description == "Merchant District" or objname == "Merchant District" then
-            PerformMerchantDistrictDeckDiscard(obj)
-        end
-        if description == "Easttown" or objname == "Easttown" then
-            PerformEasttownDeckDiscard(obj)
-        end
-        if description == "Downtown" or objname == "Downtown" then
-            PerformDowntownDeckDiscard(obj)
-        end
-        if description == "Northside" or objname == "Northside" then
-            PerformNorthsideDeckDiscard(obj)
-        end
-        if description == "Factory District" or objname == "Factory District" then
-            PerformFactoryDistrictDeckDiscard(obj)
-        end
-        if description == "Church Green" or objname == "Church Green" then
-            PerformChurchGreenDeckDiscard(obj)
-        end
-        if description == "Innsmouth Shore" or objname == "Innsmouth Shore" then
-            PerformInnsmouthShoreDeckDiscard(obj)
-        end
-        if description == "Village Commons" or objname == "Village Commons" then
-            PerformVillageCommonsDeckDiscard(obj)
-        end
-        if description == "Blasted Heath" or objname == "Blasted Heath" then
-            PerformBlastedHeathDeckDiscard(obj)
-        end
-        if description == "Backwoods Country" or objname == "Backwoods Country" then
-            PerformBackwoodsCountryDeckDiscard(obj)
-        end
-        if description == "Central Hill" or objname == "Central Hill" then
-            PerformCentralHillDeckDiscard(obj)
-        end
-        if description == "South Shore" or objname == "South Shore" then
-            PerformSouthShoreDeckDiscard(obj)
-        end
-        if description == "Harborside" or objname == "Harborside" then
-            PerformHarborsideDeckDiscard(obj)
-        end
-        if description == "Kingsport Head" or objname == "Kingsport Head" then
-            PerformKingsportHeadDeckDiscard(obj)
-        end
+        DistributableByDescription(obj)
         
         return false
     else
-        -- We don't want our beautiful table in the trash, hence sending all
-        -- Other non-locked objects to Oblivion
-        -- Same applies to the wonderful Player Mats!
+        
+        local discardable = getDiscardableByDescription(switch_Discardable, objname)
+        
+        if discardable == false then       
+            DistributableByDescription(obj)
+            
+            return false
+        end
+        
         if obj.getGUID() ~= '4ee1f2'
         and obj.getName() ~= 'Player Mat'
         and obj.type ~= 'Figurine'
@@ -767,10 +935,151 @@ function DiscardableByDescription(obj)
         and obj.type ~= 'Generic'  then
             return true
         else
+            -- We don't want our beautiful table in the trash, hence sending all
+            -- Other non-locked objects to Oblivion
+            -- Same applies to the wonderful Player Mats!            
             return false
         end
     end
 end
+
+function DistributableByDescription(obj)
+    
+    local description = obj.getDescription()
+    local objname = obj.getName()
+
+    if description == "Special" or description == "Benefits" or description == "Detriments" then
+        PerformSpecialDiscard(obj)
+    end
+    if description == "Condition" then
+        PerformConditionDiscard(obj)
+    end
+    if objname == "Dunwich Horror" then
+        PerformDunwichHorrorCardDiscard(obj)
+    end        
+    if description == "Cult Encounter" then
+        PerformCultEncounterDiscard(obj)
+    end
+    if description == "Relationship" then
+        PerformRelationshipDiscard(obj)
+    end
+    if description == "Magical Effect" then
+        PerformMagicalEffectDiscard(obj)
+    end
+    
+    if description == "Detriments" then
+        PerformDetrimentsDiscard(obj)
+    end
+    if description == "Benefits" then
+        PerformBenefitsDiscard(obj)
+    end
+    if description == "Corruption" then
+        PerformCorruptionDiscard(obj)
+    end
+    if description == "Exhibit Items" then
+        PerformExhibitItemsDiscard(obj)
+    end
+    if description == "Exhibit Encounter" then
+        PerformExhibitEncounterDiscard(obj)
+    end
+    if description == "Common Item" then
+        PerformCommonItemsDiscard(obj)
+    end
+    if description == "Unique Item" then
+        PerformUniqueItemsDiscard(obj)
+    end
+    if description == "Spell" then
+        PerformSpellDiscard(obj)
+    end
+    if description == "Skill" then
+        PerformSkillDiscard(obj)
+    end
+    if description == "Ally" then
+        PerformAllyDiscard(obj)
+    end
+    if description == "Injury" then
+        PerformInjuryDiscard(obj)
+    end
+    if description == "Madness" then
+        PerformMadnessDiscard(obj)
+    end
+    if description == "Gate Marker" then
+        PerformGateDiscard(obj)
+    end
+    if description == "Monster" then
+        PerformMonsterDiscard(obj)
+    end
+    
+    if description == "Green"  or
+    description == "Blue"  or
+    description == "Yellow"  or
+    description == "Red"  or
+    description == "RedGreen"  or
+    description == "RedYellow"  or
+    description == "BlueYellow"
+    then
+        PerformGateDeckDiscard(obj)
+    end
+    
+    if description == "Southside" or objname == "Southside" then
+        PerformSouthsideDeckDiscard(obj)
+    end
+    if description == "Uptown" or objname == "Uptown" then
+        PerformUptownDeckDiscard(obj)
+    end
+    if description == "French Hill" or objname == "French Hill" then
+        PerformFrenchHillDeckDiscard(obj)
+    end
+    if description == "Miskatonic University" or objname == "Miskatonic University" then
+        PerformMiskatonicUniversityDeckDiscard(obj)
+    end
+    if description == "Rivertown" or objname == "Rivertown" then
+        PerformRivertownDeckDiscard(obj)
+    end
+    if description == "Merchant District" or objname == "Merchant District" then
+        PerformMerchantDistrictDeckDiscard(obj)
+    end
+    if description == "Easttown" or objname == "Easttown" then
+        PerformEasttownDeckDiscard(obj)
+    end
+    if description == "Downtown" or objname == "Downtown" then
+        PerformDowntownDeckDiscard(obj)
+    end
+    if description == "Northside" or objname == "Northside" then
+        PerformNorthsideDeckDiscard(obj)
+    end
+    if description == "Factory District" or objname == "Factory District" then
+        PerformFactoryDistrictDeckDiscard(obj)
+    end
+    if description == "Church Green" or objname == "Church Green" then
+        PerformChurchGreenDeckDiscard(obj)
+    end
+    if description == "Innsmouth Shore" or objname == "Innsmouth Shore" then
+        PerformInnsmouthShoreDeckDiscard(obj)
+    end
+    if description == "Village Commons" or objname == "Village Commons" then
+        PerformVillageCommonsDeckDiscard(obj)
+    end
+    if description == "Blasted Heath" or objname == "Blasted Heath" then
+        PerformBlastedHeathDeckDiscard(obj)
+    end
+    if description == "Backwoods Country" or objname == "Backwoods Country" then
+        PerformBackwoodsCountryDeckDiscard(obj)
+    end
+    if description == "Central Hill" or objname == "Central Hill" then
+        PerformCentralHillDeckDiscard(obj)
+    end
+    if description == "South Shore" or objname == "South Shore" then
+        PerformSouthShoreDeckDiscard(obj)
+    end
+    if description == "Harborside" or objname == "Harborside" then
+        PerformHarborsideDeckDiscard(obj)
+    end
+    if description == "Kingsport Head" or objname == "Kingsport Head" then
+        PerformKingsportHeadDeckDiscard(obj)
+    end
+end
+
 
 -- For Coroutines, waits X frames
 function waitFrames(frames)
