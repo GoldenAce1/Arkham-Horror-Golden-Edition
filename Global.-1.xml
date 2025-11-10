@@ -1,2 +1,6 @@
 <Include src="Utils/ArkhamStatus.xml" />
+<Include src="Utils/DunwichStatus.xml" />
+<Include src="Utils/KingsportStatus.xml" />
+<Include src="Utils/InnsmouthStatus.xml" />
+<Include src="Utils/GOOStatus.xml" />
 <Include src="Utils/SetupWindow.xml" />
