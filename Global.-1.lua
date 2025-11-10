@@ -1,8 +1,6 @@
 --[[ Lua code. See documentation: http://berserk-games.com/knowledgebase/scripting/ --]]
 require("vscode/console")
 
---local SetNotesId = 'eab95f'
---local SetNotesXMLId = '218b75'
 local NewSetXMLId = '86377f'
 local VisibleToAll = "White|Brown|Red|Orange|Yellow|Green|Teal|Blue|Purple|Pink|Grey|Black"
 local VisibleToNone = "Grey|Black"
@@ -22,6 +20,10 @@ local CurrentKingsportRift3 = 0
 local players = {}
 local nrPlayers = 0
 local minimized = false
+local minimizedInnsmouth = false
+local minimizedDunwich = false
+local minimizedKingsport = false
+local minimizedGOO = false
 numberFrames = 0
 NumberFramesMythosCount = 0
 local onLoadGetMythos = false
@@ -72,7 +74,11 @@ function onLoad(saveState)
         players = {}
         nrPlayers = 0
         onLoadGetMythos = false
-        minimize()
+        minimized = true
+        minimizedInnsmouth = true
+        minimizedDunwich = true
+        minimizedKingsport = true
+        minimizedGOO = true
         UI.setAttribute("ArkhamStatusShow", "active", false)
     end
     
@@ -463,6 +469,63 @@ function maximize(player, value, id)
     UI.setAttribute("ArkhamStatusShow", "active", false)
 end
 
+-- Function to minimize the window
+function minimizeInnsmouth(player, value, id)
+    UI.hide("InnsmouthWindow")
+    UI.setAttribute("InnsmouthStatusShow", "active", true)
+    minimizedInnsmouth = true
+end
+
+-- Function to minimize the window
+function maximizeInnsmouth(player, value, id)
+    log("Maximize Innsmouth")
+    UI.show("InnsmouthWindow")
+    minimizedInnsmouth = false
+    UI.setAttribute("InnsmouthStatusShow", "active", false)
+end
+
+-- Function to minimize the window
+function minimizeDunwich(player, value, id)
+    UI.hide("DunwichWindow")
+    UI.setAttribute("DunwichStatusShow", "active", true)
+    minimizedDunwich = true
+end
+
+-- Function to minimize the window
+function maximizeDunwich(player, value, id)
+    UI.show("DunwichWindow")
+    minimizedDunwich = false
+    UI.setAttribute("DunwichStatusShow", "active", false)
+end
+
+-- Function to minimize the window
+function minimizeKingsport(player, value, id)
+    UI.hide("KingsportWindow")
+    UI.setAttribute("KingsportStatusShow", "active", true)
+    minimizedKingsport = true
+end
+
+-- Function to minimize the window
+function maximizeKingsport(player, value, id)
+    UI.show("KingsportWindow")
+    minimizedKingsport = false
+    UI.setAttribute("KingsportStatusShow", "active", false)
+end
+
+-- Function to minimize the window
+function minimizeGoo(player, value, id)
+    UI.hide("GOOWindow")
+    UI.setAttribute("GOOStatsShow", "active", true)
+    minimizedGOO = true
+end
+
+-- Function to minimize the window
+function maximizeGOO(player, value, id)
+    UI.show("GOOWindow")
+    minimizedGOO = false
+    UI.setAttribute("GOOStatsShow", "active", false)
+end
+
 function Setup(player, value, id)
     --minimize(player, value, id)
     UI.show("SetupWindow")
@@ -509,7 +572,15 @@ function onLoadVerifySetupPerformed()
         end
     else
         minimize()
+        minimizeInnsmouth()
+        minimizeDunwich()
+        minimizeKingsport()
+        minimizeGoo()
         UI.setAttribute("ArkhamStatusShow", "active", false)
+        UI.setAttribute("InnsmouthStatusShow", "active", false)
+        UI.setAttribute("DunwichStatusShow", "active", false)
+        UI.setAttribute("KingsportStatusShow", "active", false)
+        UI.setAttribute("GOOStatsShow", "active", false)
     end
     
     onLoadVerifySetup = false
