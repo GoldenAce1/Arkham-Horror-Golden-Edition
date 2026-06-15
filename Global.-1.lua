@@ -478,7 +478,6 @@ end
 
 -- Function to minimize the window
 function maximizeInnsmouth(player, value, id)
-    log("Maximize Innsmouth")
     UI.show("InnsmouthWindow")
     minimizedInnsmouth = false
     UI.setAttribute("InnsmouthStatusShow", "active", false)
@@ -513,14 +512,14 @@ function maximizeKingsport(player, value, id)
 end
 
 -- Function to minimize the window
-function minimizeGoo(player, value, id)
+function minimizeGOO(player, value, id)
     UI.hide("GOOWindow")
     UI.setAttribute("GOOStatsShow", "active", true)
     minimizedGOO = true
 end
 
 -- Function to minimize the window
-function maximizeGOO(player, value, id)
+function maximizeGOOStats(player, value, id)
     UI.show("GOOWindow")
     minimizedGOO = false
     UI.setAttribute("GOOStatsShow", "active", false)
@@ -575,7 +574,7 @@ function onLoadVerifySetupPerformed()
         minimizeInnsmouth()
         minimizeDunwich()
         minimizeKingsport()
-        minimizeGoo()
+        minimizeGOO()
         UI.setAttribute("ArkhamStatusShow", "active", false)
         UI.setAttribute("InnsmouthStatusShow", "active", false)
         UI.setAttribute("DunwichStatusShow", "active", false)
