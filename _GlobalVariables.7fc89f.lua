@@ -310,7 +310,12 @@ function onLoad(saveState)
         KingsportSmallCardsOnly = data.KingsportSmallCardsOnly
         DunwichSmallCardsOnly = data.DunwichSmallCardsOnly
 
-        isSetupPerformed = data.isSetupPerformed        
+        if isSetupPerformed == nil then
+            isSetupPerformed = false
+        else
+            isSetupPerformed = data.isSetupPerformed
+        end
+              
         InnsmouthSolo = data.InnsmouthSolo
         KingsportSolo = data.KingsportSolo
         DunwichSolo = data.DunwichSolo

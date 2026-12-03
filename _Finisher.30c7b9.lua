@@ -359,6 +359,8 @@ function UnstableLocations()
     local InnsmouthSet = GlobalVariables.call('isInnsmouthSet')
     local KingsportSet = GlobalVariables.call('isKingsportSet')
     local DunwichSet = GlobalVariables.call('isDunwichSet')
+    local DunwichSolo = GlobalVariables.call('getDunwichSolo')
+    
 
     --Placing Arkham unstable Locations
     local SetupVariablesNew = getObjectFromGUID('2a8dee')
@@ -538,7 +540,7 @@ function CreateScriptZonesExpansions()
     local YellowSet = GlobalVariables.call('isYellowSet')       
 
     if DunwichSet == true then
-        ScrZoneExpansionsPlacement.call('PlaceDunwichScrZones')
+        ScrZoneExpansionsPlacement.call('PlaceDunwichScrZones') 
     end
 
     if KingsportSet == true then
