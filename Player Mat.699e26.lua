@@ -19,10 +19,10 @@ moneyRotation = {0.00, 0.00, 180.00}
 cluesPosition = {59.20, 1.08, -51.16}
 cluesRotation = {0.00, 0.00, 180.00}
 
-staminaPosition = {72.39, 0.73, -49.97}
+staminaPosition = {59.20, 0.73, -49.97}
 staminaRotation = {0.00, 0.00, 180.00}
 
-sanityPosition = {74.12, 0.72, -48.90}
+sanityPosition = {59.20, 0.72, -48.90}
 sanityRotation = {0.00, 0.00, 180.00}
 
 FixedCommonPosition = {62.65, 2.08, -54.93}

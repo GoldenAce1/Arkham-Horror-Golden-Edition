@@ -107,7 +107,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'loadSliders',
         label = 'Load Sliders',
-        position = {-0.74, 0.150000005960464, 0.55},
+        position = {0.1, 0.15, 0.55},
         tooltip = "Load Sliders and lock",
         rotation = {0, 0, 0},
         width = 360,
@@ -122,6 +122,7 @@ function DeclareButtonsLoadSliders()
         position = {0.1, 0.200000002980232, -2},
         tooltip = "Increase Sanity",
         rotation = {0, 0, 0},
+        scale = {2.4, 2.4, 2.4},
         width = 120,
         height = 120,
         font_size = 120
@@ -133,6 +134,7 @@ function DeclareButtonsLoadSliders()
         position = {-0.65, 0.200000002980232, -2},
         tooltip = "Decrease Sanity",
         rotation = {0, 0, 0},
+        scale = {2.4, 2.4, 2.4},
         width = 120,
         height = 120,
         font_size = 120
@@ -144,6 +146,7 @@ function DeclareButtonsLoadSliders()
         position = {0.1, 0.200000002980232, -1.4},
         tooltip = "Increase Stamina",
         rotation = {0, 0, 0},
+        scale = {2.4, 2.4, 2.4},
         width = 120,
         height = 120,
         font_size = 120
@@ -155,6 +158,7 @@ function DeclareButtonsLoadSliders()
         position = {-0.65, 0.200000002980232, -1.4},
         tooltip = "Decrease Stamina",
         rotation = {0, 0, 0},
+        scale = {2.4, 2.4, 2.4},
         width = 120,
         height = 120,
         font_size = 120
@@ -163,7 +167,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'sanitySliderPlus',
         label = '>',
-        position = {-2.3, 0.2, 1.52 - 0.8},
+        position = {-2.17, 0.2, 1.52 - 0.8},
         tooltip = "Increase Speed",
         rotation = {0, 0, 0},
         width = 120,
@@ -174,7 +178,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'sanitySliderMinus',
         label = '<',
-        position = {-2.6, 0.2, 1.52 - 0.8},
+        position = {-2.75, 0.2, 1.52 - 0.8},
         tooltip = "Decrease Speed",
         rotation = {0, 0, 0},
         width = 120,
@@ -185,7 +189,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'speedPlus',
         label = '>',
-        position = {-2.3, 0.2, 1.52},
+        position = {-2.17, 0.2, 1.49},
         tooltip = "Increase Speed",
         rotation = {0, 0, 0},
         width = 120,
@@ -196,7 +200,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'speedMinus',
         label = '<',
-        position = {-2.6, 0.2, 1.52},
+        position = {-2.75, 0.2, 1.49},
         tooltip = "Decrease Speed",
         rotation = {0, 0, 0},
         width = 120,
@@ -207,7 +211,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'fightPlus',
         label = '>',
-        position = {-2.3, 0.2, 1.52 + 0.8},
+        position = {-2.17, 0.2, 2.29},
         tooltip = "Increase Fight",
         rotation = {0, 0, 0},
         width = 120,
@@ -218,7 +222,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'fightMinus',
         label = '<',
-        position = {-2.6, 0.2, 1.52 + 0.8},
+        position = {-2.75, 0.2, 2.29},
         tooltip = "Decrease Fight",
         rotation = {0, 0, 0},
         width = 120,
@@ -229,7 +233,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'lorePlus',
         label = '>',
-        position = {-2.3, 0.2, 1.52 + 1.6},
+        position = {-2.17, 0.2, 3.1},
         tooltip = "Increase Lore",
         rotation = {0, 0, 0},
         width = 120,
@@ -240,7 +244,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'loreMinus',
         label = '<',
-        position = {-2.6, 0.2, 1.52 + 1.6},
+        position = {-2.75, 0.2, 3.1},
         tooltip = "Decrease Lore",
         rotation = {0, 0, 0},
         width = 120,
@@ -257,6 +261,16 @@ function DeclareButtonsLoadSliders()
         width = 250,
         height = 70,
         font_size = 40
+    }
+        maxButtondata_param = {
+        click_function = 'none',
+        function_owner = self,
+        label = "Max",
+        position = {-2.25, 0.2, -1.19},
+        scale = {0.4, 0.4, 0.4},
+        width = 900,
+        height = 400,
+        font_size = 400
     }
 end
 
@@ -386,6 +400,7 @@ function loadSliders()
         self.createButton(loreplusButton_param)
         self.createButton(loreminusButton_param)
         self.createButton(cleanUpButton_param)
+        self.createButton(maxButtondata_param)
     end
 end
 
@@ -413,6 +428,7 @@ function loadState()
     self.createButton(loreplusButton_param)
     self.createButton(loreminusButton_param)
     self.createButton(cleanUpButton_param)
+    self.createButton(maxButtondata_param)
 end
 
 function makeStaSanButtons()
