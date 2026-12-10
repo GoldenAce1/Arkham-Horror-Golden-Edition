@@ -293,6 +293,7 @@ function PerformSpecialDiscard(obj)
             waitFrames(30)
             local scriptingZoneObjects = BoardBenefitsScriptingZone.getObjects()
             
+            log(scriptingZoneObjects)
             if scriptingZoneObjects ~= nil then
                 
                 for _, obj in ipairs(scriptingZoneObjects) do
