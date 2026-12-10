@@ -46,6 +46,7 @@ Michael_McGlen_Sheet = '3e5dbf'
 Marie_Lambeau_Sheet = '56e5b4'
 Diana_Stanley_Sheet = 'de9a79'
 Bob_Jenkins_Sheet = 'ee1027'
+Calvin_Wright_Sheet = 'dbe6be'
 
 -- Used as a switch to check if the Object is a player sheet
 -- Mandatory
@@ -97,10 +98,11 @@ local switch_sheets = {
     [Michael_McGlen_Sheet] = 'Ma\'s Boarding House',
     [Marie_Lambeau_Sheet] = 'Ma\'s Boarding House',
     [Diana_Stanley_Sheet] = 'General Store',
-    [Bob_Jenkins_Sheet] = 'General Store'
+    [Bob_Jenkins_Sheet] = 'General Store',
+    [Calvin_Wright_Sheet] = 'Train Station'
 }
 
---{MONEY, Clues}
+--{Sanity, Stamina, Money, Clues}
 -- Mandatory
 InvestigatorStartTokens = {
   [William_Yorick_Sheet] = {4, 6, 4, 0},
@@ -150,7 +152,8 @@ InvestigatorStartTokens = {
   [Michael_McGlen_Sheet] = {3, 7, 8,0},
   [Marie_Lambeau_Sheet] = {6, 4, 4,2},
   [Diana_Stanley_Sheet] = {4, 6, 4,2},
-  [Bob_Jenkins_Sheet] = {4, 6, 9,0}
+  [Bob_Jenkins_Sheet] = {4, 6, 9,0},
+  [Calvin_Wright_Sheet] = {4, 5, 0,0}
 }
 
 -- Nr items, name
@@ -169,7 +172,8 @@ InvestigatorStartCommon = {
   [Lola_Hayes_Sheet] = {1, '.18 Derringer'},
   [Tommy_Muldoon_Sheet] = {2, 'Map of Arkham', 'Rifle'},
   [Tony_Morgan_Sheet] = {1, 'Handcuffs'},
-  [Michael_McGlen_Sheet] = {2, 'Dynamite', 'Tommy Gun'}
+  [Michael_McGlen_Sheet] = {2, 'Dynamite', 'Tommy Gun'},
+  [Calvin_Wright_Sheet] = {1, '.45 Automatic'}
 }
 
 -- Nr items, name
@@ -181,7 +185,8 @@ InvestigatorStartUnique = {
   [Daisy_Walker_Sheet] = {1,'Livre d\'Ivon'},
   [Jacqueline_Fine_Sheet] = {1,'Enchanted Jewelry'},
   [Luke_Robinson_Sheet] = {1,'Gate Box'},
-  [Marie_Lambeau_Sheet] = {1,'Enchanted Knife'}
+  [Marie_Lambeau_Sheet] = {1,'Enchanted Knife'},
+  [Calvin_Wright_Sheet] = {1,'Enchanted Knife'}
 }
 
 -- Nr items, name
@@ -263,7 +268,8 @@ InvestigatorStartRandomDeck = {
   [Michael_McGlen_Sheet] = {0,1,0,1,0},
   [Marie_Lambeau_Sheet] = {0,0,2,1,0},
   [Diana_Stanley_Sheet] = {1,0,1,1,0},
-  [Bob_Jenkins_Sheet] = {2,2,0,1,0}
+  [Bob_Jenkins_Sheet] = {2,2,0,1,0},
+  [Calvin_Wright_Sheet] = {1,0,0,1,0}
 }
 
 -- Quantity, type
