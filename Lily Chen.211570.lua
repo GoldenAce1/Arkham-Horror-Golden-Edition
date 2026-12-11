@@ -28,8 +28,8 @@ StaminaIndex = 0
 function onSave()
   local stats = {}
 
-  stats.stamina = Currentstamina
-  stats.sanity = Currentsanity
+  stats.stamina = CurrentStamina
+  stats.sanity = CurrentSanity
   stats.sanityV = sanityV
   stats.speedV = speedV
   stats.fightV = fightV
@@ -59,8 +59,8 @@ function onLoad(saveState)
 
         local data = JSON.decode(saveState)
 
-        Currentstamina = data.stamina
-        Currentsanity = data.sanity
+        CurrentStamina = data.stamina
+        CurrentSanity = data.sanity
 
         sanityV = data.sanityV
         speedV = data.speedV
@@ -132,7 +132,7 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'sanityMinus',
         label = '<',
-        position = {-1.55, 0.200000002980232, -0.9},
+        position = {-1.55, 0.200000002980232, -1.5},
         tooltip = "Decrease Sanity",
         rotation = {0, 0, 0},
         scale = {2.4, 2.4, 2.4},
@@ -156,7 +156,8 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'staminaMinus',
         label = '<',
-        position = {-1.55, 0.200000002980232, -1.5},
+        position = {-1.55, 0.200000002980232, -0.9},
+
         tooltip = "Decrease Stamina",
         rotation = {0, 0, 0},
         scale = {2.4, 2.4, 2.4},
@@ -267,7 +268,7 @@ function DeclareButtonsLoadSliders()
         maxButtondata_param = {
         click_function = 'none',
         function_owner = self,
-        label = "Max",
+        label = "Curr.",
         position = {-2.25, 0.2, -1.19},
         scale = {0.4, 0.4, 0.4},
         width = 900,
@@ -350,8 +351,8 @@ function loadSliders()
 
     maxSanity = SanityList[1]
     maxStamina = StaminaList[1]
-    Currentstamina = maxStamina
-    Currentsanity = maxSanity
+    CurrentStamina = maxStamina
+    CurrentSanity = maxSanity
     sanityV = 1
     speedV = 1
     fightV = 1
@@ -467,17 +468,26 @@ function none()
 end
 
 function updateStaminaDisplay()
-    self.editButton({index=StaminaIndex, label = Currentstamina})
+    self.editButton({index=StaminaIndex, label = CurrentStamina})
 end
 
 function updateSanityDisplay()
-    self.editButton({index=SanityIndex, label = Currentsanity})
+    self.editButton({index=SanityIndex, label = CurrentSanity})
 end
 
 function sanitySliderPlus()
     if sanityV < 4 then
         sanitySlider.setPosition({sanitySlider.getPosition()['x'] + spaceX, sanitySlider.getPosition()['y'], sanitySlider.getPosition()['z']+ spaceZ})
         sanityV = sanityV + 1
+        maxSanity = SanityList[sanityV]
+        maxStamina = StaminaList[sanityV]
+        CurrentSanity = CurrentSanity +1
+    
+        if CurrentStamina > maxStamina then
+            CurrentStamina = maxStamina
+            updateStaminaDisplay()
+        end
+        updateSanityDisplay()
     end
 end
 
@@ -485,6 +495,15 @@ function sanitySliderMinus()
     if sanityV > 1 then
         sanitySlider.setPosition({sanitySlider.getPosition()['x'] - spaceX, sanitySlider.getPosition()['y'], sanitySlider.getPosition()['z']- spaceZ})
         sanityV = sanityV - 1
+        maxSanity = SanityList[sanityV]
+        maxStamina = StaminaList[sanityV]
+        CurrentStamina = CurrentStamina + 1
+        
+        if CurrentSanity > maxSanity then
+            CurrentSanity = maxSanity
+            updateSanityDisplay()
+        end
+        updateStaminaDisplay()
     end
 end
 
@@ -536,17 +555,17 @@ end
 
 --sanity Plus - The new remedy for your lack of sanity. Hallucinations might be side effect!
 function sanityPlus()
-    if Currentsanity < maxSanity then
-        Currentsanity = Currentsanity + 1
+    if CurrentSanity < maxSanity then
+        CurrentSanity = CurrentSanity + 1
         updateSanityDisplay()
     end
 end
 
 function sanityMinus()
-    if Currentsanity > 0 then
-        Currentsanity = Currentsanity - 1
+    if CurrentSanity > 0 then
+        CurrentSanity = CurrentSanity - 1
     else
-        Currentsanity = 0
+        CurrentSanity = 0
     end
     updateSanityDisplay()
 end
@@ -554,28 +573,28 @@ end
 --Stamina Plus - The new remedy for your lack of Stamina.  Perscription not required!
 function staminaPlus()
 
-    if Currentstamina < maxStamina then
-        Currentstamina = Currentstamina + 1
+    if CurrentStamina < maxStamina then
+        CurrentStamina = CurrentStamina + 1
         updateStaminaDisplay()
     end
 end
 
 function staminaMinus()
-    if Currentstamina > 0 then
-        Currentstamina = Currentstamina - 1
+    if CurrentStamina > 0 then
+        CurrentStamina = CurrentStamina - 1
     else
-        Currentstamina = 0
+        CurrentStamina = 0
     end
     updateStaminaDisplay()
 end
 
 function sanMax()
-    Currentsanity  = maxSanity
+    CurrentSanity  = maxSanity
     updateSanityDisplay()
 end
 
 function staMax()
-    Currentstamina  = maxStamina
+    CurrentStamina  = maxStamina
     updateStaminaDisplay()
 end
 
