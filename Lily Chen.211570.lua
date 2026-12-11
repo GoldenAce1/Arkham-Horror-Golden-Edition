@@ -157,6 +157,8 @@ function DeclareButtonsLoadSliders()
         click_function = 'staminaMinus',
         label = '<',
         position = {-1.55, 0.200000002980232, -0.9},
+        position = {-1.55, 0.200000002980232, -0.9},
+
         tooltip = "Decrease Stamina",
         rotation = {0, 0, 0},
         scale = {2.4, 2.4, 2.4},
