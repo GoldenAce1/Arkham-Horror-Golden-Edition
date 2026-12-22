@@ -101,6 +101,8 @@ local Board_Southside_Scale = {1.25, 1.00, 1.25}
 local Board_First_Player_Marker = '0714fc'
 local Board_Phase_Controller = '5db38d'
 
+local Board_Goo_Scripting_Zone_Id = '9af796'
+
 -- Board Variables
 local Board_Decks_Shuffle = {'5b4e01','ff194f','a2f1a3','7cef3a','296cbf',
 '6498d4','8e5ce3','90385e','8a77a4','1b56d4',
@@ -1795,4 +1797,8 @@ function Switch_All_Locations(input)
     else
         switch_locations.default()
     end
+end
+
+function getBoardGooScriptingZoneId()
+    return Board_Goo_Scripting_Zone_Id
 end

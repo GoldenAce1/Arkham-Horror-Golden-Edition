@@ -49,12 +49,14 @@ function onSave()
     stats.loreTracker = lore.getGUID()
   end
 
-
   return JSON.encode_pretty(stats)
 end
 
 function onLoad(saveState)
     DeclareButtonsLoadSliders()
+    
+    --Used to reset the state in case of a bug.  Uncomment to reset the state.
+    --saveState = ""
     if saveState ~= "" then
 
         local data = JSON.decode(saveState)
@@ -156,7 +158,6 @@ function DeclareButtonsLoadSliders()
         function_owner = self,
         click_function = 'staminaMinus',
         label = '<',
-        position = {-1.55, 0.200000002980232, -0.9},
         position = {-1.55, 0.200000002980232, -0.9},
 
         tooltip = "Decrease Stamina",
@@ -269,7 +270,7 @@ function DeclareButtonsLoadSliders()
         maxButtondata_param = {
         click_function = 'none',
         function_owner = self,
-        label = "Curr.",
+        label = "Max",
         position = {-2.25, 0.2, -1.19},
         scale = {0.4, 0.4, 0.4},
         width = 900,
@@ -418,7 +419,7 @@ function loadState()
     self.createButton(sanity_param)
     updateStaminaDisplay()
     updateSanityDisplay()
-    activateFigurine()
+    activateFigurine() 
     self.createButton(sanityplusButton_param)
     self.createButton(sanityminusButton_param)
     self.createButton(staminaplusButton_param)
@@ -483,7 +484,7 @@ function sanitySliderPlus()
         maxSanity = SanityList[sanityV]
         maxStamina = StaminaList[sanityV]
         CurrentSanity = CurrentSanity +1
-    
+        log("CurrentSanity: " .. CurrentSanity .. " maxSanity: " .. maxSanity)
         if CurrentStamina > maxStamina then
             CurrentStamina = maxStamina
             updateStaminaDisplay()
@@ -499,7 +500,7 @@ function sanitySliderMinus()
         maxSanity = SanityList[sanityV]
         maxStamina = StaminaList[sanityV]
         CurrentStamina = CurrentStamina + 1
-        
+        log("CurrentStamina: " .. CurrentStamina .. " maxStamina: " .. maxStamina)
         if CurrentSanity > maxSanity then
             CurrentSanity = maxSanity
             updateSanityDisplay()

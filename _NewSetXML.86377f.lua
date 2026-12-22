@@ -333,31 +333,38 @@ function GetNumberDoomTokens()
     return DoomTokens
 end
 
+function getGooStats()
+    GlobalVariables = getObjectFromGUID(GlobalVariablesId)
+    --getBoardGooScriptingZoneId
+    BoardGooScriptingZone = getObjectFromGUID(GlobalVariables.call('getBoardGooScriptingZoneId'))
 
-function GetNumberMonstersInArkham()
-    --[[     GlobalVariables = getObjectFromGUID(GlobalVariablesId)
-    
-    local ScriptingZonesTable =  GlobalVariables.call('getArkhamScriptingZones')
-    
-    MonstersInArkham = 0
-    
-    -- A total of 35 Zones + Sky
-    for _, zoneId in pairs(ScriptingZonesTable) do
-        
-        local zone = getObjectFromGUID(zoneId)
-        
-        --Get All objects from the selected Scripting Zone
-        local objectsInZone = zone.getObjects()
-        
-        -- There aren't that many Objects in each zone, so, this is not too heavy
-        -- I hope......
-        for _, obj in pairs(objectsInZone) do
-            if obj.getDescription() == 'Monster' then
-                MonstersInArkham = MonstersInArkham + 1
+    local gooStats = {}
+
+    if BoardGooScriptingZone ~= nil then
+        local objectsInZone = BoardGooScriptingZone.getObjects()
+        if objectsInZone == nil then
+           
+            log("Found: " .. obj.getName() .. ' (' .. obj.getDescription() .. ')')
+            for _, obj in pairs(objectsInZone) do
+                if obj.getDescription() == 'Arkham Horror Base'
+                 or obj.getDescription() == 'Innsmouth Horror'
+                 or obj.getDescription() == 'Dunwich Horror'
+                 or obj.getDescription() == 'Kingsport Horror'
+                 or obj.getDescription() == 'Arkham Knights'
+                then
+                    log("Found: " .. obj.getName() .. ' (' .. obj.getDescription() .. ')')
+                    searchString = obj.getName() .. ' (' .. obj.getDescription() .. ')'
+                    gooStats = getGooStatsDetails(searchString)
+                end
             end
         end
-    end --]]
-    
+    end
+    return gooStats
+end
+
+
+
+function GetNumberMonstersInArkham()   
     return MonstersInArkham
 end
 
@@ -685,3 +692,4 @@ function GetAllStuffInScritpingZones()
 end
 
 require("Strings")
+require("GooStats")

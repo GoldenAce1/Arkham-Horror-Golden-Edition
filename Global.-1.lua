@@ -187,6 +187,18 @@ function onUpdate ()
                     end
                     CurrentDoom = CurrentDoomTokens                    
                 end
+
+                local CurrentGooStats = SetNotesXML.call('getGooStats')
+                if CurrentGooStats ~= nil then
+                    UI.setAttribute("GOOName","Text", CurrentGooStats[1])
+                    UI.setAttribute("GOOWorshippers","Text", CurrentGooStats[2])
+                    UI.setAttribute("GOOPower","Text", CurrentGooStats[3])
+                    UI.setAttribute("GOOStartOfBattle","Text", CurrentGooStats[4])
+                    UI.setAttribute("GOOCombatRating","Text", CurrentGooStats[5])
+                    UI.setAttribute("GOODefences","color", CurrentGooStats[6])
+                    UI.setAttribute("GOOAttack","color", CurrentGooStats[7])
+                    UI.setAttribute("GOOTotalDoomTokens","color", CurrentGooStats[8])
+                end              
                 
                 -- # Elder Sign
                 local ElderSign = SetNotesXML.call('GetElderSign')
