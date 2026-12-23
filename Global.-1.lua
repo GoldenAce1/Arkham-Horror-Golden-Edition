@@ -80,10 +80,10 @@ function onLoad(saveState)
         minimizedKingsport = true
         minimizedGOO = true
         UI.setAttribute("ArkhamStatusShow", "active", false)
-        UI.setAttribute("InnsmouthStatusShow", "active", false)
-        UI.setAttribute("DunwichStatusShow", "active", false)
-        UI.setAttribute("KingsportStatusShow", "active", false)
-        UI.setAttribute("GOOStatusShow", "active", false)
+    --    UI.setAttribute("InnsmouthStatusShow", "active", false)
+    --    UI.setAttribute("DunwichStatusShow", "active", false)
+    --    UI.setAttribute("KingsportStatusShow", "active", false)
+        
     end   
 end
 
@@ -189,15 +189,16 @@ function onUpdate ()
                 end
 
                 local CurrentGooStats = SetNotesXML.call('getGooStats')
-                if CurrentGooStats ~= nil then
+                
+                if CurrentGooStats ~= nil and CurrentGooStats ~= {} then
                     UI.setAttribute("GOOName","Text", CurrentGooStats[1])
                     UI.setAttribute("GOOWorshippers","Text", CurrentGooStats[2])
                     UI.setAttribute("GOOPower","Text", CurrentGooStats[3])
                     UI.setAttribute("GOOStartOfBattle","Text", CurrentGooStats[4])
                     UI.setAttribute("GOOCombatRating","Text", CurrentGooStats[5])
-                    UI.setAttribute("GOODefences","color", CurrentGooStats[6])
-                    UI.setAttribute("GOOAttack","color", CurrentGooStats[7])
-                    UI.setAttribute("GOOTotalDoomTokens","color", CurrentGooStats[8])
+                    UI.setAttribute("GOODefences","text", CurrentGooStats[6])
+                    UI.setAttribute("GOOAttack","text", CurrentGooStats[7])
+                    UI.setAttribute("GOOTotalDoomTokens","text", CurrentGooStats[8])
                 end              
                 
                 -- # Elder Sign
@@ -524,7 +525,7 @@ function maximizeKingsport(player, value, id)
 end
 
 -- Function to minimize the window
-function minimizeGOO(player, value, id)
+function minimizeGOOStats(player, value, id)
     UI.hide("GOOWindow")
     UI.setAttribute("GOOStatsShow", "active", true)
     minimizedGOO = true
@@ -571,25 +572,25 @@ function onLoadVerifySetupPerformed()
             UI.setAttribute("InnsmouthMartialLaw","visibility", VisibleToAll)
             UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
             UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)
-            maximizeInnsmouth()
+            minimizeInnsmouth()
         end
         
         if DunwichSet then
             UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll) 
-            maximizeDunwich()
+            minimizeDunwich()
         end 
         
         if KingsportSet then
             UI.setAttribute("KingsportRifts","visibility", VisibleToAll)        
             UI.setAttribute("KingsportRiftStatus","visibility", VisibleToAll)
-            maximizeKingsport()
+            minimizeKingsport()
         end
     else
         minimize()
         minimizeInnsmouth()
         minimizeDunwich()
         minimizeKingsport()
-        minimizeGOO()
+        minimizeGOOStats()
         UI.setAttribute("ArkhamStatusShow", "active", false)
         UI.setAttribute("InnsmouthStatusShow", "active", false)
         UI.setAttribute("DunwichStatusShow", "active", false)

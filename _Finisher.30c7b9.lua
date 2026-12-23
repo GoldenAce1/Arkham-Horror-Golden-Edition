@@ -325,19 +325,30 @@ function Finisher()
     if InnsmouthSet then
         Global.UI.setAttribute("InnsmouthMartialLaw","visibility", VisibleToAll)
         Global.UI.setAttribute("FedsRaidInnsmouthClues","visibility", VisibleToAll)
-        Global.UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)        
+        Global.UI.setAttribute("DeepOnesRisingTrack","visibility", VisibleToAll)
+        Global.UI.setAttribute("InnsmouthStatusShow", "active", false)
+        Global.call('minimizeInnsmouth')
     end
 
     if DunwichSet then
-        Global.UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll)        
+        Global.UI.setAttribute("DunwichHorrorTokens","visibility", VisibleToAll)
+        Global.UI.setAttribute("DunwichStatusShow", "active", false)
+        Global.call('minimizeDunwich')
     end 
 
     if KingsportSet then
         Global.UI.setAttribute("KingsportRifts","visibility", VisibleToAll)        
         Global.UI.setAttribute("KingsportRiftStatus","visibility", VisibleToAll)
+        Global.UI.setAttribute("KingsportStatusShow", "active", false)
+        Global.call('minimizeKingsport')
     end    
 
+    Global.UI.setAttribute("GOOStatsShow", "active", false)
     Global.call('maximize')
+    
+    
+    
+    Global.call('minimizeGOOStats')
     GlobalVariables.call('setisSetupPerformed',true)
 
 end
