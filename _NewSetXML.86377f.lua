@@ -342,9 +342,8 @@ function getGooStats()
 
     if BoardGooScriptingZone ~= nil then
         local objectsInZone = BoardGooScriptingZone.getObjects()
-        if objectsInZone == nil then
+        if objectsInZone ~= nil then
            
-            log("Found: " .. obj.getName() .. ' (' .. obj.getDescription() .. ')')
             for _, obj in pairs(objectsInZone) do
                 if obj.getDescription() == 'Arkham Horror Base'
                  or obj.getDescription() == 'Innsmouth Horror'
@@ -352,7 +351,6 @@ function getGooStats()
                  or obj.getDescription() == 'Kingsport Horror'
                  or obj.getDescription() == 'Arkham Knights'
                 then
-                    log("Found: " .. obj.getName() .. ' (' .. obj.getDescription() .. ')')
                     searchString = obj.getName() .. ' (' .. obj.getDescription() .. ')'
                     gooStats = getGooStatsDetails(searchString)
                 end
